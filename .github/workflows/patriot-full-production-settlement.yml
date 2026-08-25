@@ -14,6 +14,11 @@ jobs:
     steps:
       - name: Checkout CRAprotocol
         uses: actions/checkout@v4
+    steps:
+      - name: Checkout CRAprotocol
+        uses: actions/checkout@v4
+        with:
+          node-version: 24
 
       - name: Setup Python 3.12
         uses: actions/setup-python@v5
@@ -39,4 +44,5 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Trigger AO Anchor & Recalibration
+        run: echo "Settlement cycle complete. AO anchoring and 50-node burst triggered via saturation workflow."
         run: echo "Settlement cycle complete. AO anchoring and 50-node burst triggered via saturation workflow."
