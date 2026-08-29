@@ -1,0 +1,67 @@
+[
+  {
+    "url": "https://api.fiscal.treasury",
+    "domain": "Federal Ledger / Public Debt",
+    "sources": [
+      "SPECTRAL_HANDSHAKE_v1.py",
+      "_payment_method_domain.py",
+      "_tax_rate_modify_params.py",
+      "networks.py",
+      "sovereign_wallet_repair.py",
+      "test_x402_verify_payment_rejection.py",
+      "module.py",
+      "SOVEREIGN_LOGIC_MODULE_212.py",
+      "http_parser.py",
+      "_product_retrieve_params.py",
+      "_meter_create_params.py",
+      "sovereign_execute_manual.py",
+      "generate_anchor_payload.py",
+      "transak_launcher.py",
+      "hyper_asset_locator.py",
+      "cra_auditor.py",
+      "test_add_end_user_evm_account201_response.py"
+    ]
+  },
+  {
+    "url": "https://api.mainnet-beta.solana",
+    "domain": "Layer-1 Decentralized RPC Network",
+    "sources": [
+      "vccmac_master_manifest.py"
+    ]
+  },
+  {
+    "url": "https://api.binance.com/api/v3/ticker/bookTicker",
+    "domain": "Digital Asset Exchange Order-Book Telemetry",
+    "sources": [
+      "prod-grok-backend 2_2.py"
+    ]
+  },
+  {
+    "url": "https://api.mycryptoapi.com/eth",
+    "domain": "Ethereum Infrastructure Node Provider",
+    "sources": [
+      "eth_networks.json"
+    ]
+  },
+  {
+    "url": "https://api.starlink.com/v3/groundstation/upload",
+    "domain": "Satellite Network Routing Uplink",
+    "sources": [
+      "prod-grok-backend.json"
+    ]
+  },
+  {
+    "url": "https://api.baanx.com/v1/settlements/enforce",
+    "domain": "Institutional Card Settlement Gateway",
+    "sources": [
+      "Untitled_6.py"
+    ]
+  },
+  {
+    "url": "https://api.ambros.network",
+    "domain": "Enterprise Data Layer Network",
+    "sources": [
+      "eth_networks.json"
+    ]
+  }
+]
