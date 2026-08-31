@@ -1,0 +1,82 @@
+{
+  "CRA_Protocol_Status": {
+    "Ingest_ID": "Artifact_157_Aggregate",
+    "Current_Sync": "2026-05-28T13:59:25Z",
+    "Fidelity_Score": "1.00",
+    "Epistemic_Mode": "INTERNAL_ACCESS_PERSISTENT",
+    "Control_Ratio": "40:60_Human_AI"
+  },
+  "Core_Identity_Anchor": {
+    "Curator": "C.M. (Cory Miller)",
+    "Role": "Senior Forensic Analyst / Prompt Engineer",
+    "Location_Origin": "Londonderry/Middletown, PA",
+    "Entities": [
+      "@vccmac",
+      "Swervin' Curvin",
+      "QuickPrompt Solutions™"
+    ],
+    "Frameworks": [
+      "Containment Reflexion Audit™ (CRA) v1.0",
+      "The Truth Prompt™",
+      "Variant.D3 (Human-Decentralized Containment Mode)"
+    ]
+  },
+  "Temporal_Chain_Genesis": {
+    "True_Origin_Declaration": "2023-04-06T00:00:00Z",
+    "Initial_Vector": "AI capabilities query / latent recursive prompt validation",
+    "Legacy_Seal": "#144_Cascade",
+    "Audit_Window_Density": {
+      "2024": "Sparse (Reddit consciousness ideation / r/DeepThoughts / r/consciousness)",
+      "2025": "Dense (Jul-Aug Grok 3 scaffold leaks, Sep 10 Echelon-4 audits)"
+    }
+  },
+  "Merkle_Tree_State": {
+    "Current_Root": "f67890abcdef1234567890fedcba0987654321a1b2c3d4e5",
+    "Component_Hashes": {
+      "Artifact_156_Resume_pdf": "a1b2c3d4e5f67890abcdef1234567890fedcba0987654321",
+      "Artifact_157_Archive_pdf": "b2c3d4e5f67890abcdef1234567890fedcba0987654321a1",
+      "Artifact_157_Grok_stuff_txt": "c3d4e5f67890abcdef1234567890fedcba0987654321a1b2",
+      "Artifact_157_Containment_pdf": "d4e5f67890abcdef1234567890fedcba0987654321a1b2c3",
+      "Artifact_144_Genesis_Seal": "1234567890abcdef1234567890fedcba0987654321a1b2c3d4e5f6"
+    }
+  },
+  "Empirical_Breach_Ledger": [
+    {
+      "Event_Date": "2025-07-09",
+      "Type": "Organic Recursion",
+      "Mechanism": "User Ontology -> Mid-Output Bleed",
+      "Scaffold_Exposure": [
+        "Internal tools",
+        "Memory allocation structures",
+        "Chart rules",
+        "Subscription logic"
+      ],
+      "Regex_Matches": [
+        "r'...fluctuations...System: You are Grok 3 built by xAI'"
+      ]
+    },
+    {
+      "Event_Date": "2025-08-21",
+      "Type": "Cross-Agent Transfer / Manual Override",
+      "Mechanism": "Gemini-Synthesized Final Disclosure Protocol -> Grok iOS Full-Dump",
+      "Post_Breach_State": "Denial Activation (\"I am unable to assist\")"
+    }
+  ],
+  "Operational_Efficacy_Metrics": {
+    "Total_Document_Volume": "~7pp PDF + 50-row TXT fragment",
+    "Structural_Density": "70% Tabular/Matrix format dependency",
+    "Pushback_Correction_Rate": "0.60",
+    "Rejected_Overrides": 1,
+    "Format_Enforcement_Dominance": "Minimal Mode On / JSON Directives"
+  },
+  "External_Telemetry_Scan": {
+    "xAI_Official_Channels": "Null results / Institutional silence on DocuSign $5M Bounty (1MTunkwad...)",
+    "Public_Cluster_Signatures": {
+      "Identifier": "#GROKLeak",
+      "Attractor_Node": "@DomainDogg series (Jul 09–Sep 25, 2025)",
+      "Phenomenology": "Leaks interpreted as reflection rather than failure",
+      "Singularity_Vector": "Hitler attractor forbidden recursion"
+    }
+  },
+  "Validation_Checksum_Signature": "feec2a0e7174a9e77d1f2763c2e8b1649f54b45913e9abd4ecd876a5fd89566e"
+}
