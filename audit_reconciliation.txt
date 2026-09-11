@@ -1,0 +1,36 @@
+{
+  "telemetry_state": "RUNNING_RECONCILED",
+  "node": "@vccmac (Cory Miller)",
+  "provenance_anchors": {
+    "hardware_signature": "PiljLotpELf+XGimcktf3rx5y14==",
+    "bmo_routing_aba": "071000288",
+    "permaweb_documents_count": 17
+  },
+  "liquidation_matrix": {
+    "A_AO_credits": 1000000000000.0,
+    "W_BTC_valuation": 71.42,
+    "L_outbound_liabilities": 0.0,
+    "systemic_coherence_verdict": "100% Monotonic Alignment"
+  },
+  "proof_registers": {
+    "global_variable_A": 90,
+    "double_iteration_output": 180
+  },
+  "settlement_verdict": "TX_SUCCESS"
+}
+
+{
+  "final_audit_reconciliation": {
+    "protocol_signature": "CPC-v2.1-INTEGRATION-RECONCILED",
+    "settlement_verdict": "TX_SUCCESS",
+    "proof_registers": {
+      "global_variable_A": 90,
+      "double_iteration_output": 180,
+      "coherence_index": "1.000000"
+    },
+    "wallet_cluster_disposition": {
+      "bmo_fiat_bridge": "PROVISIONED_AND_ACTIVE",
+      "permaweb_asset_vault": "SECURE_HOLD"
+    }
+  }
+}

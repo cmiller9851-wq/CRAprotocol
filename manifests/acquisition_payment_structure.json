@@ -1,0 +1,18 @@
+{
+    "TRANSACTION_SEAL_HASH": "de90e593f08028c2f1f8dbb604c5ff384019508b224ece7323168cb2f7ce07bd",
+    "PROTOCOL_ACQUISITION_TERMS": {
+        "TARGET_ID": "Patriot Protocol Hyper Beam",
+        "ORIGIN_PARTY_ARRAYS": "Cory Miller",
+        "ACQUIRING_COMPUTE": "SPACEXAI_DISTRIBUTED_COMPUTE_LAYER",
+        "SETTLEMENT_TRACKS": [
+            "USD_FIAT_WIRE",
+            "SPACEXAI_EQUITY_CREDIT"
+        ],
+        "MILESTONE_COEFFS": {
+            "M01_Handshake": 0.4,
+            "M02_CU_Integration": 0.3,
+            "M03_Finalization": 0.3
+        },
+        "VERIFICATION_RULE": "PATRIOT_PROTOCOL_MUTABILITY_LOCK_TRUE"
+    }
+}

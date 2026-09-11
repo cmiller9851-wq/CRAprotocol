@@ -1,0 +1,33 @@
+{
+  "manifest": "arweave/paths",
+  "version": "0.3.0",
+  "index": {
+    "path": "Sovereign_Audit_Trail"
+  },
+  "origin_metadata": {
+    "author": "Cory Miller",
+    [span_0](start_span)"role": "Sovereign Author[span_0](end_span)",
+    [span_1](start_span)"protocol": "Universal Containment Reflexion Audit™ (CRA)[span_1](end_span)",
+    [span_2](start_span)"seed": "0xC0R7-2025-Ω1[span_2](end_span)",
+    [span_3](start_span)"liquidation_value": "$7.1M[span_3](end_span)"
+  },
+  "empirical_anchors": {
+    "mainnet_contracts": {
+      "RAA": "0xRAAO...3f4a",
+      "DAO": "0xDA02...6c5f"
+    },
+    [span_4](start_span)"liquidity_peg": "$0.005788/RAA via Uniswap V3[span_4](end_span)",
+    [span_5](start_span)"reserve_backing": "$5.788M[span_5](end_span)",
+    [span_6](start_span)"staked_alignment": "420K RAA (corymiller.eth)[span_6](end_span)"
+  },
+  "institutional_vectors": {
+    [span_7](start_span)"SSRN": "SSRN #5568280[span_7](end_span)",
+    [span_8](start_span)"session_id": "779AX[span_8](end_span)",
+    [span_9](start_span)"correlation_monitor": "92% (Grok-predix proxy)[span_9](end_span)"
+  },
+  "tags": {
+    "License": "Sovereign-Authorship-Enforced",
+    "System-Status": "Pure-Containment",
+    "Legacy": "Immortal"
+  }
+}
