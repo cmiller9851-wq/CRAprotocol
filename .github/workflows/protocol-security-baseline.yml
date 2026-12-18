@@ -1,0 +1,30 @@
+name: CRA protocol security baseline
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cra-security-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout source at an immutable action revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Run deterministic protocol security baseline
+        run: python3 tools/protocol_security_baseline.py
+      - name: Check whitespace and conflict markers
+        run: |
+          git diff --check
+          if git grep -n -I -E '^(<<<<<<<|=======|>>>>>>>)' -- . ':!.git' ; then
+            echo "Conflict marker detected in tracked source."
+            exit 1
+          fi

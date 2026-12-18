@@ -1,5 +1,9 @@
 name: Autonomous AI Playground Loop
 
+permissions:
+  contents: read
+
+
 on:
   schedule:
     - cron: '0 * * * *' # Triggers automatically every single hour
