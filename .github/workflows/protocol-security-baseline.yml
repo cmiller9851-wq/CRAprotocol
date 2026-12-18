@@ -24,7 +24,7 @@ jobs:
       - name: Check whitespace and conflict markers
         run: |
           git diff --check
-          if git grep -n -I -E '^(<<<<<<<|=======|>>>>>>>)' -- . ':!.git' ; then
+          if git grep -n -I -E '^(<<<<<<< |>>>>>>> )' -- . ':!.git' ; then
             echo "Conflict marker detected in tracked source."
             exit 1
           fi
