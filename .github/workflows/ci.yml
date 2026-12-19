@@ -1,5 +1,9 @@
 name: CRA Runtime CI
 
+permissions:
+  contents: read
+
+
 on:
   push:
     branches: [ main ]

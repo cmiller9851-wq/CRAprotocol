@@ -4,9 +4,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  actions: write
-
+  contents: read
+  actions: read
 jobs:
   full-production-settlement:
     runs-on: ubuntu-latest

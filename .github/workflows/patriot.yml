@@ -1,4 +1,8 @@
 name: Patriot Enforcement
+
+permissions:
+  contents: read
+
 on: [push]
 jobs:
   audit:
