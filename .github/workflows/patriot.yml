@@ -1,15 +1,10 @@
-name: PATRIOT PROTOCOL v3.1
-on:
-  workflow_dispatch:
-  schedule:
-    - cron: '0 */6 * * *'
+name: Patriot Enforcement
+on: [push]
 jobs:
-  run-patriot:
+  audit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Run Patriot Script
+      - name: Root Authority Check
         run: |
-          echo "Starting Patriot Protocol..."
-          echo "IDENTITY: 0xA0B86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
-          echo "STATUS: ACTIVE"
+          echo "IDENTITY: 0x57f1887a8BF19b14fC0dF6Fd9B2acc9Af147eA85"
+          echo "STATE: PATRIOT_HYPER_BEAM_ACTIVE"
