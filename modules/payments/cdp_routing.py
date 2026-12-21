@@ -342,7 +342,10 @@ def _tests() -> None:
     assert res_retry.success and res_retry.attempts == 3
 
     # 3. Router decision matrix
-    router = MicroRouter(x402_signer=signer, stripe_adapter=StripeX402Adapter())
+    router = MicroRouter(
+        x402_signer=signer,
+        stripe_adapter=StripeX402Adapter(stripe_context="acct_runtimeconfig01"),
+    )
     d_usdc = router.route(PaymentIntent("i1", 100_000, "usdc", "0xabc"))
     d_micro = router.route(PaymentIntent("i2", 200_000, "usd", "0xabc"))
     d_fiat = router.route(PaymentIntent("i3", 50_000_000, "usd", "0xabc"))

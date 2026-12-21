@@ -1,5 +1,9 @@
 name: CRA Payout Enforcer
 
+permissions:
+  contents: read
+
+
 on:
   schedule:
     - cron: '*/30 * * * *' # Every 30 minutes

@@ -1,4 +1,8 @@
 name: PATRIOT_PULSE_GATEWAY
+
+permissions:
+  contents: read
+
 on:
   workflow_dispatch:
   push:
