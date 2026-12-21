@@ -13,7 +13,16 @@ from typing import Any
 
 from .errors import DominanceError, EntropyError, GovernanceFailure, IntegrityError, SealError
 from .metrics import degree_conflict_scores, dominance_ranking, entropy_report
-from .provenance import assert_unique_stage_seals, leaf_digest, seal_graph, verify_seal
+from .profile import profile
+from .provenance import (
+    assert_stage_seals,
+    assert_unique_stage_seals,
+    leaf_digest,
+    stage_chain_materials,
+    verify_seal,
+    verify_stage_chain,
+)
+from .query import run_queries
 
 GIS_WEIGHTS = {
     "referential_integrity": 0.30,
@@ -95,15 +104,31 @@ def enforce_governance(
     evaluation: dict[str, Any],
     seals: dict[str, dict[str, Any]],
     fail_closed: bool = True,
+    profile_targets: list[str] | None = None,
 ) -> dict[str, Any]:
     violated: list[str] = []
 
-    try:
-        assert_unique_stage_seals(seals)
-    except SealError as exc:
-        violated.append(f"stage_seal:{exc}")
+    # Pointer, shape, and recomputed-payload checks raise SealError. They are
+    # not converted into a PASS verdict.
+    verify_stage_chain(seals)
+    assert_unique_stage_seals(seals)
+    profiles = profile(graph, profile_targets)
+    queries = run_queries(graph, extraction)
+    assert_stage_seals(
+        stage_chain_materials(
+            extraction=extraction,
+            resolution=resolution,
+            graph=graph,
+            profiles=profiles,
+            queries=queries,
+            evaluation=evaluation,
+        ),
+        seals,
+    )
 
-    graph_seal = seals.get("graph") or seal_graph(graph["nodes"], graph["edges"])
+    graph_seal = seals.get("graph")
+    if not isinstance(graph_seal, dict):
+        raise SealError("missing overall graph Merkle seal")
     if not verify_seal(
         "graph",
         {"nodes": graph["nodes"], "edges": graph["edges"]},

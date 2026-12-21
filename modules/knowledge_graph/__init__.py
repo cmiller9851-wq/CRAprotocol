@@ -31,7 +31,7 @@ from .metrics import (
 )
 from .pipeline import run_pipeline, run_pipeline_from_path, serialize_report
 from .profile import profile
-from .provenance import merkle_root_hex, seal_graph, seal_payload, verify_seal
+from .provenance import merkle_root_hex, seal_graph, seal_payload, verify_seal, verify_stage_chain
 from .query import cited_claim, run_queries, traverse
 from .resolve import resolve
 
@@ -68,4 +68,5 @@ __all__ = [
     "shannon_entropy",
     "traverse",
     "verify_seal",
+    "verify_stage_chain",
 ]
