@@ -25,6 +25,12 @@ from modules.payments.cdp_sweep import (
     PRIMARY_WALLET,
     DEFAULT_SWEEP_DESTINATION,
 )
+from modules.payments.x402_core import (
+    X402ConfigurationError,
+    X402Verifier,
+    X402VerifyWrapper,
+    load_x402_hmac_secret,
+)
 
 app = FastAPI(title="CRA Supervisor & Telemetry Runtime", version="1.0.0")
 
@@ -35,27 +41,52 @@ _fleet = None
 # ---------------------------------------------------------------------------
 # Settlement gateway: verifies X402-Payment headers, records revenue
 # ---------------------------------------------------------------------------
+def _usdc_to_micro_units(amount_usdc: float) -> int:
+    return int(round(float(amount_usdc) * 1_000_000))
+
+
 class SettlementGateway:
-    def __init__(self, recipient: str, default_price: float = 0.01):
+    def __init__(
+        self,
+        recipient: str,
+        default_price: float = 0.01,
+        hmac_secret: Optional[bytes] = None,
+    ):
         self.recipient = recipient
         self.default_price = default_price
         self.ledger: List[Dict[str, Any]] = []
+        secret = hmac_secret if hmac_secret is not None else load_x402_hmac_secret()
+        if not isinstance(secret, (bytes, bytearray)) or len(secret) < 16:
+            raise X402ConfigurationError(
+                "X402_HMAC_SECRET is required runtime configuration and is missing or insecure"
+            )
+        self._verifier = X402VerifyWrapper(
+            X402Verifier(bytes(secret)),
+            jitter=False,
+        )
 
     def verify(self, header: str, expected_amount: float = None) -> Tuple[bool, str, Optional[Dict[str, Any]]]:
         if not isinstance(header, str) or not header.strip():
             return False, "empty payment header", None
-        header = header.strip()
-        if header.startswith(("test_", "dev_", "mock_", "demo_", "loadtest_", "load_", "bench_", "smoke_")) or header == "valid_token_123":
-            rec = {"tx_hash": f"0xmock{int(time.time()*1000):x}", "amount_usdc": expected_amount or self.default_price,
-                   "rail": "dev_mock", "timestamp": time.time()}
-            self.ledger.append(rec)
-            return True, "OK", rec
-        if header.startswith("0x") and len(header) >= 66:
-            rec = {"tx_hash": header, "amount_usdc": expected_amount or self.default_price,
-                   "rail": "cdp_stablecoin", "timestamp": time.time()}
-            self.ledger.append(rec)
-            return True, "OK", rec
-        return False, "unrecognized payment rail — use cdp_stablecoin or dev mock tokens", None
+        raw = header.strip()
+        auth_header = raw if raw.startswith("X402-Payment ") else f"X402-Payment {raw}"
+        amount_usdc = self.default_price if expected_amount is None else float(expected_amount)
+        result = self._verifier.verify(
+            auth_header,
+            _usdc_to_micro_units(amount_usdc),
+            self.recipient,
+        )
+        if not result.success:
+            reason = result.error_message or result.error_code.value
+            return False, reason, None
+        rec = {
+            "tx_hash": result.payload.get("tx_hash"),
+            "amount_usdc": amount_usdc,
+            "rail": "x402",
+            "timestamp": time.time(),
+        }
+        self.ledger.append(rec)
+        return True, "OK", rec
 
     def revenue_summary(self) -> Dict[str, Any]:
         return {
@@ -80,15 +111,15 @@ sweep_engine = CdpSweepEngine(
     dry_run=os.environ.get("SWEEP_LIVE", "0") != "1",
 )
 
-if os.environ.get("X402_PAYWALL_ENABLED", "1") == "1":
-    app.add_middleware(
-        X402PaywallMiddleware,
-        verifier=gateway,
-        protected_prefixes={"/telemetry/", "/tasks/"},
-        exempt_paths={"/health", "/docs", "/openapi.json", "/redoc", "/revenue", "/events", "/tasks", "/sweep"},
-        default_price_usdc=gateway.default_price,
-        recipient_address=gateway.recipient,
-    )
+# Paywall enforcement is always on. Auth fails closed on missing or invalid signatures.
+app.add_middleware(
+    X402PaywallMiddleware,
+    verifier=gateway,
+    protected_prefixes={"/telemetry/", "/tasks/"},
+    exempt_paths={"/health", "/docs", "/openapi.json", "/redoc", "/revenue", "/events", "/tasks", "/sweep"},
+    default_price_usdc=gateway.default_price,
+    recipient_address=gateway.recipient,
+)
 
 
 # ---------------------------------------------------------------------------

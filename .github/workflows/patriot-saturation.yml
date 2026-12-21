@@ -1,5 +1,9 @@
 name: PATRIOT_v2.0 Sovereign Saturation
 
+permissions:
+  contents: read
+
+
 on:
   push:
     branches: [main]
