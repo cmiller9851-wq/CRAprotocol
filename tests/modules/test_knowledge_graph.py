@@ -7,6 +7,7 @@ License: Sovereign Authorship Enforced License (SAEL v1.0)
 
 from __future__ import annotations
 
+import copy
 import json
 import math
 import subprocess
@@ -30,6 +31,7 @@ from modules.knowledge_graph.errors import (
 )
 from modules.knowledge_graph.evaluate import evaluate, precision_recall_f1
 from modules.knowledge_graph.extract import extract
+from modules.knowledge_graph.governance import enforce_governance
 from modules.knowledge_graph.metrics import (
     dominance_ranking,
     entropy_report,
@@ -48,7 +50,9 @@ from modules.knowledge_graph.provenance import (
     STAGE_ORDER,
     merkle_root_hex,
     seal_graph,
+    seal_payload,
     verify_seal,
+    verify_stage_chain,
 )
 from modules.knowledge_graph.query import cited_claim, traverse
 from modules.knowledge_graph.resolve import resolve
@@ -315,11 +319,20 @@ def test_pipeline_is_byte_identical_across_runs():
     assert verify_report_digest(report)
 
 
+def _flip_digest(digest: str) -> str:
+    flipped = format(int(digest, 16) ^ 1, "064x")
+    assert is_full_digest(flipped)
+    assert flipped != digest
+    return flipped
+
+
 def test_every_stage_emits_full_sha256_and_merkle_seal():
     report = run_pipeline_from_path(MASTER_INDEX)
     seals = report["seals"]
     seen_sha = set()
     seen_root = set()
+    previous = None
+    assert report["step_1_extract"]["previous_stage_sha256"] is None
     for stage in STAGE_ORDER:
         seal = seals[stage]
         assert is_full_digest(seal["sha256"])
@@ -327,8 +340,12 @@ def test_every_stage_emits_full_sha256_and_merkle_seal():
         assert seal["leaf_count"] >= 1
         assert seal["sha256"] not in seen_sha
         assert seal["merkle_root"] not in seen_root
+        assert seal["previous_stage_sha256"] == previous
         seen_sha.add(seal["sha256"])
         seen_root.add(seal["merkle_root"])
+        previous = seal["sha256"]
+    verify_stage_chain(seals)
+    assert set(seals) == set(STAGE_ORDER) | {"graph"}
     graph_seal = seals["graph"]
     assert is_full_digest(graph_seal["sha256"])
     assert is_full_digest(graph_seal["merkle_root"])
@@ -339,6 +356,110 @@ def test_every_stage_emits_full_sha256_and_merkle_seal():
     tampered = [dict(nodes[0], label="tampered")] + nodes[1:]
     tampered_seal = seal_graph(tampered, edges)
     assert tampered_seal["merkle_root"] != graph_seal["merkle_root"]
+
+
+def test_tampered_stage_chain_fails_closed():
+    corpus = _tiny_corpus()
+    source_id = "tiny@tamper"
+    report = run_pipeline(corpus, source_id=source_id)
+    extraction = extract(corpus, source_id)
+    resolution = resolve(corpus, extraction)
+    graph = build(resolution)
+    evaluation = evaluate(corpus, graph)
+
+    def govern(seals):
+        return enforce_governance(
+            corpus=corpus,
+            extraction=extraction,
+            resolution=resolution,
+            graph=graph,
+            evaluation=evaluation,
+            seals=seals,
+            fail_closed=False,
+        )
+
+    fresh = govern(report["seals"])
+    assert fresh["verdict"] == "PASS"
+    assert fresh["violated_invariants"] == []
+
+    mutated_extract = copy.deepcopy(report["seals"])
+    mutated_extract["extract"]["sha256"] = _flip_digest(mutated_extract["extract"]["sha256"])
+    with pytest.raises(SealError, match="previous_stage_sha256"):
+        verify_stage_chain(mutated_extract)
+    with pytest.raises(SealError, match="previous_stage_sha256"):
+        govern(mutated_extract)
+
+    mutated_resolve = copy.deepcopy(report["seals"])
+    mutated_resolve["resolve"]["sha256"] = _flip_digest(mutated_resolve["resolve"]["sha256"])
+    with pytest.raises(SealError, match="previous_stage_sha256"):
+        verify_stage_chain(mutated_resolve)
+    with pytest.raises(SealError, match="previous_stage_sha256"):
+        govern(mutated_resolve)
+
+    # Rewriting the downstream pointer to the mutated upstream digest still
+    # fails closed, because the sealed payload no longer matches.
+    rewritten = copy.deepcopy(mutated_extract)
+    rewritten["resolve"]["previous_stage_sha256"] = rewritten["extract"]["sha256"]
+    verify_stage_chain(rewritten)
+    with pytest.raises(SealError, match="previous_stage_sha256"):
+        govern(rewritten)
+
+    dropped = copy.deepcopy(report["seals"])
+    dropped["resolve"].pop("previous_stage_sha256")
+    with pytest.raises(SealError, match="previous_stage_sha256"):
+        verify_stage_chain(dropped)
+    with pytest.raises(SealError, match="previous_stage_sha256"):
+        govern(dropped)
+
+    altered = copy.deepcopy(report["seals"])
+    altered["build"]["previous_stage_sha256"] = altered["extract"]["sha256"]
+    with pytest.raises(SealError, match="previous_stage_sha256"):
+        verify_stage_chain(altered)
+    with pytest.raises(SealError, match="previous_stage_sha256"):
+        govern(altered)
+
+    placeholder = copy.deepcopy(report["seals"])
+    placeholder["query"]["previous_stage_sha256"] = "0" * 64
+    with pytest.raises(SealError, match="previous_stage_sha256"):
+        verify_stage_chain(placeholder)
+    with pytest.raises(SealError, match="previous_stage_sha256"):
+        govern(placeholder)
+
+    missing_genesis = copy.deepcopy(report["seals"])
+    missing_genesis["extract"].pop("previous_stage_sha256")
+    with pytest.raises(SealError, match="previous_stage_sha256"):
+        verify_stage_chain(missing_genesis)
+
+    payload = {"kind": "extract", "previous_stage_sha256": None}
+    leaves = [b"extract-leaf"]
+    seal = seal_payload("extract", payload, leaves)
+    assert seal["previous_stage_sha256"] is None
+    detached = dict(seal)
+    detached.pop("previous_stage_sha256")
+    with pytest.raises(SealError, match="previous_stage_sha256"):
+        verify_seal("extract", payload, leaves, detached)
+
+    previous = seal["sha256"]
+    resolve_payload = {"kind": "resolve", "previous_stage_sha256": previous}
+    resolve_leaves = [b"resolve-leaf"]
+    resolve_seal = seal_payload("resolve", resolve_payload, resolve_leaves)
+    rebound = dict(resolve_payload)
+    rebound["previous_stage_sha256"] = _flip_digest(previous)
+    resealed = seal_payload("resolve", rebound, resolve_leaves)
+    assert resealed["sha256"] != resolve_seal["sha256"]
+    assert resealed["previous_stage_sha256"] == rebound["previous_stage_sha256"]
+    with pytest.raises(SealError, match="previous_stage_sha256"):
+        verify_seal("resolve", rebound, resolve_leaves, resolve_seal)
+    with pytest.raises(SealError, match="previous_stage_sha256"):
+        seal_payload("build", {"previous_stage_sha256": "f" * 64}, [b"build-leaf"])
+    with pytest.raises(SealError, match="previous_stage_sha256"):
+        seal_payload("extract", {"kind": "extract"}, leaves)
+    with pytest.raises(SealError, match="previous_stage_sha256"):
+        seal_payload(
+            "extract",
+            {"kind": "extract", "previous_stage_sha256": previous},
+            leaves,
+        )
 
 
 def test_merkle_root_rejects_empty_and_placeholder_partitions():
