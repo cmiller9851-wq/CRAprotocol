@@ -60,7 +60,10 @@ def test_cdp_hook_and_router():
     res_bad = w.verify(signer.create_authorization_header(tx_hash="0xbad", amount=100, recipient="0xabc"), 100, "0xabc")
     assert res_ok.success and not res_bad.success
 
-    router = MicroRouter(x402_signer=signer, stripe_adapter=StripeX402Adapter())
+    router = MicroRouter(
+        x402_signer=signer,
+        stripe_adapter=StripeX402Adapter(stripe_context="acct_runtimeconfig01"),
+    )
     assert router.route(PaymentIntent("i1", 100_000, "usdc", "0xabc")).rail == SettlementRail.CDP_STABLECOIN
     assert router.route(PaymentIntent("i2", 50_000_000, "usd", "0xabc")).rail == SettlementRail.STRIPE_FIAT
     assert router.route(PaymentIntent("i3", 200_000, "usd", "0xabc")).rail == SettlementRail.CDP_STABLECOIN

@@ -20,6 +20,7 @@ import hashlib
 import hmac
 import json
 import logging
+import os
 import random
 import time
 import uuid
@@ -68,6 +69,36 @@ class X402ErrorCode(str, Enum):
 
 class X402TransientError(Exception):
     """Raised by optional infra hooks to trigger the wrapper's retry logic."""
+
+
+class X402ConfigurationError(RuntimeError):
+    """Raised when required x402 runtime configuration is missing or insecure."""
+
+
+def _require_runtime_value(name: str, min_len: int = 1) -> str:
+    value = os.environ.get(name, "").strip()
+    if (
+        not value
+        or value.upper().startswith("CHANGE_ME")
+        or len(value) < min_len
+    ):
+        raise X402ConfigurationError(
+            f"{name} is required runtime configuration and is missing or insecure"
+        )
+    return value
+
+
+def load_x402_hmac_secret() -> bytes:
+    """Load the x402 HMAC secret from the environment. Fail closed if unset."""
+    return _require_runtime_value("X402_HMAC_SECRET", min_len=16).encode("utf-8")
+
+
+def load_x402_recipient() -> str:
+    """Load the x402 recipient address from the environment. Fail closed if unset."""
+    recipient = _require_runtime_value("X402_RECIPIENT")
+    if not recipient.startswith("0x") or len(recipient) != 42:
+        raise X402ConfigurationError("X402_RECIPIENT must be a 20-byte EVM address")
+    return recipient
 
 
 # ---------------------------------------------------------------------------

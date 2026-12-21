@@ -41,6 +41,8 @@ jobs:
             tests/modules/test_congestion_rerouting.py \
             tests/modules/test_service.py \
             tests/modules/test_x402_middleware.py \
+            tests/modules/test_fail_closed_config.py \
+            tests/test_stripe_webhook_zero_exposure.py \
             --asyncio-mode=auto -v -W ignore
 
       - name: Kernel self-test (legacy)
