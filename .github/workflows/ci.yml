@@ -28,7 +28,7 @@ jobs:
       - name: Install dependencies
         run: |
           pip install --upgrade pip
-          pip install pytest pytest-asyncio fastapi httpx uvicorn cryptography "web3>=7" "eth-abi>=5"
+          pip install pytest pytest-asyncio fastapi httpx uvicorn cryptography "web3>=7" "eth-abi>=5" numpy
 
       - name: Run module test suites
         run: |
@@ -43,6 +43,7 @@ jobs:
             tests/modules/test_x402_middleware.py \
             tests/modules/test_fail_closed_config.py \
             tests/test_stripe_webhook_zero_exposure.py \
+            tests/modules/test_knowledge_graph.py \
             --asyncio-mode=auto -v -W ignore
 
       - name: Kernel self-test (legacy)
