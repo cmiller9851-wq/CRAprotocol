@@ -1,4 +1,8 @@
 name: Sovereign Settlement Reconciliation
+
+permissions:
+  contents: read
+
 on:
   push:
     branches: [ main ]
