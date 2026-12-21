@@ -5,15 +5,30 @@ Authors: QuickPrompt Solutions™ — Cory Miller, Sovereign Architect
 License: Sovereign Authorship Enforced License (SAEL v1.0)
 Distribution or relicensing without explicit sovereign license grant is prohibited.
 """
+import secrets
+
 import pytest
 import httpx
+from modules.payments.x402_core import X402Signer
 from modules.supervisor.service import app, startup, shutdown, gateway
 
 
 @pytest.mark.asyncio
-async def test_service_health_and_endpoints():
+async def test_service_health_and_endpoints(monkeypatch):
     await startup()
-    pay_hdr = {"X402-Payment": "test_pass_through"}
+    # Real cryptographic x402 header with an ephemeral test secret;
+    # dev/mock payment tokens are rejected (fail-closed).
+    secret = secrets.token_hex(32)
+    monkeypatch.setenv("X402_ENABLED", "1")
+    monkeypatch.setenv("X402_SIGNING_SECRET", secret)
+    signer = X402Signer(secret.encode("utf-8"), default_recipient=gateway.recipient)
+
+    def pay_hdr():
+        header = signer.create_authorization_header(
+            amount=int(round(gateway.default_price * 1_000_000)),
+            recipient=gateway.recipient,
+        )
+        return {"X402-Payment": header}
     transport = httpx.ASGITransport(app=app)
     async with httpx.AsyncClient(transport=transport, base_url="http://test") as c:
         # 1. free endpoints
@@ -31,13 +46,13 @@ async def test_service_health_and_endpoints():
 
         # 3. paid call succeeds + settlement header attached
         r = await c.post("/tasks/enqueue", json={"agent": "telemetry-worker", "payload": {"vid": "veh_0"}},
-                         headers=pay_hdr)
+                         headers=pay_hdr())
         assert r.status_code == 200
         assert "task_id" in r.json()
         assert r.headers.get("X402-Settlement-Status") == "CONFIRMED"
 
         # 4. unknown agent -> 400
-        r = await c.post("/tasks/enqueue", json={"agent": "no-such-agent", "payload": {}}, headers=pay_hdr)
+        r = await c.post("/tasks/enqueue", json={"agent": "no-such-agent", "payload": {}}, headers=pay_hdr())
         assert r.status_code == 400
 
         # 5. tasks list (free read)
@@ -46,7 +61,7 @@ async def test_service_health_and_endpoints():
 
         # 6. paid telemetry matrix
         coords = [(-76.920, 40.290), (-76.884, 40.264), (-77.009, 40.214)]
-        r = await c.post("/telemetry/matrix", json={"coords": coords, "labels": ["A", "B", "C"]}, headers=pay_hdr)
+        r = await c.post("/telemetry/matrix", json={"coords": coords, "labels": ["A", "B", "C"]}, headers=pay_hdr())
         assert r.status_code == 200
         assert len(r.json()["etas_min"]) == 3
 
