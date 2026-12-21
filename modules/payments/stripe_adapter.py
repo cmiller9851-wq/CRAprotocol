@@ -10,98 +10,109 @@ Distribution or relicensing without explicit sovereign license grant is prohibit
 """Stripe Connector Adapter for x402 — wires verified x402 payment events into
 the Stripe connector with zero manual data entry.
 
-Discovers the session's Stripe accounts automatically via the connector, maps
-x402 outcomes to Stripe actions (PaymentIntent creation, invoice finalization),
-and gates writes behind an explicit dry-run flag so money-moving actions require
-confirmation.
+Requires runtime Stripe account and x402 signing configuration. Missing
+configuration fails closed; there are no hardcoded account IDs, signing keys,
+or fallback placeholders.
 
 Usage:
     python stripe_x402_adapter.py               # dry-run demo (no real charges)
-    python stripe_x402_adapter.py --accounts    # list connector-discovered accounts
+    python stripe_x402_adapter.py --accounts    # list configured Stripe accounts
     python stripe_x402_adapter.py --live        # execute real connector calls
 """
 
 import argparse
 import json
-import os
 import logging
-import time
-from dataclasses import asdict, dataclass
+import os
+import re
+from dataclasses import dataclass
 from typing import Any, Dict, List, Optional
 
-from .x402_core import X402Signer, X402Verifier, X402VerifyWrapper
-# x402 is OFF by default. Signing requires X402_ENABLED=1 plus an
-# operator-supplied X402_SIGNING_SECRET and recipient in the environment;
-# no signing key, recipient, or account is hardcoded in source.
-X402_ENABLED = os.environ.get("X402_ENABLED", "").strip().lower() in {"1", "true", "yes"}
+from .x402_core import (
+    X402ConfigurationError,
+    X402Signer,
+    X402Verifier,
+    X402VerifyWrapper,
+    load_x402_hmac_secret,
+    load_x402_recipient,
+)
+
+_STRIPE_ACCOUNT_RE = re.compile(r"^acct_[A-Za-z0-9]+$")
 
 
-def _x402_secret() -> bytes:
-    if not X402_ENABLED:
-        raise RuntimeError("x402 is disabled (set X402_ENABLED=1 to enable)")
-    secret = os.environ.get("X402_SIGNING_SECRET", "")
-    if not secret:
-        raise RuntimeError("X402_SIGNING_SECRET is not configured")
-    return secret.encode("utf-8")
+def _require_stripe_account_id(name: str, value: str) -> str:
+    account_id = value.strip()
+    if not _STRIPE_ACCOUNT_RE.fullmatch(account_id):
+        raise X402ConfigurationError(
+            f"{name} must be a Stripe account id (acct_...) from runtime configuration"
+        )
+    return account_id
 
 
-def x402_sign(*args, **kwargs):
-    """Sign an x402 authorization header; fail-closed when x402 is off."""
-    secret = kwargs.pop("secret_key", None) or _x402_secret()
-    if isinstance(secret, str):
-        secret = secret.encode("utf-8")
-    recipient = kwargs.get("recipient") or os.environ.get("X402_RECIPIENT") or None
-    return X402Signer(secret, default_recipient=recipient).create_authorization_header(
-        tx_hash=kwargs.get("tx_hash"),
-        amount=kwargs.get("amount", 500000),
-        recipient=recipient,
+def x402_sign(
+    tx_hash: Optional[str] = None,
+    amount: int = 500_000,
+    recipient: Optional[str] = None,
+    secret_key: Optional[bytes] = None,
+) -> str:
+    """Sign an x402 authorization header using runtime HMAC configuration."""
+    secret = secret_key if secret_key is not None else load_x402_hmac_secret()
+    rec = recipient if recipient is not None else load_x402_recipient()
+    return X402Signer(secret, default_recipient=rec).create_authorization_header(
+        tx_hash=tx_hash, amount=amount, recipient=rec
     )
 
 
-def x402_verify(header: str, expected_amount: int = 500000, expected_recipient: Optional[str] = None):
-    """Verify an x402 header; fail-closed when x402 is off/unconfigured."""
-    recipient = expected_recipient or os.environ.get("X402_RECIPIENT", "")
-    if not recipient:
-        raise RuntimeError("X402_RECIPIENT is not configured")
-    return X402VerifyWrapper(X402Verifier(_x402_secret())).verify(
-        header, expected_amount, recipient
-    )
+def x402_verify(header: str, expected_amount: int = 500_000, expected_recipient: Optional[str] = None):
+    """Verify an x402 authorization header using runtime HMAC configuration."""
+    secret = load_x402_hmac_secret()
+    recipient = expected_recipient if expected_recipient is not None else load_x402_recipient()
+    wrapper = X402VerifyWrapper(X402Verifier(secret), jitter=False)
+    return wrapper.verify(header, expected_amount, recipient)
 
 
 # ---------------------------------------------------------------------------
-# Account discovery (connector-aware, falls back to safe demo context)
+# Account discovery (runtime configuration only; fail closed)
 # ---------------------------------------------------------------------------
+
 
 def discover_accounts() -> List[Dict[str, Any]]:
-    """Return Stripe accounts from operator configuration only.
+    """Return Stripe accounts from runtime configuration.
 
-    Set STRIPE_ACCOUNTS_JSON to a JSON list of
-    {"stripe_context": "acct_...", "livemode": bool, "name": str} objects,
-    or STRIPE_CONTEXT (plus optional STRIPE_LIVEMODE=1) for a single account.
-    No account identifiers are hardcoded; unconfigured means no accounts.
+    STRIPE_ACCOUNT_ID is the live account. STRIPE_ACCOUNT_ID_TEST is optional
+    and used only when livemode is false. Missing configuration raises.
     """
-    raw = os.environ.get("STRIPE_ACCOUNTS_JSON", "").strip()
-    if raw:
-        try:
-            parsed = json.loads(raw)
-        except json.JSONDecodeError:
-            return []
-        if isinstance(parsed, list):
-            return [a for a in parsed if isinstance(a, dict) and a.get("stripe_context")]
-        return []
-    context = os.environ.get("STRIPE_CONTEXT", "").strip()
-    if context:
-        return [{
-            "stripe_context": context,
-            "livemode": os.environ.get("STRIPE_LIVEMODE", "").strip().lower() in {"1", "true", "yes"},
-            "name": os.environ.get("STRIPE_ACCOUNT_NAME", "QuickPrompt Solutions"),
-        }]
-    return []
+    live_raw = os.environ.get("STRIPE_ACCOUNT_ID", "").strip()
+    test_raw = os.environ.get("STRIPE_ACCOUNT_ID_TEST", "").strip()
+    accounts: List[Dict[str, Any]] = []
+    if live_raw:
+        accounts.append({
+            "stripe_context": _require_stripe_account_id("STRIPE_ACCOUNT_ID", live_raw),
+            "livemode": True,
+            "name": os.environ.get("STRIPE_ACCOUNT_NAME", "configured-live"),
+        })
+    if test_raw:
+        accounts.append({
+            "stripe_context": _require_stripe_account_id("STRIPE_ACCOUNT_ID_TEST", test_raw),
+            "livemode": False,
+            "name": os.environ.get("STRIPE_ACCOUNT_NAME_TEST", "configured-test"),
+        })
+    if not accounts:
+        raise X402ConfigurationError(
+            "STRIPE_ACCOUNT_ID or STRIPE_ACCOUNT_ID_TEST is required runtime configuration"
+        )
+    return accounts
 
 
 def default_context(live: bool = False) -> str:
-    accs = [a for a in discover_accounts() if a.get("livemode") == live]
-    return accs[0]["stripe_context"] if accs else os.environ.get("STRIPE_CONTEXT", "")
+    accounts = [a for a in discover_accounts() if a.get("livemode") == live]
+    if not accounts:
+        mode = "live" if live else "test"
+        env_name = "STRIPE_ACCOUNT_ID" if live else "STRIPE_ACCOUNT_ID_TEST"
+        raise X402ConfigurationError(
+            f"{env_name} is required runtime configuration for {mode} Stripe context"
+        )
+    return accounts[0]["stripe_context"]
 
 
 # ---------------------------------------------------------------------------
@@ -121,7 +132,10 @@ class StripeX402Adapter:
 
     def __init__(self, stripe_context: Optional[str] = None, livemode: bool = False):
         self.livemode = livemode
-        self.stripe_context = stripe_context or default_context(live=livemode)
+        if stripe_context is not None:
+            self.stripe_context = _require_stripe_account_id("stripe_context", stripe_context)
+        else:
+            self.stripe_context = default_context(live=livemode)
 
     # -- read actions (always safe, executed directly) ----------------------
 
@@ -194,9 +208,6 @@ class StripeX402Adapter:
 
 def run_e2e_flow(live: bool = False, execute: bool = False) -> None:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    if not X402_ENABLED:
-        print("x402 is disabled (X402_ENABLED not set); aborting fail-closed.")
-        return
     print("\n" + "=" * 70)
     print("  x402 -> STRIPE CONNECTOR AUTO-FLOW (zero manual data entry)")
     print("=" * 70)
@@ -249,7 +260,7 @@ def run_e2e_flow(live: bool = False, execute: bool = False) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--accounts", action="store_true", help="List discovered Stripe accounts")
+    parser.add_argument("--accounts", action="store_true", help="List configured Stripe accounts")
     parser.add_argument("--live", action="store_true", help="Use livemode context")
     parser.add_argument("--execute", action="store_true", help="Confirm real writes (dangerous)")
     args = parser.parse_args()

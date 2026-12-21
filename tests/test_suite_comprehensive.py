@@ -316,7 +316,10 @@ def test_transient_retry_eventually_succeeds():
 
 
 def test_microrouter_decision_matrix():
-    router = MicroRouter(x402_signer=X402Signer(SECRET), stripe_adapter=StripeX402Adapter())
+    router = MicroRouter(
+        x402_signer=X402Signer(SECRET),
+        stripe_adapter=StripeX402Adapter(stripe_context="acct_runtimeconfig01"),
+    )
     d_usdc = router.route(PaymentIntent("i1", 100_000, "usdc", "0xM"))
     d_fiat = router.route(PaymentIntent("i2", 50_000_000, "usd", "0xM"))
     d_micro = router.route(PaymentIntent("i3", 250_000, "usd", "0xM"))
@@ -331,7 +334,10 @@ def test_microrouter_decision_matrix():
 
 
 def test_router_dispatch_prepares_rail_actions():
-    router = MicroRouter(x402_signer=X402Signer(SECRET), stripe_adapter=StripeX402Adapter())
+    router = MicroRouter(
+        x402_signer=X402Signer(SECRET),
+        stripe_adapter=StripeX402Adapter(stripe_context="acct_runtimeconfig01"),
+    )
     disp = router.dispatch(PaymentIntent("i5", 50_000_000, "usd", "0xM"))
     assert disp["action_prepared"]["rail"] == "stripe_fiat"
     assert disp["action_prepared"]["call"]["tool"] == "stripe_api_write"
@@ -358,14 +364,13 @@ def test_cdp_jwt_spec_compliance():
 
 
 def test_stripe_adapter_account_discovery(monkeypatch):
-    # No accounts are hardcoded: unconfigured discovery is empty (fail-closed).
-    monkeypatch.delenv("STRIPE_ACCOUNTS_JSON", raising=False)
-    monkeypatch.delenv("STRIPE_CONTEXT", raising=False)
-    assert discover_accounts() == []
-    monkeypatch.setenv("STRIPE_ACCOUNTS_JSON", json.dumps([
-        {"stripe_context": "acct_test_live_example", "livemode": True, "name": "Example"},
-        {"stripe_context": "acct_test_sandbox_example", "livemode": False, "name": "Example sandbox"},
-    ]))
+    monkeypatch.delenv("STRIPE_ACCOUNT_ID", raising=False)
+    monkeypatch.delenv("STRIPE_ACCOUNT_ID_TEST", raising=False)
+    with pytest.raises(Exception):
+        discover_accounts()
+
+    monkeypatch.setenv("STRIPE_ACCOUNT_ID", "acct_runtimeconfig01")
+    monkeypatch.setenv("STRIPE_ACCOUNT_ID_TEST", "acct_runtimeconfig02")
     accounts = discover_accounts()
     assert len(accounts) == 2
     assert any(a["stripe_context"].startswith("acct_") for a in accounts)

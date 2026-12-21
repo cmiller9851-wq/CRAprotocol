@@ -25,6 +25,12 @@ from modules.payments.cdp_sweep import (
     PRIMARY_WALLET,
     DEFAULT_SWEEP_DESTINATION,
 )
+from modules.payments.x402_core import (
+    X402ConfigurationError,
+    X402Verifier,
+    X402VerifyWrapper,
+    load_x402_hmac_secret,
+)
 
 app = FastAPI(title="CRA Supervisor & Telemetry Runtime", version="1.0.0")
 
@@ -35,36 +41,50 @@ _fleet = None
 # ---------------------------------------------------------------------------
 # Settlement gateway: verifies X402-Payment headers, records revenue
 # ---------------------------------------------------------------------------
+def _usdc_to_micro_units(amount_usdc: float) -> int:
+    return int(round(float(amount_usdc) * 1_000_000))
+
+
 class SettlementGateway:
-    def __init__(self, recipient: str, default_price: float = 0.01):
+    def __init__(
+        self,
+        recipient: str,
+        default_price: float = 0.01,
+        hmac_secret: Optional[bytes] = None,
+    ):
         self.recipient = recipient
         self.default_price = default_price
         self.ledger: List[Dict[str, Any]] = []
+        secret = hmac_secret if hmac_secret is not None else load_x402_hmac_secret()
+        if not isinstance(secret, (bytes, bytearray)) or len(secret) < 16:
+            raise X402ConfigurationError(
+                "X402_HMAC_SECRET is required runtime configuration and is missing or insecure"
+            )
+        self._verifier = X402VerifyWrapper(
+            X402Verifier(bytes(secret)),
+            jitter=False,
+        )
 
     def verify(self, header: str, expected_amount: float = None) -> Tuple[bool, str, Optional[Dict[str, Any]]]:
         if not isinstance(header, str) or not header.strip():
             return False, "empty payment header", None
-        header = header.strip()
-        # Fail closed: no dev/mock/demo tokens and no bare transaction
-        # hashes are accepted as payment proof. A header is only valid
-        # after cryptographic x402 verification with an operator-configured
-        # secret (X402_ENABLED=1 + X402_SIGNING_SECRET); x402 is off by
-        # default, so verification rejects until explicitly configured.
-        if os.environ.get("X402_ENABLED", "").strip().lower() not in {"1", "true", "yes"}:
-            return False, "x402 verification is disabled", None
-        secret = os.environ.get("X402_SIGNING_SECRET", "")
-        if not secret:
-            return False, "x402 signing secret is not configured", None
-        from modules.payments.x402_core import X402Verifier, X402VerifyWrapper
-        amount_micro = int(round((expected_amount or self.default_price) * 1_000_000))
-        result = X402VerifyWrapper(X402Verifier(secret.encode("utf-8"))).verify(
-            header, amount_micro, self.recipient
+        raw = header.strip()
+        auth_header = raw if raw.startswith("X402-Payment ") else f"X402-Payment {raw}"
+        amount_usdc = self.default_price if expected_amount is None else float(expected_amount)
+        result = self._verifier.verify(
+            auth_header,
+            _usdc_to_micro_units(amount_usdc),
+            self.recipient,
         )
         if not result.success:
-            return False, result.error_code.value, None
-        rec = {"tx_hash": result.payload.get("tx_hash"),
-               "amount_usdc": expected_amount or self.default_price,
-               "rail": "x402", "timestamp": time.time()}
+            reason = result.error_message or result.error_code.value
+            return False, reason, None
+        rec = {
+            "tx_hash": result.payload.get("tx_hash"),
+            "amount_usdc": amount_usdc,
+            "rail": "x402",
+            "timestamp": time.time(),
+        }
         self.ledger.append(rec)
         return True, "OK", rec
 
@@ -91,15 +111,15 @@ sweep_engine = CdpSweepEngine(
     dry_run=os.environ.get("SWEEP_LIVE", "0") != "1",
 )
 
-if os.environ.get("X402_PAYWALL_ENABLED", "1") == "1":
-    app.add_middleware(
-        X402PaywallMiddleware,
-        verifier=gateway,
-        protected_prefixes={"/telemetry/", "/tasks/"},
-        exempt_paths={"/health", "/docs", "/openapi.json", "/redoc", "/revenue", "/events", "/tasks", "/sweep"},
-        default_price_usdc=gateway.default_price,
-        recipient_address=gateway.recipient,
-    )
+# Paywall enforcement is always on. Auth fails closed on missing or invalid signatures.
+app.add_middleware(
+    X402PaywallMiddleware,
+    verifier=gateway,
+    protected_prefixes={"/telemetry/", "/tasks/"},
+    exempt_paths={"/health", "/docs", "/openapi.json", "/redoc", "/revenue", "/events", "/tasks", "/sweep"},
+    default_price_usdc=gateway.default_price,
+    recipient_address=gateway.recipient,
+)
 
 
 # ---------------------------------------------------------------------------
