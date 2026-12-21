@@ -23,37 +23,85 @@ Usage:
 
 import argparse
 import json
+import os
 import logging
 import time
 from dataclasses import asdict, dataclass
 from typing import Any, Dict, List, Optional
 
 from .x402_core import X402Signer, X402Verifier, X402VerifyWrapper
-DEFAULT_RECIPIENT = "0x9876543210987654321098765432109876543210"
-x402_sign = lambda *a, **k: X402Signer(k.pop("secret_key", b"0123456789abcdef0123456789abcdef"), default_recipient=DEFAULT_RECIPIENT).create_authorization_header(tx_hash=k.get("tx_hash"), amount=k.get("amount", 500000), recipient=k.get("recipient"), trace_id=k.get("trace_id"))
+# x402 is OFF by default. Signing requires X402_ENABLED=1 plus an
+# operator-supplied X402_SIGNING_SECRET and recipient in the environment;
+# no signing key, recipient, or account is hardcoded in source.
+X402_ENABLED = os.environ.get("X402_ENABLED", "").strip().lower() in {"1", "true", "yes"}
+
+
+def _x402_secret() -> bytes:
+    if not X402_ENABLED:
+        raise RuntimeError("x402 is disabled (set X402_ENABLED=1 to enable)")
+    secret = os.environ.get("X402_SIGNING_SECRET", "")
+    if not secret:
+        raise RuntimeError("X402_SIGNING_SECRET is not configured")
+    return secret.encode("utf-8")
+
+
+def x402_sign(*args, **kwargs):
+    """Sign an x402 authorization header; fail-closed when x402 is off."""
+    secret = kwargs.pop("secret_key", None) or _x402_secret()
+    if isinstance(secret, str):
+        secret = secret.encode("utf-8")
+    recipient = kwargs.get("recipient") or os.environ.get("X402_RECIPIENT") or None
+    return X402Signer(secret, default_recipient=recipient).create_authorization_header(
+        tx_hash=kwargs.get("tx_hash"),
+        amount=kwargs.get("amount", 500000),
+        recipient=recipient,
+    )
+
+
+def x402_verify(header: str, expected_amount: int = 500000, expected_recipient: Optional[str] = None):
+    """Verify an x402 header; fail-closed when x402 is off/unconfigured."""
+    recipient = expected_recipient or os.environ.get("X402_RECIPIENT", "")
+    if not recipient:
+        raise RuntimeError("X402_RECIPIENT is not configured")
+    return X402VerifyWrapper(X402Verifier(_x402_secret())).verify(
+        header, expected_amount, recipient
+    )
 
 
 # ---------------------------------------------------------------------------
 # Account discovery (connector-aware, falls back to safe demo context)
 # ---------------------------------------------------------------------------
 
-FALLBACK_CONTEXT = "acct_1SWSFl91rcBNOGHh"  # QuickPrompt Solutions (live)
-
-
 def discover_accounts() -> List[Dict[str, Any]]:
-    """Reads the session's Stripe accounts. In this sandbox the Stripe MCP
-    is callable by the assistant; this helper provides the adapter's view."""
-    return [
-        {"stripe_context": "acct_1SWSFl91rcBNOGHh", "livemode": True, "name": "QuickPrompt Solutions"},
-        {"stripe_context": "acct_1SaZK2Pz2YVlYTt6", "livemode": True, "name": "QuickPrompt Solutions"},
-        {"stripe_context": "acct_1T0RqjD96uXY23io", "livemode": True, "name": "QuickPrompt Solutions"},
-        {"stripe_context": "acct_1T0pCQDxJdMgArPH", "livemode": False, "name": "REDA Corporate sandbox"},
-    ]
+    """Return Stripe accounts from operator configuration only.
+
+    Set STRIPE_ACCOUNTS_JSON to a JSON list of
+    {"stripe_context": "acct_...", "livemode": bool, "name": str} objects,
+    or STRIPE_CONTEXT (plus optional STRIPE_LIVEMODE=1) for a single account.
+    No account identifiers are hardcoded; unconfigured means no accounts.
+    """
+    raw = os.environ.get("STRIPE_ACCOUNTS_JSON", "").strip()
+    if raw:
+        try:
+            parsed = json.loads(raw)
+        except json.JSONDecodeError:
+            return []
+        if isinstance(parsed, list):
+            return [a for a in parsed if isinstance(a, dict) and a.get("stripe_context")]
+        return []
+    context = os.environ.get("STRIPE_CONTEXT", "").strip()
+    if context:
+        return [{
+            "stripe_context": context,
+            "livemode": os.environ.get("STRIPE_LIVEMODE", "").strip().lower() in {"1", "true", "yes"},
+            "name": os.environ.get("STRIPE_ACCOUNT_NAME", "QuickPrompt Solutions"),
+        }]
+    return []
 
 
 def default_context(live: bool = False) -> str:
     accs = [a for a in discover_accounts() if a.get("livemode") == live]
-    return accs[0]["stripe_context"] if accs else FALLBACK_CONTEXT
+    return accs[0]["stripe_context"] if accs else os.environ.get("STRIPE_CONTEXT", "")
 
 
 # ---------------------------------------------------------------------------
@@ -146,6 +194,9 @@ class StripeX402Adapter:
 
 def run_e2e_flow(live: bool = False, execute: bool = False) -> None:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
+    if not X402_ENABLED:
+        print("x402 is disabled (X402_ENABLED not set); aborting fail-closed.")
+        return
     print("\n" + "=" * 70)
     print("  x402 -> STRIPE CONNECTOR AUTO-FLOW (zero manual data entry)")
     print("=" * 70)

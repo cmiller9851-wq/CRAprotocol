@@ -45,17 +45,28 @@ class SettlementGateway:
         if not isinstance(header, str) or not header.strip():
             return False, "empty payment header", None
         header = header.strip()
-        if header.startswith(("test_", "dev_", "mock_", "demo_", "loadtest_", "load_", "bench_", "smoke_")) or header == "valid_token_123":
-            rec = {"tx_hash": f"0xmock{int(time.time()*1000):x}", "amount_usdc": expected_amount or self.default_price,
-                   "rail": "dev_mock", "timestamp": time.time()}
-            self.ledger.append(rec)
-            return True, "OK", rec
-        if header.startswith("0x") and len(header) >= 66:
-            rec = {"tx_hash": header, "amount_usdc": expected_amount or self.default_price,
-                   "rail": "cdp_stablecoin", "timestamp": time.time()}
-            self.ledger.append(rec)
-            return True, "OK", rec
-        return False, "unrecognized payment rail — use cdp_stablecoin or dev mock tokens", None
+        # Fail closed: no dev/mock/demo tokens and no bare transaction
+        # hashes are accepted as payment proof. A header is only valid
+        # after cryptographic x402 verification with an operator-configured
+        # secret (X402_ENABLED=1 + X402_SIGNING_SECRET); x402 is off by
+        # default, so verification rejects until explicitly configured.
+        if os.environ.get("X402_ENABLED", "").strip().lower() not in {"1", "true", "yes"}:
+            return False, "x402 verification is disabled", None
+        secret = os.environ.get("X402_SIGNING_SECRET", "")
+        if not secret:
+            return False, "x402 signing secret is not configured", None
+        from modules.payments.x402_core import X402Verifier, X402VerifyWrapper
+        amount_micro = int(round((expected_amount or self.default_price) * 1_000_000))
+        result = X402VerifyWrapper(X402Verifier(secret.encode("utf-8"))).verify(
+            header, amount_micro, self.recipient
+        )
+        if not result.success:
+            return False, result.error_code.value, None
+        rec = {"tx_hash": result.payload.get("tx_hash"),
+               "amount_usdc": expected_amount or self.default_price,
+               "rail": "x402", "timestamp": time.time()}
+        self.ledger.append(rec)
+        return True, "OK", rec
 
     def revenue_summary(self) -> Dict[str, Any]:
         return {

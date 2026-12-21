@@ -357,10 +357,18 @@ def test_cdp_jwt_spec_compliance():
         pytest.skip("cryptography not installed")
 
 
-def test_stripe_adapter_account_discovery():
+def test_stripe_adapter_account_discovery(monkeypatch):
+    # No accounts are hardcoded: unconfigured discovery is empty (fail-closed).
+    monkeypatch.delenv("STRIPE_ACCOUNTS_JSON", raising=False)
+    monkeypatch.delenv("STRIPE_CONTEXT", raising=False)
+    assert discover_accounts() == []
+    monkeypatch.setenv("STRIPE_ACCOUNTS_JSON", json.dumps([
+        {"stripe_context": "acct_test_live_example", "livemode": True, "name": "Example"},
+        {"stripe_context": "acct_test_sandbox_example", "livemode": False, "name": "Example sandbox"},
+    ]))
     accounts = discover_accounts()
-    assert len(accounts) >= 3
+    assert len(accounts) == 2
     assert any(a["stripe_context"].startswith("acct_") for a in accounts)
     live = [a for a in accounts if a.get("livemode")]
     test = [a for a in accounts if not a.get("livemode")]
-    assert len(live) >= 1 and len(test) >= 1
+    assert len(live) == 1 and len(test) == 1
