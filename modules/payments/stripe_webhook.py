@@ -34,6 +34,11 @@ from dataclasses import asdict, dataclass, field
 from enum import Enum
 from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple, Union
 
+try:
+    from modules.governance.gate import evaluate as _cra_gate_evaluate
+except Exception:  # standalone copy without the governance package
+    _cra_gate_evaluate = None  # CONFIRMED settlements fail closed below
+
 
 # ---------------------------------------------------------------------------
 # Strict settlement record schema
@@ -230,6 +235,7 @@ class StripeWebhookProcessor:
         self.ledger = ledger or SettlementLedger()
         self.on_settlement = on_settlement
         self.log = logger or logging.getLogger("stripe.webhook")
+        self._gate_prev_sha256: Optional[str] = None
 
     def process(self, raw_body: bytes, sig_header: str) -> Tuple[bool, str, Optional[SettlementRecord]]:
         ok, reason = verify_stripe_signature(
@@ -266,6 +272,43 @@ class StripeWebhookProcessor:
         currency = obj.get("currency", "usd")
         obj_id = obj.get("id", "none")
 
+        # CRA x SAEL gate: a settlement may only move to CONFIRMED when
+        # Gate 1 (verified counterparty signature: Stripe's webhook HMAC,
+        # verified above) and Gate 3 (external finality anchor: the Stripe
+        # ledger object id) both pass. Gate 2 is the gate's SHA-256 proof
+        # chain, linked across confirmations via _gate_prev_sha256.
+        # Fail closed: no gate, no anchor, or BLOCKED -> nothing recorded,
+        # event not marked seen, so a corrected redelivery can confirm.
+        gate_receipt: Optional[Dict[str, Any]] = None
+        if status == SettlementStatus.CONFIRMED:
+            if _cra_gate_evaluate is None:
+                return False, "CRA gate unavailable; settlement confirmation blocked (fail-closed)", None
+            anchor = obj_id if obj_id and obj_id != "none" else None
+            receipt = _cra_gate_evaluate(
+                {
+                    "id": event_id,
+                    "action": f"stripe_settlement_confirm:{event_type}",
+                    "gate1": {"type": "counterparty_signature", "verified": True, "ref": event_id},
+                    "gate3": {"type": "bank_ledger", "verified": bool(anchor), "ref": anchor},
+                    "remediation": "redeliver with the Stripe ledger object id present",
+                },
+                previous_stage_sha256=self._gate_prev_sha256,
+            )
+            if receipt["disposition"] != "ALLOW":
+                reasons = "; ".join(
+                    g["reason"] for g in receipt["gates"].values() if not g["pass"]
+                )
+                self.log.warning("CRA gate blocked settlement %s: %s", event_id, reasons)
+                return False, f"CRA gate blocked settlement confirmation: {reasons}", None
+            self._gate_prev_sha256 = receipt["receipt_sha256"]
+            gate_receipt = {
+                "disposition": receipt["disposition"],
+                "receipt_sha256": receipt["receipt_sha256"],
+                "external_anchor": receipt["external_anchor"],
+                "gates": receipt["gates"],
+                "sael": receipt["sael"],
+            }
+
         rec = SettlementRecord(
             settlement_id=f"set_{event_id}",
             x402_tx_hash=tx_hash,
@@ -280,6 +323,7 @@ class StripeWebhookProcessor:
                 "customer": obj.get("customer"),
                 "invoice": obj.get("invoice"),
                 "recipient": meta.get("x402_recipient"),
+                "cra_gate": gate_receipt,
             },
         )
         self.ledger.record(rec)
