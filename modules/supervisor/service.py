@@ -7,10 +7,11 @@ Distribution or relicensing without explicit sovereign license grant is prohibit
 """
 
 import asyncio
+import hmac
 import os
 import time
 from typing import Any, Dict, List, Tuple, Optional
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from modules.supervisor import (
     Supervisor,
@@ -111,6 +112,51 @@ sweep_engine = CdpSweepEngine(
     dry_run=os.environ.get("SWEEP_LIVE", "0") != "1",
 )
 
+# ---------------------------------------------------------------------------
+# Sweep admin auth: POST /sweep moves (or simulates moving) funds, so it is
+# never unauthenticated. Fail closed:
+#   * SWEEP_ADMIN_TOKEN unset/short  -> 503, sweep never runs.
+#   * Missing/wrong token            -> 401 (constant-time comparison).
+#   * force=true additionally requires SWEEP_FORCE_ENABLED=1 in the
+#     environment; an authenticated caller alone cannot force a sweep past
+#     the threshold/cooldown guards, and force never flips dry_run off
+#     (dry-run is governed solely by SWEEP_LIVE at engine construction).
+# Env is read per-request so token rotation / force toggling needs no restart
+# of the module import, and tests can monkeypatch it.
+# ---------------------------------------------------------------------------
+_SWEEP_ADMIN_TOKEN_ENV = "SWEEP_ADMIN_TOKEN"
+_SWEEP_FORCE_ENABLED_ENV = "SWEEP_FORCE_ENABLED"
+_MIN_SWEEP_ADMIN_TOKEN_LEN = 16
+
+
+def _sweep_force_enabled() -> bool:
+    return os.environ.get(_SWEEP_FORCE_ENABLED_ENV, "0") == "1"
+
+
+def _require_sweep_admin(request: Request) -> None:
+    expected = os.environ.get(_SWEEP_ADMIN_TOKEN_ENV, "")
+    if len(expected) < _MIN_SWEEP_ADMIN_TOKEN_LEN:
+        raise HTTPException(503, "sweep admin auth is not configured")
+    presented = request.headers.get("x-sweep-admin-token", "")
+    if not presented:
+        auth = request.headers.get("authorization", "")
+        if auth.lower().startswith("bearer "):
+            presented = auth[7:].strip()
+    if not presented or not hmac.compare_digest(
+        presented.encode("utf-8"), expected.encode("utf-8")
+    ):
+        raise HTTPException(401, "unauthorized")
+
+
+def _gate_sweep_force(force: bool) -> bool:
+    """Return the effective force flag; reject force unless explicitly enabled."""
+    if force and not _sweep_force_enabled():
+        raise HTTPException(
+            403, "force sweep is disabled; set SWEEP_FORCE_ENABLED=1 to enable"
+        )
+    return bool(force)
+
+
 # Paywall enforcement is always on. Auth fails closed on missing or invalid signatures.
 app.add_middleware(
     X402PaywallMiddleware,
@@ -148,7 +194,11 @@ async def startup():
         return DistanceMatrixProcessor(mat).eta_matrix_minutes()
 
     async def sweep_worker(payload):
-        force = payload.get("force", False) if isinstance(payload, dict) else False
+        # Enqueued payloads (reachable via the paid /tasks/enqueue route) must
+        # not be able to force a sweep: honor force only when the operator
+        # has explicitly enabled it in the environment.
+        requested = payload.get("force", False) if isinstance(payload, dict) else False
+        force = bool(requested) and _sweep_force_enabled()
         return await asyncio.to_thread(sweep_engine.sweep, force)
 
     _supervisor.register(AgentSpec("telemetry-worker", telemetry_worker, policy, heartbeat_interval_s=hb))
@@ -201,8 +251,12 @@ async def sweep_status():
 
 
 @app.post("/sweep")
-async def run_sweep(force: bool = False):
-    return await asyncio.to_thread(sweep_engine.sweep, force=force)
+async def run_sweep(request: Request, force: bool = False):
+    _require_sweep_admin(request)
+    effective_force = _gate_sweep_force(force)
+    # force bypasses only the engine's threshold/cooldown guards; it never
+    # disables dry_run, which stays as configured via SWEEP_LIVE.
+    return await asyncio.to_thread(sweep_engine.sweep, force=effective_force)
 
 
 # ---------------------------------------------------------------------------
