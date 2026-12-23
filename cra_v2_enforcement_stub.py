@@ -11,8 +11,11 @@ class EnforcementStub:
         print(f"STUB INITIALIZED: {self.clearance}")
 
     def audit(self, query):
+        # Fail closed: this stub performs no real audit, so it must never
+        # report success. Wire a real auditor before relying on this path.
         print(f"AUDITING: {query}")
-        return True
+        print("FAIL-CLOSED: EnforcementStub has no real audit implementation; denying.")
+        return False
 
 if __name__ == "__main__":
     try:

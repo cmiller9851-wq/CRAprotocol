@@ -39,8 +39,8 @@ class SchemaRegistry:
     def validate(self, name: str, payload: Dict[str, Any]) -> bool:
         schema = self.get_schema(name)
         if schema is None:
-            # No schema registered → treat as permissive but loggable
-            return True
+            # Fail closed: an unregistered schema validates nothing.
+            return False
 
         # Minimal dynamic validation: required fields + type checks
         required = schema.get("required", [])
