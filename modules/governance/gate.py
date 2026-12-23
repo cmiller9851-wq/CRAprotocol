@@ -32,10 +32,23 @@ def _gate3(ev):
     if not ev.get("ref"): return False, "anchor ref missing"
     return True, "pass"
 
+def _gate2(stages, initial_prev):
+    """Real Gate 2 check: recompute every stage hash and verify linkage."""
+    prev = initial_prev
+    for s in stages:
+        if s.get("previous_stage_sha256") != prev:
+            return False, "hash chain linkage broken"
+        rec = {k: v for k, v in s.items() if k != "sha256"}
+        if sha(rec) != s.get("sha256"):
+            return False, "hash chain recomputation mismatch"
+        prev = s["sha256"]
+    return True, "sha256 hash chain recomputed and linked, SAEL attribution"
+
 def evaluate(item, previous_stage_sha256=None, ts=None):
     """item: {id, action, gate1:{type,verified,ref,unilateral?}, gate3:{...}, remediation}"""
     ts = ts or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     prev = previous_stage_sha256 or ("0" * 64)
+    initial_prev = prev
     g1, r1 = _gate1(item.get("gate1"))
     g3, r3 = _gate3(item.get("gate3"))
     stages = []
@@ -45,10 +58,11 @@ def evaluate(item, previous_stage_sha256=None, ts=None):
         rec = {"stage": name, "utc": ts, "previous_stage_sha256": prev, "payload": payload}
         rec["sha256"] = sha(rec)
         stages.append(rec); prev = rec["sha256"]
-    allow = g1 and g3  # Gate 2 = hash chain above, always computed & verifiable
+    g2, r2 = _gate2(stages, initial_prev)
+    allow = g1 and g2 and g3
     return {"id": item["id"], "action": item["action"], "disposition": "ALLOW" if allow else "BLOCKED",
             "gates": {"gate1_authority": {"pass": g1, "reason": r1},
-                      "gate2_provenance": {"pass": True, "reason": "sha256 hash chain, SAEL attribution"},
+                      "gate2_provenance": {"pass": g2, "reason": r2},
                       "gate3_external_finality": {"pass": g3, "reason": r3}},
             "proof_chain": [{k: s[k] for k in ("stage", "utc", "sha256", "previous_stage_sha256")} for s in stages],
             "external_anchor": (item.get("gate3") or {}).get("ref") if g3 else None,
