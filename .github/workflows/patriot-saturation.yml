@@ -22,4 +22,4 @@ jobs:
           node-version: 24
 
       - name: Run Sovereign Cycle
-        run: python3 patriot_v2.0_sovereign_master.py full
+        run: python3 scripts/patriot_v2.0_sovereign_master.py full
