@@ -27,3 +27,6 @@ venv/
 # Local artifacts
 .DS_Store
 *.log
+
+# Lean build products
+QPS/.lake/
