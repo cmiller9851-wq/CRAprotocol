@@ -17,8 +17,6 @@ jobs:
     steps:
       - name: Checkout with Node 24
         uses: actions/checkout@v4
-        with:
-          node-version: 24  # Explicit override for deprecation
 
       - name: Install Node 24
         uses: actions/setup-node@v4
