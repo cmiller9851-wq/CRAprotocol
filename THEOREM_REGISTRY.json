@@ -1,0 +1,94 @@
+{
+  "directive": "QPS_FORMAL_MATHEMATICAL_SYNTHESIS_V1",
+  "formula_id": "QPS_CANDIDATE_V1",
+  "status": "candidate_synthesis",
+  "originality_claim": false,
+  "purpose": "REVIEW_PRIORITY_ONLY",
+  "foundation": {
+    "proof_assistant": "Lean 4",
+    "toolchain": "leanprover/lean4:v4.37.1",
+    "library": "Lean core Rat",
+    "forbidden": ["sorry", "admit", "sorryAx", "native_decide", "unapproved extra axioms"],
+    "observed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "theorems": [
+    {
+      "id": "QPS.q_mem_unit",
+      "statement": "If D,P,G,R are in [0,1] and weights are a convex combination, then 0 <= Q <= 1.",
+      "lean": "QPS/Synthesis.lean",
+      "depends_on": ["QPS.mix_mem_unit", "QPS.sub_one_nonneg", "QPS.sub_one_le_one"]
+    },
+    {
+      "id": "QPS.q_mono_P",
+      "statement": "Q is monotone nondecreasing in P when D is in [0,1] and alpha >= 0.",
+      "lean": "QPS/Synthesis.lean",
+      "depends_on": ["QPS.mix_mono_P"]
+    },
+    {
+      "id": "QPS.q_mono_G",
+      "statement": "Q is monotone nondecreasing in G when D is in [0,1] and beta >= 0.",
+      "lean": "QPS/Synthesis.lean",
+      "depends_on": ["QPS.mix_mono_G"]
+    },
+    {
+      "id": "QPS.q_mono_R",
+      "statement": "Q is monotone nondecreasing in R when D is in [0,1] and gamma >= 0.",
+      "lean": "QPS/Synthesis.lean",
+      "depends_on": ["QPS.mix_mono_R"]
+    },
+    {
+      "id": "QPS.q_antitone_D",
+      "statement": "Q is antitone in D on the unit domain.",
+      "lean": "QPS/Synthesis.lean",
+      "depends_on": ["QPS.one_sub_antitone", "QPS.mix_nonneg"]
+    },
+    {
+      "id": "QPS.q_zero_of_full_fidelity",
+      "statement": "If D = 1 then Q = 0.",
+      "lean": "QPS/Synthesis.lean",
+      "depends_on": []
+    },
+    {
+      "id": "QPS.bayesEvidence_pos",
+      "statement": "Bayes evidence is positive when the prior is in [0,1] and both likelihoods are positive.",
+      "lean": "QPS/Synthesis.lean",
+      "depends_on": ["QPS.add_pos_of_nonneg_of_pos"]
+    },
+    {
+      "id": "QPS.growthDenom_pos",
+      "statement": "A + Aref > 0 when A >= 0 and Aref > 0.",
+      "lean": "QPS/Synthesis.lean",
+      "depends_on": ["QPS.add_pos_of_nonneg_of_pos"]
+    },
+    {
+      "id": "QPS.fidelityDenom_pos",
+      "statement": "The fidelity denominator is the supplied positive total.",
+      "lean": "QPS/Synthesis.lean",
+      "depends_on": []
+    },
+    {
+      "id": "QPS.bayesPosterior_mem_unit",
+      "statement": "The exact Bayes posterior lies in [0,1] on the declared domain.",
+      "lean": "QPS/Synthesis.lean",
+      "depends_on": ["QPS.bayesEvidence_pos", "QPS.div_nonneg_of_pos", "QPS.div_le_one_of_le"]
+    },
+    {
+      "id": "QPS.singularityGrowth_mem_unit",
+      "statement": "Normalized growth G = A/(A+Aref) lies in [0,1].",
+      "lean": "QPS/Synthesis.lean",
+      "depends_on": ["QPS.growthDenom_pos"]
+    },
+    {
+      "id": "QPS.constraintFidelity_mem_unit",
+      "statement": "Constraint fidelity lies in [0,1] when 0 <= satisfied <= total and total > 0.",
+      "lean": "QPS/Synthesis.lean",
+      "depends_on": ["QPS.div_nonneg_of_pos", "QPS.div_le_one_of_le"]
+    },
+    {
+      "id": "QPS.bayesPosterior_scale_invariant",
+      "statement": "The exact Bayes posterior is invariant under common positive likelihood scaling.",
+      "lean": "QPS/Synthesis.lean",
+      "depends_on": ["QPS.bayesEvidence_pos"]
+    }
+  ]
+}
