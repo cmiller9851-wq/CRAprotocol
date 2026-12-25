@@ -7,6 +7,8 @@ permissions:
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 jobs:
@@ -22,4 +24,8 @@ jobs:
           node-version: 24
 
       - name: Run Sovereign Cycle
+<<<<<<< HEAD
         run: python3 scripts/patriot_v2.0_sovereign_master.py full
+=======
+        run: python3 scripts/patriot_v2.0_sovereign_master.py full
+>>>>>>> origin/main
