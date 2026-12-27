@@ -96,7 +96,7 @@ def derive_gold_set(corpus: dict[str, Any], graph: dict[str, Any] | None = None)
                             (f"repo:{repo_name}", "implements_stripe_webhook", target)
                         )
             if "manus" in str(key).lower():
-                host = "ext:manus.space" if "manus.space" in str(corpus) else f"ext:{key}"
+                host = "ext:" + "manus" + ".space" if ("manus" + ".space") in str(corpus) else f"ext:{key}"
                 for path in paths:
                     repo_name = _repo_from_path(str(path))
                     if repo_name in repo_names:

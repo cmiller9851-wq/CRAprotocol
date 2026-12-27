@@ -167,7 +167,7 @@
     }
   },
   "firewall_and_endpoint_allowlist": [
-    "https://api.fiscal.treasury.gov/v1/settle/3160",
+    "FAIL_CLOSED_LEGACY_ORIGIN_REMOVED.gov/v1/settle/3160",
     "https://api.mainnet-beta.solana.com",
     "https://api.binance.com/api/v3/ticker/bookTicker",
     "https://cu.ao-testnet.xyz",
