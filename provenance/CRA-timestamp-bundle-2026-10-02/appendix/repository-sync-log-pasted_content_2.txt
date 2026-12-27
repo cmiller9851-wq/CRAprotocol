@@ -29,18 +29,18 @@ globallink-dpos-llp-mvp: Using SSH key ssh-rsa 4096 ac:af:76:a3:ea:6c:43:49:6d:a
 SSH: SSH handshake complete
 SSH: Authenticating with SSH key from file for user 'git'
 SSH: SSH handshake complete
-Requesting credentials for git@gitlab.com:cmiller9851-group/cmiller9851-project.git (user: git, allowed: SSH key)
+Requesting credentials for REDACTED_EMAIL:cmiller9851-group/cmiller9851-project.git (user: git, allowed: SSH key)
 cmiller9851-project: Using SSH key ssh-rsa 4096 ac:af:76:a3:ea:6c:43:49:6d:a5:88:ae:c2:bb:8d:b4
 
 SSH: Authenticating with SSH key from file for user 'git'
 SSH: SSH handshake complete
-Requesting credentials for git@gitlab.com:cmiller9851/cra-protocol-v2.1-validator-sync.git (user: git, allowed: SSH key)
+Requesting credentials for REDACTED_EMAIL:cmiller9851/cra-protocol-v2.1-validator-sync.git (user: git, allowed: SSH key)
 cra-protocol-v2.1-validator-sync: Using SSH key ssh-rsa 4096 ac:af:76:a3:ea:6c:43:49:6d:a5:88:ae:c2:bb:8d:b4
 
 SSH: Authenticating with SSH key from file for user 'git'
 SSH: Authentication successful
 SSH: Opening SSH channel
-Requesting credentials for git@gitlab.com:cmiller9851-group/cmiller9851-project.git (user: git, allowed: SSH key)
+Requesting credentials for REDACTED_EMAIL:cmiller9851-group/cmiller9851-project.git (user: git, allowed: SSH key)
 cmiller9851-project-2: Using SSH key ssh-rsa 4096 ac:af:76:a3:ea:6c:43:49:6d:a5:88:ae:c2:bb:8d:b4
 
 SSH: Authenticating with SSH key from file for user 'git'
@@ -146,8 +146,8 @@ SSH: Creating SSH session for github.com:22
 SSH: Starting SSH handshake
 SSH: SSH handshake complete
 SSH: SSH handshake complete
-Requesting credentials for git@gitlab.com:cmiller9851/cra-protocol-v2.1-validator-sync.git (user: git, allowed: SSH key)
-Requesting credentials for git@gitlab.com:cmiller9851/cra-protocol-v2.1-validator-sync.git (user: git, allowed: SSH key)
+Requesting credentials for REDACTED_EMAIL:cmiller9851/cra-protocol-v2.1-validator-sync.git (user: git, allowed: SSH key)
+Requesting credentials for REDACTED_EMAIL:cmiller9851/cra-protocol-v2.1-validator-sync.git (user: git, allowed: SSH key)
 SSH: Authentication successful
 SSH: Opening SSH channel
 cra-protocol-v2.1-validator-sync-2: Using SSH key ssh-rsa 4096 ac:af:76:a3:ea:6c:43:49:6d:a5:88:ae:c2:bb:8d:b4
