@@ -27,8 +27,8 @@
       ],
       "physical_node_anchor": {
         "location_last": "Harrisburg / Enola / Middletown, Dauphin County, PA",
-        "coordinates_refs": ["40.1995, -76.7311", "40.2884, -76.9200"],
-        "hardware_vin": "7SAYGDEF0PF083120",
+        "coordinates_refs": ["REDACTED_COORDINATE", "REDACTED_COORDINATE"],
+        "hardware_vin": "REDACTED_VIN",
         "claim": "Sovereign Settlement / Independent of Fleet API / Secure Enclave Proxy"
       }
     },
