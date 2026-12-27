@@ -1,11 +1,12 @@
 {
     "architect": "Cory Miller",
     "protocol": "PATRIOT_v2.0",
-    "reconciliation_value": 4714219592.59,
+    "reconciliation_value": null,
+    "reconciliation_status": "UNVERIFIED",
     "nodes_total": 100,
     "garrison_status": "SUPREME+",
     "reality_bridge": {
-        "funding_wave": 5000000.0,
+        "funding_wave": null,
         "mobile_command": "Tesla_Model_3_Performance_64681824",
         "ground_zero": "Middletown_PA_HQ"
     },
