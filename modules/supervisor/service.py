@@ -23,7 +23,6 @@ from modules.telemetry import MapboxClient, DistanceMatrixProcessor, make_synthe
 from modules.payments.middleware import X402PaywallMiddleware
 from modules.payments.cdp_sweep import (
     CdpSweepEngine,
-    PRIMARY_WALLET,
     DEFAULT_SWEEP_DESTINATION,
 )
 from modules.payments.x402_core import (
@@ -31,6 +30,7 @@ from modules.payments.x402_core import (
     X402Verifier,
     X402VerifyWrapper,
     load_x402_hmac_secret,
+    load_x402_recipient,
 )
 
 app = FastAPI(title="CRA Supervisor & Telemetry Runtime", version="1.0.0")
@@ -100,12 +100,12 @@ class SettlementGateway:
 
 
 gateway = SettlementGateway(
-    recipient=os.environ.get("X402_RECIPIENT", PRIMARY_WALLET),
+    recipient=load_x402_recipient(),
     default_price=float(os.environ.get("X402_PRICE_USDC", "0.01")),
 )
 
 sweep_engine = CdpSweepEngine(
-    primary_wallet=os.environ.get("X402_RECIPIENT", PRIMARY_WALLET),
+    primary_wallet=load_x402_recipient(),
     sweep_destination=os.environ.get("SWEEP_DESTINATION", DEFAULT_SWEEP_DESTINATION),
     min_threshold_usdc=float(os.environ.get("SWEEP_THRESHOLD_USDC", "5.0")),
     cooldown_seconds=int(os.environ.get("SWEEP_COOLDOWN_SECONDS", "1800")),

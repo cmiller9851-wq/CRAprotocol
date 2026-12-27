@@ -1696,7 +1696,7 @@
       ],
       "status": "PROPOSED_NOT_APPLIED",
       "x402_asset": "USDC (Base eip155:8453, 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913)",
-      "x402_pay_to": "0x421949b526e7e215a64e88e6f4cee6abd10a2500"
+      "x402_pay_to": "REDACTED_WALLET"
     }
   },
   "verified_audit_findings": {

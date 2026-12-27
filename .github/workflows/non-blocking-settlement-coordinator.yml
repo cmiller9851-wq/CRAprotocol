@@ -94,7 +94,7 @@ jobs:
 
       - name: Upload sanitized Stripe artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: stripe-observation-${{ github.run_id }}
           path: artifacts/stripe-summary.json
@@ -143,7 +143,7 @@ jobs:
 
       - name: Upload sanitized wallet artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: wallet-observation-${{ github.run_id }}
           path: artifacts/wallet-summary.json

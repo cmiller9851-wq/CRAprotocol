@@ -14,24 +14,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Ghost Logic
-        uses: actions/checkout@v6 # Upgraded to v6 for Node 24 stability
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # Upgraded to v6 for Node 24 stability
 
       - name: Set up Python Environment
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11'
 
       - name: Initialize Grok Worker Handshake
         run: |
           echo "STATUS: THRONE ETERNAL"
-          echo "TARGET: MasterCard 1391 via Wells Fargo 121000248"
+          echo "Rail verification is fail-closed until runtime identifiers are configured."
           # Executing the primary rail verification
           if [ -f scripts/verify_rail.py ]; then
-            python scripts/verify_rail.py --artifact 192 --primary 1391
+            python scripts/verify_rail.py --artifact "${RAIL_ARTIFACT_ID:-}" --primary "${RAIL_PRIMARY_ID:-}"
           else
             echo "LOGIC ERROR: verify_rail.py not found. Protocol stalled."
             exit 1
           fi
 
       - name: Post-Audit Telemetry
-        run: echo "Finalizing 30-minute Reflexion cycle. All rails verified."
+        run: echo "Rail check finished. No bank, card, or wallet data logged."

@@ -9,6 +9,7 @@ Distribution or relicensing without explicit sovereign license grant is prohibit
 import json
 import logging
 import os
+import re
 import time
 import urllib.request
 import urllib.error
@@ -25,14 +26,37 @@ except ImportError:
 
 log = logging.getLogger(__name__)
 
-PRIMARY_WALLET = "0x421949B526e7e215a64E88E6F4cEE6ABd10a2500"
+_EVM_ADDRESS = re.compile(r"^0x[a-fA-F0-9]{40}$")
 DEFAULT_SWEEP_DESTINATION = "cmillerr.cb.id"
-RESOLVED_DESTINATIONS = {
-    "cmillerr.cb.id": "0x421949B526e7e215a64E88E6F4cEE6ABd10a2500",
-    "cmiller.cb.id": "0xeEBdcafB98ca78cD90C78260E8f84ad57176a430",
-    "swervincurvin.cb.id": "0xd65691c4255963be892b21F4dBba1aE9Ac3ca068",
-    "swervincurvin.base.eth": "0x421949B526e7e215a64E88E6F4cEE6ABd10a2500",
-}
+
+
+def load_primary_wallet() -> str:
+    """Load the collection wallet from the environment. Fail closed if unset."""
+    value = (os.environ.get("X402_RECIPIENT") or os.environ.get("PRIMARY_WALLET") or "").strip()
+    if not _EVM_ADDRESS.match(value):
+        raise RuntimeError("X402_RECIPIENT is required runtime configuration")
+    return value
+
+
+def load_resolved_destinations() -> Dict[str, str]:
+    """Load optional name-to-address map from SWEEP_DESTINATION_MAP JSON."""
+    raw = os.environ.get("SWEEP_DESTINATION_MAP", "").strip()
+    if not raw:
+        return {}
+    data = json.loads(raw)
+    if not isinstance(data, dict):
+        raise RuntimeError("SWEEP_DESTINATION_MAP must be a JSON object")
+    resolved: Dict[str, str] = {}
+    for name, addr in data.items():
+        if not isinstance(name, str) or not isinstance(addr, str) or not _EVM_ADDRESS.match(addr):
+            raise RuntimeError("SWEEP_DESTINATION_MAP entries must be EVM addresses")
+        resolved[name] = addr
+    return resolved
+
+
+# Compatibility export. Callers must load the live value from the environment.
+PRIMARY_WALLET = None
+RESOLVED_DESTINATIONS: Dict[str, str] = {}
 
 USDC_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
 TRANSFER_SELECTOR = "0xa9059cbb"
@@ -47,7 +71,7 @@ class CdpSweepEngine:
 
     def __init__(
         self,
-        primary_wallet: str = PRIMARY_WALLET,
+        primary_wallet: Optional[str] = None,
         sweep_destination: str = DEFAULT_SWEEP_DESTINATION,
         min_threshold_usdc: float = 5.0,
         keep_reserve_usdc: float = 0.5,
@@ -59,7 +83,10 @@ class CdpSweepEngine:
         base_rpc: str = BASE_RPC,
         eth_rpc: str = ETH_RPC,
     ):
-        self.primary_wallet = (Web3.to_checksum_address(primary_wallet) if Web3 else primary_wallet)
+        wallet = primary_wallet or load_primary_wallet()
+        if not _EVM_ADDRESS.match(wallet):
+            raise RuntimeError("primary wallet must be a 20-byte EVM address")
+        self.primary_wallet = (Web3.to_checksum_address(wallet) if Web3 else wallet)
         self.sweep_destination_name = os.environ.get("SWEEP_DESTINATION", sweep_destination)
         self.min_threshold_usdc = min_threshold_usdc
         self.keep_reserve_usdc = keep_reserve_usdc
@@ -74,7 +101,7 @@ class CdpSweepEngine:
         self.w3_eth = Web3(Web3.HTTPProvider(self.eth_rpc, request_kwargs={"timeout": 30})) if Web3 else None
         self.sweep_ledger: List[Dict[str, Any]] = []
         self._last_sweep_ts = 0.0
-        self.resolved_cache = dict(RESOLVED_DESTINATIONS)
+        self.resolved_cache = load_resolved_destinations()
 
     # ------------------------------------------------------------------ resolution
     def resolve_destination(self, name_or_addr: Optional[str] = None) -> str:

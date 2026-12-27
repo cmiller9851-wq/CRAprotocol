@@ -8,17 +8,23 @@ Distribution or relicensing without explicit sovereign license grant is prohibit
 import pytest
 from modules.payments.cdp_sweep import (
     CdpSweepEngine,
-    PRIMARY_WALLET,
-    DEFAULT_SWEEP_DESTINATION,
-    RESOLVED_DESTINATIONS,
     USDC_BASE,
     TRANSFER_SELECTOR,
 )
 
+TEST_PRIMARY = "0x" + "11" * 20
+TEST_DEST = "0x" + "22" * 20
+TEST_MAP = {
+    "cmiller.cb.id": TEST_DEST,
+    "cmillerr.cb.id": TEST_PRIMARY,
+}
+
 
 def _engine(**kw):
     # offline mocks by default: simulate non-empty balance
+    kw.setdefault("primary_wallet", TEST_PRIMARY)
     e = CdpSweepEngine(min_threshold_usdc=kw.pop("min_threshold_usdc", 5.0), keep_reserve_usdc=kw.pop("keep_reserve_usdc", 0.5), cooldown_seconds=kw.pop("cooldown_seconds", 600), dry_run=kw.pop("dry_run", True), **kw)
+    e.resolved_cache = dict(TEST_MAP)
     e._eth_balance = lambda r, a: 0.1
     e._erc20_balance = lambda r, t, h, decimals=6: 25.5
     return e
@@ -26,8 +32,8 @@ def _engine(**kw):
 
 def test_destination_resolution_cache():
     e = _engine()
-    assert e.resolve_destination("cmiller.cb.id") == RESOLVED_DESTINATIONS["cmiller.cb.id"]
-    assert e.resolve_destination("cmillerr.cb.id") == RESOLVED_DESTINATIONS["cmillerr.cb.id"]
+    assert e.resolve_destination("cmiller.cb.id") == TEST_MAP["cmiller.cb.id"]
+    assert e.resolve_destination("cmillerr.cb.id") == TEST_MAP["cmillerr.cb.id"]
 
 
 def test_destination_resolution_raw_address():
@@ -81,8 +87,8 @@ def test_dry_run_sweep_simulation():
     assert r["status"] == "simulated"
     assert r["mode"] == "dry-run"
     assert r["asset"] == "USDC_BASE"
-    assert r["from"] == PRIMARY_WALLET
-    assert r["to"] == RESOLVED_DESTINATIONS["cmiller.cb.id"]
+    assert r["from"] == TEST_PRIMARY
+    assert r["to"] == TEST_MAP["cmiller.cb.id"]
     assert r["amount_usdc"] == 25.0
     assert r["tx_hash"].startswith("0xsim")
     assert r["calldata_preview"].startswith(TRANSFER_SELECTOR)
@@ -123,9 +129,16 @@ def test_status_fields():
     e = _engine()
     e.sweep()
     st = e.status()
-    assert st["primary_wallet"] == PRIMARY_WALLET
+    assert st["primary_wallet"] == TEST_PRIMARY
     assert "-> " in st["sweep_destination"]
     assert st["total_swept_usdc"] == 25.0
     assert st["sweeps_count"] == 1
     assert st["last_sweep"] is not None
     assert st["mode"] == "dry-run"
+
+
+def test_engine_fail_closed_without_runtime_wallet(monkeypatch):
+    monkeypatch.delenv("X402_RECIPIENT", raising=False)
+    monkeypatch.delenv("PRIMARY_WALLET", raising=False)
+    with pytest.raises(RuntimeError):
+        CdpSweepEngine()

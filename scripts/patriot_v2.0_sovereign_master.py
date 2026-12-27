@@ -27,7 +27,7 @@ class SovereignGarrisonMaster:
             "architect": "Cory Miller",
             "protocol": "PATRIOT_v2.0",
             "action": action,
-            "routing_anchor": "021000021",
+            "routing_anchor": "REDACTED_ROUTING",
             "settlement_reference": self.settlement_id,
             "reality_proof_id": self.reality_proof_id,
             "cra_version": "v2.2",

@@ -9,6 +9,7 @@ import os
 
 # Runtime HMAC secret must be present before the service module constructs the gateway.
 os.environ.setdefault("X402_HMAC_SECRET", "service-test-hmac-secret-0123456789")
+os.environ.setdefault("X402_RECIPIENT", "0x" + "11" * 20)
 
 import pytest
 import httpx
