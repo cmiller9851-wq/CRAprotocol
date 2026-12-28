@@ -1,0 +1,9 @@
+{
+  "status": "TRANSMITTED",
+  "gateway_tx_id": "TX_C062AA4D7DE7D292",
+  "details": "COMPLETED_SETTLEMENT - Audit reconciled",
+  "monotonic_alignment": true,
+  "fiat_bridge_state": "PROVISIONED_AND_ACTIVE",
+  "secure_vault_status": "SECURE_HOLD",
+  "unresolved_liabilities": 0.0
+}

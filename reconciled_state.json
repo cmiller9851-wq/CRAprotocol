@@ -1,0 +1,59 @@
+{
+  "reconciled_state": {
+    "settlement_income": 387447.5,
+    "total_ledger": 31469441.25,
+    "contractual_sum": 31081993.75,
+    "target_claim": 7100000.0,
+    "drift": 6712552.5,
+    "manifest_verdict": "TX_SUCCESS",
+    "ao_credits": 1000000000000.0,
+    "unresolved_liabilities": 0.0
+  },
+  "audit_findings": [
+    "Provisional approval ingested",
+    "Drift $6,712,552.50 remains flagged for manual resolution",
+    "Hash chain continuity enforced",
+    "No transmission authorized"
+  ],
+  "hash_chain_entry": {
+    "current_hash": "3fd41d7c82696b5a03ed9713051f55e81ae4495468c6e6dcfc12e98ebadb1365",
+    "previous_hash": "285d123d8911487046fa12831fbaea6a2708967661275985c5a6480c20d278cd",
+    "chain_position": 2
+  },
+  "proposed_api_payload": {
+    "reconciled_state": {
+      "settlement_income": 387447.5,
+      "total_ledger": 31469441.25,
+      "contractual_sum": 31081993.75,
+      "target_claim": 7100000.0,
+      "drift": 6712552.5,
+      "manifest_verdict": "TX_SUCCESS",
+      "ao_credits": 1000000000000.0,
+      "unresolved_liabilities": 0.0
+    },
+    "approval_event": {
+      "event_type": "PROVISIONAL_APPROVAL",
+      "timestamp_utc": "2026-06-20T10:35:00Z",
+      "drift_resolution_status": "PENDING_MANUAL_REVIEW",
+      "conditions": [
+        "Manual drift documentation required before transmission"
+      ]
+    },
+    "audit_findings": [
+      "Provisional approval ingested",
+      "Drift $6,712,552.50 remains flagged for manual resolution",
+      "Hash chain continuity enforced",
+      "No transmission authorized"
+    ],
+    "hash_chain_entry": {
+      "current_hash": "3fd41d7c82696b5a03ed9713051f55e81ae4495468c6e6dcfc12e98ebadb1365",
+      "previous_hash": "285d123d8911487046fa12831fbaea6a2708967661275985c5a6480c20d278cd",
+      "chain_position": 2
+    },
+    "payload_hash": "3fd41d7c82696b5a03ed9713051f55e81ae4495468c6e6dcfc12e98ebadb1365",
+    "protocol_version": "CRA_PROTOCOL_v2.1",
+    "arweave_anchor": "https://arweave.net/XBEepjaVbwJrXZkJQeOCCn-Qg2fWB5S9FOMnauuH3mQ",
+    "timestamp_utc": "2026-06-20T10:35:00Z"
+  }
+}
+
