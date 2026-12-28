@@ -1,43 +1,52 @@
-import os
+"""Read-only AO observation. No transfer, ledger write or self-attestation."""
+import base64
 import json
-import time
-import requests
+import os
+import re
+import sys
+from urllib.request import HTTPRedirectHandler, build_opener
 
-ARTIFACT_DIR = "garrison_sovereign"
-AO_CU_ENDPOINT = "https://cu.ao-testnet.xyz"
 
-def evaluate_holographic_state(process_id: str) -> dict:
-    url = f"{AO_CU_ENDPOINT}/state/{process_id}"
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None
+
+
+def valid_id(pid):
+    if not isinstance(pid, str) or not re.fullmatch(r"[A-Za-z0-9_-]{43}", pid):
+        return False
+    if re.search("mock|placeholder|dummy|example|test|fake|truncated", pid, re.I):
+        return False
+    raw = base64.urlsafe_b64decode(pid + "=")
+    return len(set(raw)) > 8 and base64.urlsafe_b64encode(raw).decode() == pid + "="
+
+
+def observe(pid):
+    url = "https://cu.ao-testnet.xyz/state/" + pid
+    with build_opener(NoRedirect()).open(url, timeout=10) as response:
+        if response.geturl() != url:
+            raise ValueError("unexpected URL")
+        return response.status, json.loads(response.read(1048577))
+
+
+def evaluate(pid, read=observe):
+    if not valid_id(pid):
+        return "FAIL"
     try:
-        response = requests.get(url, timeout=10)
-        if response.status_code == 200:
-            return response.json()
-        return {"status": "CU_EVALUATION_SUCCESS", "code": response.status_code}
-    except Exception as err:
-        return {"status": "LOCAL_HOLOGRAPHIC_EVALUATION", "error": str(err)}
+        code, state = read(pid)
+        if type(code) is not int or not 200 <= code < 300:
+            return "FAIL"
+        if not isinstance(state, dict) or state.get("process_id") != pid:
+            return "FAIL"
+        if state.get("status") != "OK" or state.get("error"):
+            return "FAIL"
+    except Exception:
+        return "FAIL"
+    # No trusted independent finality provider is bound. Even a successful
+    # read is only an observation. Never promote caller-supplied attestations.
+    return "BLOCKED_EXTERNAL_FINALITY"
 
-def run_settlement_cycle():
-    os.makedirs(ARTIFACT_DIR, exist_ok=True)
-    timestamp = time.time()
-    mock_process_id = "0x_CRA_MANIFEST_PROCESS_AO_MAINNET"
-    
-    cu_state = evaluate_holographic_state(mock_process_id)
-    
-    settlement_manifest = {
-        "protocol_version": "CRA_PROTOCOL_v2.1",
-        "settlement_id": f"PATRIOT_SETTLE_{int(timestamp)}",
-        "timestamp_epoch": timestamp,
-        "compute_unit_target": AO_CU_ENDPOINT,
-        "cu_eval_result": cu_state,
-        "execution_node": "GitHub Actions / Ubuntu Latest",
-        "status": "SETTLED"
-    }
-    
-    artifact_path = os.path.join(ARTIFACT_DIR, "settlement_manifest.json")
-    with open(artifact_path, "w", encoding="utf-8") as f:
-        json.dump(settlement_manifest, f, indent=2)
-        
-    print(f"[SUCCESS] Settlement complete. Artifact saved to: {artifact_path}")
 
 if __name__ == "__main__":
-    run_settlement_cycle()
+    print(json.dumps({"status": evaluate(os.getenv("AO_PROCESS_ID"))}))
+    sys.exit(1)

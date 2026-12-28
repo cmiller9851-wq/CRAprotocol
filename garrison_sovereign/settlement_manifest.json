@@ -3,10 +3,13 @@
   "settlement_id": "PATRIOT_SETTLE_1784737668",
   "timestamp_epoch": 1784737668.7685194,
   "compute_unit_target": "https://cu.ao-testnet.xyz",
-  "cu_eval_result": {
+  "execution_node": "GitHub Actions / Ubuntu Latest",
+  "status": "QUARANTINED_FALSE_SUCCESS",
+  "revenue_eligible": false,
+  "quarantine_reason": "HTTP 403 + CU_EVALUATION_SUCCESS + SETTLED + mock process ID. Historical evidence only.",
+  "source_commit": "d51a73d5c5c349a4f359261c7ec0c1d4529195c1",
+  "historical_cu_eval_result": {
     "status": "CU_EVALUATION_SUCCESS",
     "code": 403
-  },
-  "execution_node": "GitHub Actions / Ubuntu Latest",
-  "status": "SETTLED"
+  }
 }
