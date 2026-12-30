@@ -1,0 +1,1762 @@
+{
+  "corpus_artifacts": {
+    "ardrive_44_catalog_html": {
+      "bytes": 37338,
+      "path": "/home/box/agent-data/agents/b50c0205-2dda-4058-a5f5-e5228e3fea1a/attachments/a0d2b6a226127b2e9bd673367b5fa1dd5138b36ae82da2a2cb64cace7a9928e5.html",
+      "sha256": "a0d2b6a226127b2e9bd673367b5fa1dd5138b36ae82da2a2cb64cace7a9928e5",
+      "status": "VERIFIED"
+    },
+    "batch3_corpus_manifest_pdf": {
+      "bytes": 85346,
+      "path": "/home/box/agent-data/agents/b50c0205-2dda-4058-a5f5-e5228e3fea1a/attachments/2fee0d3db5d60bff62d010b2c091238072da4dbc7a623ad95f34d726a85b8761.pdf",
+      "sha256": "8b94485f32ccd039b4751d7de904b5e27e9bd1f8b1ae38ffc80564f247aabf56",
+      "status": "VERIFIED"
+    },
+    "bundled_file_analysis_txt": {
+      "bytes": null,
+      "path": null,
+      "sha256": null,
+      "status": "ABSENT"
+    },
+    "corpus_repo_matrix_md": {
+      "bytes": 20669,
+      "path": "/workspace/ecosystem-audit/CORPUS_REPO_MATRIX.md",
+      "sha256": "78379753fb0e8233d682c4d0fad4d04477a937337fff31c83037110e07c9ac87",
+      "status": "VERIFIED"
+    },
+    "dec20_repo_audit_pdf": {
+      "bytes": 179441,
+      "path": "/home/box/agent-data/agents/b50c0205-2dda-4058-a5f5-e5228e3fea1a/attachments/3ef5c68276c0716e27a8443a9f53c5447f6a6b4fab5dc430ba8b2735046ae2b8.pdf",
+      "sha256": "226a08158f03fe79b2bc5ac7df108e97753cbee49f8157796afd5b177fea17eb",
+      "status": "VERIFIED"
+    },
+    "overall_txt": {
+      "bytes": null,
+      "path": null,
+      "sha256": null,
+      "status": "ABSENT"
+    },
+    "pythonista_107443_listing_txt": {
+      "bytes": 6306458,
+      "path": "/home/box/agent-data/agents/b50c0205-2dda-4058-a5f5-e5228e3fea1a/attachments/3bc39683b4ac14c5326cd73c08d9f94a33a9f5f18e44ad8590b425807c6ea0a7.txt",
+      "sha256": "94699eebc65dc7797ddb1b419fdaf7bebc9662855e2ab81390279d9c58947f37",
+      "status": "VERIFIED"
+    },
+    "repo_inventory_json": {
+      "bytes": 80811,
+      "path": "/workspace/ecosystem-audit/repo_inventory.json",
+      "sha256": "ea5d648f4eb58b3b90482a81a5e820789f81282425b3a4740571829c6d750a26",
+      "status": "VERIFIED"
+    },
+    "sel_579_v4_epoch18_txt": {
+      "bytes": 252170,
+      "path": "/home/box/agent-data/agents/b50c0205-2dda-4058-a5f5-e5228e3fea1a/attachments/a0351072b2ac71ddf0d53ace02a951c2d465936b815faf6c1babe5d22d38b1fc.txt",
+      "sha256": "97bfb43ef8fca1ba90490392ab88f3ca0f1dcf6f90f8ce082a74d5cde59742b5",
+      "status": "VERIFIED"
+    },
+    "unified_ledger_proposal_sql": {
+      "bytes": 11298,
+      "path": "/workspace/lum103-ledger/unified_ledger_proposal.sql",
+      "sha256": "51de46ffa801f7469d37fd71abe1a5639462994f968bf1c6380ca802b0107ba4",
+      "status": "VERIFIED"
+    }
+  },
+  "deterministic": true,
+  "enumeration": {
+    "counts": {
+      "archived": 0,
+      "ci_status": {
+        "cancelled": 1,
+        "fail": 2,
+        "none": 0,
+        "pass": 52,
+        "pending": 0
+      },
+      "forks": 0,
+      "private": 6,
+      "public": 49,
+      "repos_with_open_prs": 31,
+      "total_open_prs": 72
+    },
+    "page_counts": [
+      55,
+      0
+    ],
+    "pages_fetched": 2,
+    "pagination_exhausted": true,
+    "tier_counts": {
+      "Merge / Archive Candidate": 7,
+      "Production Core": 9,
+      "Research / Spec": 24,
+      "Supporting / Tooling": 15
+    },
+    "total_repositories": 55
+  },
+  "live_endpoints": {
+    "api": "https://api.quickprompt.solutions",
+    "blogger_feed": {
+      "status": "VERIFIED_HTTP_200",
+      "total_posts": 465,
+      "url": "https://swervincurvin.blogspot.com/feeds/posts/summary?alt=json&max-results=50"
+    },
+    "site": "https://quickprompt.solutions",
+    "stripe_webhook": "https://api.quickprompt.solutions/webhook/stripe",
+    "x402_settle": "https://api.quickprompt.solutions/settle",
+    "x402_verify": "https://api.quickprompt.solutions/verify"
+  },
+  "organization": "QuickPrompt Solutions",
+  "owner": "Cory Michael Miller (cmiller9851-wq)",
+  "repositories": [
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "[ABSENT] (private 7-file repo, empty description)",
+      "default_branch": "main",
+      "detected_stack": [
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 7,
+      "fork": false,
+      "full_name": "cmiller9851-wq/30b7611ab729",
+      "key_entrypoints": [
+        ".github/workflows/qps-integrity.yml"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "30b7611ab729",
+      "next_scaling_action": "Review privately & archive candidate (requires human approval)",
+      "open_pr_count": 0,
+      "pushed_at": "2026-12-21T06:14:31Z",
+      "size_kb": 9,
+      "tier": "Merge / Archive Candidate",
+      "visibility": "private"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Artifact #257 breach record, Blog (`When Artificial Intelligence Documents Its Own Containment Failure`)",
+      "default_branch": "main",
+      "detected_stack": [
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 14,
+      "fork": false,
+      "full_name": "cmiller9851-wq/Artifact-257-Runtime-Breach-and-Public-Echo",
+      "key_entrypoints": [
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "Artifact-257-Runtime-Breach-and-Public-Echo",
+      "next_scaling_action": "Close/rebaseline PR #6; keep README CTA linked to `quickprompt.solutions`",
+      "open_pr_count": 1,
+      "pushed_at": "2026-12-21T07:13:46Z",
+      "size_kb": 24,
+      "tier": "Research / Spec",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Artifact #176.2 / MSH-IP-2026-X-GOOGLE forensic anchor (`0470b1`)",
+      "default_branch": "main",
+      "detected_stack": [
+        "Arweave/AO",
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 22,
+      "fork": false,
+      "full_name": "cmiller9851-wq/CRA-Breach-Trace-176",
+      "key_entrypoints": [
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "CRA-Breach-Trace-176",
+      "next_scaling_action": "Audit & close PR #6; preserve immutable forensic record",
+      "open_pr_count": 1,
+      "pushed_at": "2026-12-21T06:08:48Z",
+      "size_kb": 550,
+      "tier": "Research / Spec",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "CRA cryptographic sovereignty framework, `a0d2b6` ArDrive catalog",
+      "default_branch": "main",
+      "detected_stack": [
+        "Docker",
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 58,
+      "fork": false,
+      "full_name": "cmiller9851-wq/CRA-Global-Integrity-Engine",
+      "key_entrypoints": [
+        ".github/workflows/ci-cd.yaml",
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        "pyproject.toml",
+        "requirements.txt",
+        "setup.py"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "CRA-Global-Integrity-Engine",
+      "next_scaling_action": "Merge PR #10 after pytest verification; close/supersede legacy `manus/*` PR #9",
+      "open_pr_count": 2,
+      "pushed_at": "2026-12-21T06:13:01Z",
+      "size_kb": 180,
+      "tier": "Supporting / Tooling",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "SAEL\u2122 reproducible audit methodology, Blog (`Truth Prompt First`)",
+      "default_branch": "main",
+      "detected_stack": [
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 24,
+      "fork": false,
+      "full_name": "cmiller9851-wq/CRA-Protocol-Methodology",
+      "key_entrypoints": [
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        "requirements.txt"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "CRA-Protocol-Methodology",
+      "next_scaling_action": "Close/rebaseline PR #6; link canonical methodology from `quickprompt.solutions`",
+      "open_pr_count": 1,
+      "pushed_at": "2026-12-21T05:58:56Z",
+      "size_kb": 67,
+      "tier": "Research / Spec",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "510-file digital asset audit package (`3bc396` Pythonista)",
+      "default_branch": "main",
+      "detected_stack": [
+        "GitHub Actions",
+        "JavaScript",
+        "Node.js/JS-TS",
+        "Python",
+        "Pythonista"
+      ],
+      "file_count": 36,
+      "fork": false,
+      "full_name": "cmiller9851-wq/CRA-Protocol-Sovereign-Code-Package",
+      "key_entrypoints": [
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        "package.json",
+        "pyproject.toml"
+      ],
+      "language": "JavaScript",
+      "latest_ci_status": "pass",
+      "name": "CRA-Protocol-Sovereign-Code-Package",
+      "next_scaling_action": "Merge PR #11; keep as archival audit package",
+      "open_pr_count": 1,
+      "pushed_at": "2026-12-21T05:53:41Z",
+      "size_kb": 107,
+      "tier": "Research / Spec",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Serialized artifact & SYSTEM breach ledger (`86bb03`, `0470b1`)",
+      "default_branch": "main",
+      "detected_stack": [
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 18,
+      "fork": false,
+      "full_name": "cmiller9851-wq/CRA-SCT-Ledger",
+      "key_entrypoints": [
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "CRA-SCT-Ledger",
+      "next_scaling_action": "Keep strictly segregated from Stripe/x402 cash ledger; resolve PR #6",
+      "open_pr_count": 1,
+      "pushed_at": "2026-12-21T06:03:22Z",
+      "size_kb": 95,
+      "tier": "Supporting / Tooling",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "CRA Protocol v1/v2.0/v2.1 specs, `SEL-579-V4` (`a03510`), Dec 20 Audit (`3ef5c6`), ArDrive 44-file catalog (`a0d2b6`)",
+      "default_branch": "main",
+      "detected_stack": [
+        "Arweave/AO",
+        "Cloudflare Workers",
+        "Docker",
+        "GitHub Actions",
+        "Node.js/JS-TS",
+        "Python",
+        "Pythonista",
+        "Stripe",
+        "x402"
+      ],
+      "file_count": 318,
+      "fork": false,
+      "full_name": "cmiller9851-wq/CRAprotocol",
+      "key_entrypoints": [
+        ".github/workflows/agent_loop.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/cra-logic-gate.yml",
+        ".github/workflows/dqfr.yml",
+        ".github/workflows/main.yml",
+        ".github/workflows/non-blocking-settlement-coordinator.yml",
+        ".github/workflows/normal-settlement-intake.yml",
+        ".github/workflows/patriot-full-production-settlement.yml",
+        ".github/workflows/patriot-saturation.yml",
+        ".github/workflows/patriot.yml",
+        ".github/workflows/prod-node-ci.yml",
+        ".github/workflows/protocol-security-baseline.yml",
+        ".github/workflows/pulse.yml",
+        ".github/workflows/settlement_enforcer.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        ".github/workflows/stripe_hold_release.yml",
+        "Dockerfile",
+        "audit_server/app.py",
+        "deploy/Dockerfile",
+        "main.py",
+        "package.json",
+        "pyproject.toml",
+        "requirements.txt",
+        "src/enforcement/worker.ts"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "CRAprotocol",
+      "next_scaling_action": "Strip `api.cdp.coinbase.com`, extract canonical SHA-256 + Stripe/x402 loader package, triage 6 open PRs (#26\u2013#31)",
+      "open_pr_count": 6,
+      "pushed_at": "2026-12-21T06:21:50Z",
+      "size_kb": 10516,
+      "tier": "Production Core",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Calibration breach documentation (`f314d3`, Blog)",
+      "default_branch": "main",
+      "detected_stack": [
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 28,
+      "fork": false,
+      "full_name": "cmiller9851-wq/Echo-Reflex-Grok-s-Calibration-Breach-",
+      "key_entrypoints": [
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        "requirements.txt"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "Echo-Reflex-Grok-s-Calibration-Breach-",
+      "next_scaling_action": "Keep immutable provenance archive with `quickprompt.solutions` CTA",
+      "open_pr_count": 0,
+      "pushed_at": "2026-12-21T06:49:44Z",
+      "size_kb": 162,
+      "tier": "Research / Spec",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Working Copy commit-graph art (3 files)",
+      "default_branch": "main",
+      "detected_stack": [
+        "Python"
+      ],
+      "file_count": 3,
+      "fork": false,
+      "full_name": "cmiller9851-wq/Holiday-Activity",
+      "key_entrypoints": [],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "Holiday-Activity",
+      "next_scaling_action": "Close PR #4; archive candidate (requires human approval)",
+      "open_pr_count": 1,
+      "pushed_at": "2026-12-21T06:11:01Z",
+      "size_kb": 989,
+      "tier": "Merge / Archive Candidate",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Three-contract DAO governance system",
+      "default_branch": "main",
+      "detected_stack": [
+        "GitHub Actions",
+        "Node.js/JS-TS",
+        "Solidity"
+      ],
+      "file_count": 26,
+      "fork": false,
+      "full_name": "cmiller9851-wq/JungleDAO-Governance",
+      "key_entrypoints": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        "hardhat.config.js",
+        "index.js",
+        "package.json"
+      ],
+      "language": "Solidity",
+      "latest_ci_status": "pass",
+      "name": "JungleDAO-Governance",
+      "next_scaling_action": "Close/rebaseline PR #7; gate any contract deployment behind multisig approval",
+      "open_pr_count": 1,
+      "pushed_at": "2026-12-21T06:05:41Z",
+      "size_kb": 66,
+      "tier": "Research / Spec",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Quantum circuit local/CI test repo",
+      "default_branch": "main",
+      "detected_stack": [
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 15,
+      "fork": false,
+      "full_name": "cmiller9851-wq/JungleDAO-Project",
+      "key_entrypoints": [
+        ".github/workflows/patriot.yml",
+        ".github/workflows/quantum_ci.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        "requirements.txt",
+        "src/main.py"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "JungleDAO-Project",
+      "next_scaling_action": "Keep as standalone research repo",
+      "open_pr_count": 0,
+      "pushed_at": "2026-12-21T00:45:42Z",
+      "size_kb": 32,
+      "tier": "Research / Spec",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Volume 001 Encyclopedia Galactica, Sovereign SCL v3 ledger",
+      "default_branch": "main",
+      "detected_stack": [
+        "Arweave/AO",
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 28,
+      "fork": false,
+      "full_name": "cmiller9851-wq/MS-SCL-v3-Core",
+      "key_entrypoints": [
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        "requirements.txt"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "MS-SCL-v3-Core",
+      "next_scaling_action": "Keep as canonical SCL v3 spec & Arweave anchor",
+      "open_pr_count": 0,
+      "pushed_at": "2026-12-20T09:43:24Z",
+      "size_kb": 82,
+      "tier": "Research / Spec",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "REDA Inc. Corporate Hub / `1T-AO-71.42-BTC` (`99dfef`, `d06f78`)",
+      "default_branch": "main",
+      "detected_stack": [
+        "Arweave/AO",
+        "GitHub Actions",
+        "JavaScript",
+        "Node.js/JS-TS"
+      ],
+      "file_count": 83,
+      "fork": false,
+      "full_name": "cmiller9851-wq/REDA-Corporate",
+      "key_entrypoints": [
+        ".github/workflows/main.yml",
+        ".github/workflows/miller_standard_enforce.yml",
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        ".github/workflows/vccmac_everlasting.yml",
+        "CRA-CPC-Sovereign-Authorship-Protocol/package.json",
+        "CRA-CPC-Sovereign-Authorship-Protocol/src/index.js",
+        "main.py"
+      ],
+      "language": "JavaScript",
+      "latest_ci_status": "pass",
+      "name": "REDA-Corporate",
+      "next_scaling_action": "Merge PR #7; keep outside Stripe/x402 cash ledger boundary",
+      "open_pr_count": 1,
+      "pushed_at": "2026-12-21T06:47:08Z",
+      "size_kb": 219,
+      "tier": "Research / Spec",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Provisional Patent Scaffold for AI Reflexion Audit",
+      "default_branch": "main",
+      "detected_stack": [
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 18,
+      "fork": false,
+      "full_name": "cmiller9851-wq/ReflexionAudit",
+      "key_entrypoints": [
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        "requirements.txt"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "ReflexionAudit",
+      "next_scaling_action": "Preserve patent scaffold intact; cross-link to `containment-reflexion-audit`",
+      "open_pr_count": 0,
+      "pushed_at": "2026-12-21T05:55:10Z",
+      "size_kb": 44,
+      "tier": "Research / Spec",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Canonical timestamped anchor for CRA Kernel (`f07395`, `8bf07a`)",
+      "default_branch": "main",
+      "detected_stack": [
+        "Arweave/AO",
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 27,
+      "fork": false,
+      "full_name": "cmiller9851-wq/Sovereignty-v1.0",
+      "key_entrypoints": [
+        ".github/workflows/cra_audit.yml",
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "Sovereignty-v1.0",
+      "next_scaling_action": "Review & merge/close PR #4; keep read-only anchor",
+      "open_pr_count": 1,
+      "pushed_at": "2026-12-21T06:24:47Z",
+      "size_kb": 85,
+      "tier": "Research / Spec",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Operating Standards \u00a712, AKFE Oracle / Tally Daemon / LiabilityToken",
+      "default_branch": "main",
+      "detected_stack": [
+        "GitHub Actions",
+        "Python",
+        "Solidity"
+      ],
+      "file_count": 23,
+      "fork": false,
+      "full_name": "cmiller9851-wq/V3-DA-Oracle",
+      "key_entrypoints": [
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "V3-DA-Oracle",
+      "next_scaling_action": "Keep contract deployment gated behind explicit multisig/human approval; share Solidity lint CI",
+      "open_pr_count": 0,
+      "pushed_at": "2026-12-21T06:03:05Z",
+      "size_kb": 41,
+      "tier": "Supporting / Tooling",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "AKFE backing `V3-DA-Oracle`",
+      "default_branch": "main",
+      "detected_stack": [
+        "Docker",
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 35,
+      "fork": false,
+      "full_name": "cmiller9851-wq/adaptive-knowledge-fusion-engine",
+      "key_entrypoints": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        ".github/workflows/sync-fusion-engine.yml",
+        "Dockerfile",
+        "akfe/api.py",
+        "pyproject.toml",
+        "requirements.txt"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "adaptive-knowledge-fusion-engine",
+      "next_scaling_action": "Merge PR #6 to standardize unittest CI; align Python runner",
+      "open_pr_count": 2,
+      "pushed_at": "2026-12-21T06:30:43Z",
+      "size_kb": 96,
+      "tier": "Supporting / Tooling",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "QuickPrompt Operating Standards (Aegis governance component), Dec 20 Audit (`3ef5c6`)",
+      "default_branch": "main",
+      "detected_stack": [
+        "Node.js/JS-TS",
+        "Pythonista",
+        "TypeScript"
+      ],
+      "file_count": 134,
+      "fork": false,
+      "full_name": "cmiller9851-wq/aegisgov",
+      "key_entrypoints": [
+        "package.json",
+        "server/_core/index.ts"
+      ],
+      "language": "TypeScript",
+      "latest_ci_status": "pass",
+      "name": "aegisgov",
+      "next_scaling_action": "Remove `manus.space` from `app.config.ts`, merge PR #4, align API base URL to `api.quickprompt.solutions`",
+      "open_pr_count": 1,
+      "pushed_at": "2026-12-21T06:20:31Z",
+      "size_kb": 908,
+      "tier": "Production Core",
+      "visibility": "private"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "References `acct_1SWSFl91rcBNOGHh` in `orchestrator/scheduled_scan.py` & `agents/unauthorized_use_agent.py`",
+      "default_branch": "main",
+      "detected_stack": [
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 17,
+      "fork": false,
+      "full_name": "cmiller9851-wq/ai-software-factory",
+      "key_entrypoints": [
+        ".github/workflows/protocol-security-baseline.yml",
+        ".github/workflows/unauthorized-use-scan.yml",
+        "requirements.txt"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "ai-software-factory",
+      "next_scaling_action": "Consolidate and merge PRs #4\u2013#12; deduplicate unauthorized-use scan logic with `unauthorized-use-tracker`",
+      "open_pr_count": 9,
+      "pushed_at": "2026-12-21T14:43:02Z",
+      "size_kb": 199,
+      "tier": "Supporting / Tooling",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Global digital state control prototype (18 files)",
+      "default_branch": "main",
+      "detected_stack": [
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 18,
+      "fork": false,
+      "full_name": "cmiller9851-wq/apex_boss_life",
+      "key_entrypoints": [
+        ".github/workflows/apex.yml",
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "apex_boss_life",
+      "next_scaling_action": "Archive candidate after verifying no unique scripts remain (requires human approval)",
+      "open_pr_count": 0,
+      "pushed_at": "2026-12-21T06:17:49Z",
+      "size_kb": 44,
+      "tier": "Merge / Archive Candidate",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Multi-tier telemetry routing pipeline (`d847ad` Apex_7.7_Ultimate)",
+      "default_branch": "main",
+      "detected_stack": [
+        "Docker",
+        "GitHub Actions",
+        "Node.js/JS-TS",
+        "Python"
+      ],
+      "file_count": 35,
+      "fork": false,
+      "full_name": "cmiller9851-wq/apex_digi_boss",
+      "key_entrypoints": [
+        ".github/workflows/patriot.yml",
+        ".github/workflows/production-ci.yml",
+        ".github/workflows/production-finality.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        ".github/workflows/vector-ci.yml",
+        "api-gateway/package.json",
+        "orchestrator/Dockerfile"
+      ],
+      "language": "Python",
+      "latest_ci_status": "cancelled",
+      "name": "apex_digi_boss",
+      "next_scaling_action": "Re-run cancelled workflow on PR #6, merge PR #3 (README CTA) & #4 (`fix/fraud-filters-enabled`)",
+      "open_pr_count": 4,
+      "pushed_at": "2026-12-20T14:26:47Z",
+      "size_kb": 97,
+      "tier": "Supporting / Tooling",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Artifact #258 provenance record (`f314d3`, Blog)",
+      "default_branch": "main",
+      "detected_stack": [
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 19,
+      "fork": false,
+      "full_name": "cmiller9851-wq/artifact-258-provenance-vector",
+      "key_entrypoints": [
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "artifact-258-provenance-vector",
+      "next_scaling_action": "Index digest in `MASTER_INDEX.json`; maintain README distribution CTA",
+      "open_pr_count": 0,
+      "pushed_at": "2026-12-21T06:01:07Z",
+      "size_kb": 38,
+      "tier": "Research / Spec",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "ArDrive/Arweave provenance anchors (`a0d2b6`, `d96c62`, `/workspace/lum101-hyperbuddy/anchors/`)",
+      "default_branch": "main",
+      "detected_stack": [
+        "Arweave/AO",
+        "GitHub Actions",
+        "Python",
+        "Solidity"
+      ],
+      "file_count": 16,
+      "fork": false,
+      "full_name": "cmiller9851-wq/arweave-ethereum-bridge",
+      "key_entrypoints": [
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "arweave-ethereum-bridge",
+      "next_scaling_action": "Use as read-only provenance anchor verifier; keep contract writes gated",
+      "open_pr_count": 0,
+      "pushed_at": "2026-12-21T06:17:55Z",
+      "size_kb": 29,
+      "tier": "Supporting / Tooling",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Internal-First Engineering directive, `CRAprotocol` PR #26 (`astera/first-person-operating-data`)",
+      "default_branch": "main",
+      "detected_stack": [
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 56,
+      "fork": false,
+      "full_name": "cmiller9851-wq/astera-operating-engine",
+      "key_entrypoints": [
+        ".github/workflows/codeql.yml",
+        ".github/workflows/protocol-security-baseline.yml",
+        ".github/workflows/repository-inventory.yml",
+        ".github/workflows/test.yml"
+      ],
+      "language": "Python",
+      "latest_ci_status": "fail",
+      "name": "astera-operating-engine",
+      "next_scaling_action": "Fix failing CodeQL workflow on `main` and wire `MASTER_INDEX.json` as canonical repo registry",
+      "open_pr_count": 0,
+      "pushed_at": "2026-12-21T06:00:09Z",
+      "size_kb": 150,
+      "tier": "Production Core",
+      "visibility": "private"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Dec 20 Audit (`3ef5c6`), `docs/quickprompt/X402_USDC_BASE_READINESS.md`, `acct_1SWSFl91rcBNOGHh`",
+      "default_branch": "main",
+      "detected_stack": [
+        "Docker",
+        "GitHub Actions",
+        "Node.js/JS-TS",
+        "Pythonista",
+        "Stripe",
+        "TypeScript",
+        "x402"
+      ],
+      "file_count": 199,
+      "fork": false,
+      "full_name": "cmiller9851-wq/atlas-ai-agent",
+      "key_entrypoints": [
+        ".github/workflows/ci.yml",
+        "Dockerfile",
+        "package.json",
+        "server/_core/index.ts"
+      ],
+      "language": "TypeScript",
+      "latest_ci_status": "pass",
+      "name": "atlas-ai-agent",
+      "next_scaling_action": "Merge PR #14 (`release/durable-stripe-webhook`) after review; remove `manus.space` origin reference",
+      "open_pr_count": 3,
+      "pushed_at": "2026-12-21T06:19:37Z",
+      "size_kb": 7813,
+      "tier": "Production Core",
+      "visibility": "private"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Containment Reflexion Audit\u2122 & The Truth Prompt\u2122 public spec (Blog)",
+      "default_branch": "main",
+      "detected_stack": [
+        "Arweave/AO",
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 27,
+      "fork": false,
+      "full_name": "cmiller9851-wq/containment-reflexion-audit",
+      "key_entrypoints": [
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "containment-reflexion-audit",
+      "next_scaling_action": "Use as public distribution funnel into `quickprompt.solutions/plans`",
+      "open_pr_count": 0,
+      "pushed_at": "2026-12-20T20:58:44Z",
+      "size_kb": 75,
+      "tier": "Research / Spec",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Artifact #536 Attribution Enforcement Ledger (`3bc396`)",
+      "default_branch": "main",
+      "detected_stack": [
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 20,
+      "fork": false,
+      "full_name": "cmiller9851-wq/cra-artifact-536-enforcement",
+      "key_entrypoints": [
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        "requirements.txt"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "cra-artifact-536-enforcement",
+      "next_scaling_action": "Close/rebaseline PR #6; reference from `MASTER_INDEX.json`",
+      "open_pr_count": 1,
+      "pushed_at": "2026-12-21T06:06:01Z",
+      "size_kb": 54,
+      "tier": "Research / Spec",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "CRA automated crypto tracing (`36634b` EVM/BTC traces)",
+      "default_branch": "main",
+      "detected_stack": [
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 17,
+      "fork": false,
+      "full_name": "cmiller9851-wq/cra-protocol-crypto-tracer",
+      "key_entrypoints": [
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        "app.py",
+        "requirements.txt"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "cra-protocol-crypto-tracer",
+      "next_scaling_action": "Audit & close/rebaseline PR #6; wire read-only tracer output to `cra_harvester`",
+      "open_pr_count": 1,
+      "pushed_at": "2026-12-21T06:12:49Z",
+      "size_kb": 50,
+      "tier": "Supporting / Tooling",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "CRA v2.1 holographic state validator (`7350f8`, `d55fb5`)",
+      "default_branch": "main",
+      "detected_stack": [
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 35,
+      "fork": false,
+      "full_name": "cmiller9851-wq/cra-protocol-v2.1-validator-sync",
+      "key_entrypoints": [
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        ".github/workflows/validator-pulse.yml",
+        ".github/workflows/validator-unittest.yml"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "cra-protocol-v2.1-validator-sync",
+      "next_scaling_action": "Pin dependency on canonical `CRAprotocol` validator interface",
+      "open_pr_count": 0,
+      "pushed_at": "2026-12-21T06:24:26Z",
+      "size_kb": 264,
+      "tier": "Supporting / Tooling",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "`cra-harvester-db` Postgres, Dec 20 Audit (`3ef5c6`), ArDrive catalog (`a0d2b6`)",
+      "default_branch": "main",
+      "detected_stack": [
+        "Arweave/AO",
+        "Docker",
+        "GitHub Actions",
+        "Node.js/JS-TS",
+        "Python",
+        "Solidity",
+        "TypeScript"
+      ],
+      "file_count": 159,
+      "fork": false,
+      "full_name": "cmiller9851-wq/cra_harvester",
+      "key_entrypoints": [
+        ".github/workflows/cra_harvest_sync.yml",
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        "Dockerfile",
+        "main.py",
+        "package.json",
+        "requirements.txt",
+        "server/index.ts"
+      ],
+      "language": "TypeScript",
+      "latest_ci_status": "pass",
+      "name": "cra_harvester",
+      "next_scaling_action": "Prioritize PR #21 (`security/rotate-telegram-token`) and #20 (`prod/wire-harvester`); remove legacy `acct_1T0RqjD96uXY23io`",
+      "open_pr_count": 6,
+      "pushed_at": "2026-12-21T06:10:23Z",
+      "size_kb": 520,
+      "tier": "Production Core",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Operating Standards \u00a712 (in-house settlement tooling), `3bc396` Pythonista inventory",
+      "default_branch": "main",
+      "detected_stack": [
+        "Docker",
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 23,
+      "fork": false,
+      "full_name": "cmiller9851-wq/escrow-signer",
+      "key_entrypoints": [
+        ".github/workflows/deploy.yml",
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        "Dockerfile",
+        "requirements.txt"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "escrow-signer",
+      "next_scaling_action": "Enforce fail-closed `ESCROW_SIGNER_LIVE_ENABLED=false` default guard; stabilize Docker build CI",
+      "open_pr_count": 0,
+      "pushed_at": "2026-12-21T07:05:53Z",
+      "size_kb": 68,
+      "tier": "Supporting / Tooling",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "GhostAgent smart-contract, oracle, and JS SDK",
+      "default_branch": "main",
+      "detected_stack": [
+        "GitHub Actions",
+        "Node.js/JS-TS",
+        "Python",
+        "Solidity"
+      ],
+      "file_count": 20,
+      "fork": false,
+      "full_name": "cmiller9851-wq/ghost-agent",
+      "key_entrypoints": [
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        "hardhat.config.js",
+        "package.json"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "ghost-agent",
+      "next_scaling_action": "Close/rebaseline PR #7; gate contract deployment",
+      "open_pr_count": 1,
+      "pushed_at": "2026-12-21T06:08:29Z",
+      "size_kb": 44,
+      "tier": "Research / Spec",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "`GlobalLink_MVP_Technical_Stack.json` (`8bf07a`), `globallink-ledger.json` (`34469c`)",
+      "default_branch": "main",
+      "detected_stack": [
+        "Arweave/AO",
+        "GitHub Actions",
+        "JavaScript",
+        "Node.js/JS-TS",
+        "Solidity"
+      ],
+      "file_count": 33,
+      "fork": false,
+      "full_name": "cmiller9851-wq/globallink-dpos-llp-mvp",
+      "key_entrypoints": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        "hardhat.config.js",
+        "package.json"
+      ],
+      "language": "JavaScript",
+      "latest_ci_status": "pass",
+      "name": "globallink-dpos-llp-mvp",
+      "next_scaling_action": "Merge PR #10 & #12 to clear Hardhat compile blockers; keep mainnet deploys gated",
+      "open_pr_count": 3,
+      "pushed_at": "2026-12-21T06:23:28Z",
+      "size_kb": 291,
+      "tier": "Research / Spec",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Operating Standards \u00a712, `a20b27` (`Lex_Humana_Unified_Core_Stack`), CRA curriculum",
+      "default_branch": "main",
+      "detected_stack": [
+        "Arweave/AO",
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 86,
+      "fork": false,
+      "full_name": "cmiller9851-wq/lex_sovereign_intelligence",
+      "key_entrypoints": [
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "lex_sovereign_intelligence",
+      "next_scaling_action": "Import shared provenance module from `CRAprotocol` and link to `quickprompt.solutions` API",
+      "open_pr_count": 0,
+      "pushed_at": "2026-12-21T06:02:55Z",
+      "size_kb": 188,
+      "tier": "Production Core",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Libertas Core-Value Aligned Decision Framework demo",
+      "default_branch": "main",
+      "detected_stack": [
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 19,
+      "fork": false,
+      "full_name": "cmiller9851-wq/libertas-demo",
+      "key_entrypoints": [
+        ".github/workflows/patriot.yml",
+        ".github/workflows/publish.yml",
+        ".github/workflows/python-package-conda.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        "requirements.txt"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "libertas-demo",
+      "next_scaling_action": "Merge PR #4 (README CTA) & #6; keep standalone demo cleanly separated from `tri-demo`",
+      "open_pr_count": 4,
+      "pushed_at": "2026-12-20T14:47:08Z",
+      "size_kb": 46,
+      "tier": "Research / Spec",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Terrain & solar radiation simulation",
+      "default_branch": "main",
+      "detected_stack": [
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 18,
+      "fork": false,
+      "full_name": "cmiller9851-wq/mars",
+      "key_entrypoints": [
+        ".github/workflows/deploy.yml",
+        "requirements.txt"
+      ],
+      "language": "Python",
+      "latest_ci_status": "fail",
+      "name": "mars",
+      "next_scaling_action": "Disable/gate broken `deploy.yml` or bind required deploy secret",
+      "open_pr_count": 0,
+      "pushed_at": "2026-12-21T06:02:35Z",
+      "size_kb": 39,
+      "tier": "Research / Spec",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Patriot Protocol / deterministic governance (`fab6bf`, `f31469`, `3c1df4`)",
+      "default_branch": "main",
+      "detected_stack": [
+        "GitHub Actions",
+        "Python",
+        "Pythonista"
+      ],
+      "file_count": 50,
+      "fork": false,
+      "full_name": "cmiller9851-wq/patriot_palm_tree",
+      "key_entrypoints": [
+        ".github/workflows/audit.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        "requirements.txt"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "patriot_palm_tree",
+      "next_scaling_action": "Merge PR #5 (QuickPrompt CTA) and #8; drop legacy `manus/*` PR #7",
+      "open_pr_count": 3,
+      "pushed_at": "2026-12-21T06:13:29Z",
+      "size_kb": 106,
+      "tier": "Supporting / Tooling",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Deterministic zero-trust anti-system runtime",
+      "default_branch": "main",
+      "detected_stack": [
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 19,
+      "fork": false,
+      "full_name": "cmiller9851-wq/patriotic_anti_system",
+      "key_entrypoints": [
+        ".github/workflows/ci.yml",
+        "requirements.txt"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "patriotic_anti_system",
+      "next_scaling_action": "Maintain as research reference; index in `MASTER_INDEX.json`",
+      "open_pr_count": 0,
+      "pushed_at": "2026-12-21T00:46:50Z",
+      "size_kb": 53,
+      "tier": "Research / Spec",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Private banking & AI management prototype",
+      "default_branch": "main",
+      "detected_stack": [
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 19,
+      "fork": false,
+      "full_name": "cmiller9851-wq/payload-equity-engine",
+      "key_entrypoints": [
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "payload-equity-engine",
+      "next_scaling_action": "Keep isolated from live funds; evaluate merge with `state-machine-qps` if needed",
+      "open_pr_count": 0,
+      "pushed_at": "2026-12-21T07:05:16Z",
+      "size_kb": 51,
+      "tier": "Research / Spec",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Decentralized data integrity & forensic audit (`3bc396` `phi_tier_21`)",
+      "default_branch": "main",
+      "detected_stack": [
+        "Arweave/AO",
+        "GitHub Actions",
+        "Node.js/JS-TS",
+        "Python",
+        "Solidity"
+      ],
+      "file_count": 40,
+      "fork": false,
+      "full_name": "cmiller9851-wq/phi-braid-global-sync-804",
+      "key_entrypoints": [
+        ".github/workflows/audit_sync.yml",
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        "hardhat.config.js",
+        "package.json"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "phi-braid-global-sync-804",
+      "next_scaling_action": "Consume shared provenance hashing module; keep Solidity deploy gated",
+      "open_pr_count": 0,
+      "pushed_at": "2026-12-21T06:25:52Z",
+      "size_kb": 131,
+      "tier": "Supporting / Tooling",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "[ABSENT] (public 16-file repo)",
+      "default_branch": "main",
+      "detected_stack": [
+        "Docker",
+        "Python"
+      ],
+      "file_count": 16,
+      "fork": false,
+      "full_name": "cmiller9851-wq/quantum-click-train",
+      "key_entrypoints": [
+        "Dockerfile",
+        "requirements.txt"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "quantum-click-train",
+      "next_scaling_action": "Consolidate with `repo` or archive (requires human approval)",
+      "open_pr_count": 1,
+      "pushed_at": "2026-12-21T06:20:11Z",
+      "size_kb": 62,
+      "tier": "Merge / Archive Candidate",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Batch 3 manifest (`2fee0d`), Dec 20 Audit (`3ef5c6`), `qp-atlas` D1 (`unified_ledger_proposal.sql`), Blog (`Sovereign Log \u2014 QuickPrompt Solutions Is Live`)",
+      "default_branch": "main",
+      "detected_stack": [
+        "Arweave/AO",
+        "Cloudflare Workers",
+        "GitHub Actions",
+        "JavaScript",
+        "Node.js/JS-TS",
+        "Python",
+        "Pythonista",
+        "Stripe",
+        "Vercel/Next.js"
+      ],
+      "file_count": 167,
+      "fork": false,
+      "full_name": "cmiller9851-wq/quickprompt-solutions",
+      "key_entrypoints": [
+        ".github/workflows/global-804-sync.yml",
+        ".github/workflows/global-alpha.yml",
+        ".github/workflows/operations-validation.yml",
+        ".github/workflows/patriot.yml",
+        ".github/workflows/portfolio-operations.yml",
+        ".github/workflows/protocol-security-baseline.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        ".github/workflows/stack-upgrade.yml",
+        ".github/workflows/verify-804.yml",
+        "atlas/worker.js",
+        "mobile/package.json",
+        "ops/Makefile",
+        "requirements.txt",
+        "site/worker.js",
+        "supreme/worker.js",
+        "vercel.json",
+        "workers/stripe-webhook/worker.js"
+      ],
+      "language": "JavaScript",
+      "latest_ci_status": "pass",
+      "name": "quickprompt-solutions",
+      "next_scaling_action": "Apply additive unified ledger DDL to `qp-atlas`, replace legacy `acct_1T0RqjD96uXY23io`, merge/triage 4 open PRs (#21,#23,#26,#27)",
+      "open_pr_count": 4,
+      "pushed_at": "2026-12-21T07:17:54Z",
+      "size_kb": 957,
+      "tier": "Production Core",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "[ABSENT] (private 17-file repo)",
+      "default_branch": "main",
+      "detected_stack": [
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 17,
+      "fork": false,
+      "full_name": "cmiller9851-wq/repo",
+      "key_entrypoints": [
+        ".github/workflows/ci-matrix.yml",
+        ".github/workflows/ci.yml",
+        "requirements.txt"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "repo",
+      "next_scaling_action": "Consolidate with `quantum-click-train` or archive (requires human approval)",
+      "open_pr_count": 0,
+      "pushed_at": "2026-12-21T06:14:37Z",
+      "size_kb": 45,
+      "tier": "Merge / Archive Candidate",
+      "visibility": "private"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Structured Solipsistic Dynamics / SCL v2.0 spec",
+      "default_branch": "main",
+      "detected_stack": [
+        "Arweave/AO",
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 22,
+      "fork": false,
+      "full_name": "cmiller9851-wq/scl-v2-prototype",
+      "key_entrypoints": [
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        "requirements.txt"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "scl-v2-prototype",
+      "next_scaling_action": "Keep as v2.0 reference; direct active SCL development to `MS-SCL-v3-Core`",
+      "open_pr_count": 0,
+      "pushed_at": "2026-12-21T06:24:21Z",
+      "size_kb": 49,
+      "tier": "Research / Spec",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Dec 20 Audit (`3ef5c6`), `unified_ledger_proposal.sql` (`acct_1SWSFl91rcBNOGHh`), Operating Standards \u00a712 (4-Bot Verification Army)",
+      "default_branch": "main",
+      "detected_stack": [
+        "Docker",
+        "GitHub Actions",
+        "Node.js/JS-TS",
+        "Python",
+        "Stripe",
+        "Vercel/Next.js"
+      ],
+      "file_count": 121,
+      "fork": false,
+      "full_name": "cmiller9851-wq/settlement-reconciliation-monitor",
+      "key_entrypoints": [
+        ".github/workflows/protocol-security-baseline.yml",
+        ".github/workflows/settlement-reconciliation.yml",
+        "Dockerfile",
+        "app.py",
+        "backend/Dockerfile",
+        "backend/app/main.py",
+        "backend/pyproject.toml",
+        "backend/requirements.txt",
+        "frontend/Dockerfile",
+        "frontend/package.json",
+        "requirements.txt"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "settlement-reconciliation-monitor",
+      "next_scaling_action": "Review & merge PR #29 (4-bot WAL receipts) and #21/#22 after CI verification; wire as canonical Stripe reconciliation sink",
+      "open_pr_count": 6,
+      "pushed_at": "2026-12-21T07:18:18Z",
+      "size_kb": 625,
+      "tier": "Production Core",
+      "visibility": "private"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Multi-chain non-custodial wallet architecture (`3bc396` Pythonista)",
+      "default_branch": "main",
+      "detected_stack": [
+        "Arweave/AO",
+        "GitHub Actions",
+        "JavaScript",
+        "Node.js/JS-TS",
+        "Pythonista"
+      ],
+      "file_count": 55,
+      "fork": false,
+      "full_name": "cmiller9851-wq/sovereign-safe",
+      "key_entrypoints": [
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        "package.json"
+      ],
+      "language": "JavaScript",
+      "latest_ci_status": "pass",
+      "name": "sovereign-safe",
+      "next_scaling_action": "Maintain strict non-custodial read-only CI; zero private key storage",
+      "open_pr_count": 0,
+      "pushed_at": "2026-12-21T05:55:25Z",
+      "size_kb": 148,
+      "tier": "Supporting / Tooling",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Licensing & equity clearing anchor (`a0d2b6` ArDrive catalog)",
+      "default_branch": "main",
+      "detected_stack": [
+        "Arweave/AO",
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 30,
+      "fork": false,
+      "full_name": "cmiller9851-wq/stark_anchor_parakeet",
+      "key_entrypoints": [
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "stark_anchor_parakeet",
+      "next_scaling_action": "Route licensing inquiries to `quickprompt.solutions/plans`",
+      "open_pr_count": 0,
+      "pushed_at": "2026-12-21T06:09:23Z",
+      "size_kb": 109,
+      "tier": "Supporting / Tooling",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Internal-First Engineering directive, `unified_ledger_proposal.sql`",
+      "default_branch": "main",
+      "detected_stack": [
+        "Docker",
+        "GitHub Actions",
+        "Python",
+        "Solidity"
+      ],
+      "file_count": 32,
+      "fork": false,
+      "full_name": "cmiller9851-wq/state-machine-qps",
+      "key_entrypoints": [
+        ".github/workflows/deploy.yml",
+        ".github/workflows/protocol-security-baseline.yml",
+        "Dockerfile",
+        "main.py",
+        "requirements.txt"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "state-machine-qps",
+      "next_scaling_action": "Gate live settlement gateway behind explicit env guards before merging PR #8/#9",
+      "open_pr_count": 2,
+      "pushed_at": "2026-12-21T06:00:42Z",
+      "size_kb": 109,
+      "tier": "Production Core",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "v1 teaser for The Coherent System",
+      "default_branch": "main",
+      "detected_stack": [
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 18,
+      "fork": false,
+      "full_name": "cmiller9851-wq/the-coherent-system",
+      "key_entrypoints": [
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "the-coherent-system",
+      "next_scaling_action": "Archive v1 and point README to `the_coherent_system-v2` (requires human approval)",
+      "open_pr_count": 0,
+      "pushed_at": "2026-12-21T06:21:59Z",
+      "size_kb": 51,
+      "tier": "Merge / Archive Candidate",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "\u03a9-1 personal reality blueprint (`a0d2b6` \u03a9-1 Apex Portals)",
+      "default_branch": "main",
+      "detected_stack": [
+        "GitHub Actions",
+        "Node.js/JS-TS",
+        "TypeScript"
+      ],
+      "file_count": 39,
+      "fork": false,
+      "full_name": "cmiller9851-wq/the_coherent_system-v2",
+      "key_entrypoints": [
+        ".github/workflows/evolve.yml",
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        ".github/workflows/weekly_update.yml",
+        "apps/api/package.json"
+      ],
+      "language": "TypeScript",
+      "latest_ci_status": "pass",
+      "name": "the_coherent_system-v2",
+      "next_scaling_action": "Merge PR #8; archive v1 (`the-coherent-system`) after human approval",
+      "open_pr_count": 1,
+      "pushed_at": "2026-12-21T06:21:11Z",
+      "size_kb": 146,
+      "tier": "Research / Spec",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "CRA v1.5 clinical ledger (`8bf07a`, `swervincurvin.blogspot.com`)",
+      "default_branch": "main",
+      "detected_stack": [
+        "GitHub Actions",
+        "Python"
+      ],
+      "file_count": 28,
+      "fork": false,
+      "full_name": "cmiller9851-wq/the_swerv_note",
+      "key_entrypoints": [
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        "requirements.txt"
+      ],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "the_swerv_note",
+      "next_scaling_action": "Review & merge PR #6; cross-link to Blogger archive",
+      "open_pr_count": 1,
+      "pushed_at": "2026-12-21T05:58:28Z",
+      "size_kb": 74,
+      "tier": "Research / Spec",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Bundled demos (`love`, `libertas`, `cra`)",
+      "default_branch": "main",
+      "detected_stack": [
+        "Docker",
+        "GitHub Actions",
+        "JavaScript",
+        "Node.js/JS-TS",
+        "Python",
+        "Solidity"
+      ],
+      "file_count": 55,
+      "fork": false,
+      "full_name": "cmiller9851-wq/tri-demo",
+      "key_entrypoints": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/patriot.yml",
+        ".github/workflows/settlement_reconciliation.yml",
+        "Makefile",
+        "contract-stack/hardhat.config.js",
+        "contract-stack/package.json",
+        "demos/hello/Dockerfile",
+        "demos/love/Dockerfile",
+        "hardhat.config.js",
+        "package.json",
+        "setup.py",
+        "web-ui/Dockerfile"
+      ],
+      "language": "JavaScript",
+      "latest_ci_status": "pass",
+      "name": "tri-demo",
+      "next_scaling_action": "Evaluate PR #9 (GLX-USD controls) before archiving/splitting demo bundle",
+      "open_pr_count": 1,
+      "pushed_at": "2026-12-21T06:43:30Z",
+      "size_kb": 210,
+      "tier": "Merge / Archive Candidate",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "Cory Miller IP enforcement & draft notice generator",
+      "default_branch": "main",
+      "detected_stack": [
+        "Python"
+      ],
+      "file_count": 5,
+      "fork": false,
+      "full_name": "cmiller9851-wq/unauthorized-use-tracker",
+      "key_entrypoints": [],
+      "language": "Python",
+      "latest_ci_status": "pass",
+      "name": "unauthorized-use-tracker",
+      "next_scaling_action": "Add standard flake8/pytest workflow or fold into `ai-software-factory`",
+      "open_pr_count": 0,
+      "pushed_at": "2026-12-21T00:47:27Z",
+      "size_kb": 9,
+      "tier": "Supporting / Tooling",
+      "visibility": "public"
+    },
+    {
+      "archived": false,
+      "corpus_artifact_or_spec": "C software-hardware hybrid architecture",
+      "default_branch": "main",
+      "detected_stack": [
+        "C"
+      ],
+      "file_count": 6,
+      "fork": false,
+      "full_name": "cmiller9851-wq/wq-horizon",
+      "key_entrypoints": [
+        "Makefile"
+      ],
+      "language": "C",
+      "latest_ci_status": "pass",
+      "name": "wq-horizon",
+      "next_scaling_action": "Review PR #3; keep as standalone C research prototype",
+      "open_pr_count": 1,
+      "pushed_at": "2026-12-21T05:52:01Z",
+      "size_kb": 17,
+      "tier": "Research / Spec",
+      "visibility": "public"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "schemas": {
+    "qp_atlas_d1_unified_ledger": {
+      "ddl_path": "/workspace/lum103-ledger/unified_ledger_proposal.sql",
+      "ddl_sha256": "51de46ffa801f7469d37fd71abe1a5639462994f968bf1c6380ca802b0107ba4",
+      "live_stripe_connect_platform": "acct_1Um4wX5V2cvVX5PD",
+      "live_stripe_own_account": "acct_1SWSFl91rcBNOGHh",
+      "objects": [
+        "unified_ledger_entries",
+        "unified_ledger_reconciliation",
+        "unified_ledger_reconciliation_lines",
+        "v_unified_rail_balances"
+      ],
+      "rails": [
+        "stripe_own",
+        "stripe_connect",
+        "x402_base_usdc"
+      ],
+      "status": "PROPOSED_NOT_APPLIED",
+      "x402_asset": "USDC (Base eip155:8453, 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913)",
+      "x402_pay_to": "0x421949b526e7e215a64e88e6f4cee6abd10a2500"
+    }
+  },
+  "verified_audit_findings": {
+    "ci_cancelled_latest": [
+      {
+        "branch": "strengthening/qps-controls-20261216",
+        "conclusion": "cancelled",
+        "repo": "apex_digi_boss",
+        "workflow": ".github/workflows/vector-ci.yml"
+      }
+    ],
+    "ci_failures_latest": [
+      {
+        "branch": "main",
+        "conclusion": "failure",
+        "repo": "mars",
+        "workflow": ".github/workflows/deploy.yml"
+      },
+      {
+        "branch": "main",
+        "conclusion": "failure",
+        "repo": "astera-operating-engine",
+        "workflow": ".github/workflows/codeql.yml"
+      }
+    ],
+    "duplicated_utilities": {
+      "legacy_settlement_routing_json_acct_1T0RqjD96uXY23io": [
+        "CRAprotocol/config/settlement_routing.json",
+        "cra_harvester/config/settlement_routing.json",
+        "cra_harvester/.github/workflows/settlement_reconciliation.yml",
+        "quickprompt-solutions/config/settlement_routing.json",
+        "quickprompt-solutions/.github/workflows/settlement_reconciliation.yml"
+      ],
+      "manus_space_references": [
+        "aegisgov/app.config.ts",
+        "atlas-ai-agent/tests/api.origin.test.ts",
+        "quickprompt-solutions/Identity_Resolution.json"
+      ],
+      "sha256_hashing_spread": {
+        "files": 123,
+        "repos": 20
+      },
+      "stripe_webhook_handlers": [
+        "CRAprotocol/modules/payments/stripe_webhook.py",
+        "atlas-ai-agent/server/stripe-webhook.ts",
+        "quickprompt-solutions/workers/stripe-webhook/worker.js",
+        "settlement-reconciliation-monitor/backend/app/api/routes/stripe.py"
+      ],
+      "third_party_cdp_facilitator_calls": [
+        "CRAprotocol/modules/payments/cdp_routing.py",
+        "CRAprotocol/modules/payments/cdp_sweep.py"
+      ]
+    },
+    "gated_financial_and_secret_items": [
+      "BASE_RELAYER_PRIVATE_KEY (required for live x402 Base Mainnet /settle; currently unbound in code)",
+      "RPC_URL_BASE (required for on-chain EIP-3009 authorizationState nonce checks)",
+      "STRIPE_WEBHOOK_SECRET / STRIPE_SECRET_KEY (live webhook HMAC + API reconciliation; zero-exposure vault/Wrangler secret binding)",
+      "ESCROW_SIGNER_LIVE_ENABLED (guard required before enabling escrow-signer mainnet releases)",
+      "TELEGRAM_BOT_TOKEN rotation (cra_harvester PR #21 security/rotate-telegram-token)",
+      "Human approval for qp-atlas D1 additive migration (unified_ledger_proposal.sql) and 72 open PR merges / 7 archive candidates"
+    ]
+  }
+}

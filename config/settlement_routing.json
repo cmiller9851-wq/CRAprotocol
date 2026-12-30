@@ -1,5 +1,5 @@
 {
-  "stripe_account_id": "acct_1T0RqjD96uXY23io",
+  "stripe_account_id": "acct_1SWSFl91rcBNOGHh",
   "routing_policy": "enforce_strict_perimeter",
   "reject_alternate_accounts": true
 }
