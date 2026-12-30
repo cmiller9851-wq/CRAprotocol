@@ -37,7 +37,7 @@ permissions:
 
 env:
   STRIPE_API_BASE: https://api.stripe.com/v1
-  CHECKOUT_RETURN_BASE: https://cra-portal-yi6juxyd.manus.space
+  CHECKOUT_RETURN_BASE: ${{ vars.CHECKOUT_RETURN_BASE }}
 
 # This workflow opens ordinary collection surfaces but never rejects or holds
 # an incoming payment. Stripe and wallet preparation are independent jobs.
@@ -56,6 +56,8 @@ jobs:
           set -eu
           test -n "${STRIPE_API_KEY:-}" || { echo "Stripe rail unavailable: STRIPE_API_KEY is not configured."; exit 0; }
           test -n "${STRIPE_AMOUNT_USD:-}" || { echo "Stripe rail unavailable: stripe_amount_usd was not supplied."; exit 0; }
+          test -n "${CHECKOUT_RETURN_BASE:-}" || { echo "CHECKOUT_RETURN_BASE is required runtime configuration."; exit 1; }
+          printf '%s' "$CHECKOUT_RETURN_BASE" | grep -Eq '^https://[A-Za-z0-9.-]+(:[0-9]+)?(/.*)?$' || { echo "CHECKOUT_RETURN_BASE must be an https URL from repository configuration."; exit 1; }
 
       - name: Create one-time Checkout Session
         id: create-session

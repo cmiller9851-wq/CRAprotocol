@@ -312,11 +312,12 @@ def _tests() -> None:
     from .x402_core import X402Signer, X402Verifier, X402VerifyWrapper
     from .stripe_adapter import StripeX402Adapter
 
-    signer = X402Signer(b"router-secret-key-0123456789abcd")
+    _demo_secret = secrets.token_bytes(32)  # ephemeral, self-test only
+    signer = X402Signer(_demo_secret)
     mock = MockTxVerifyHook(allowlist={"0xgood"})
 
     # 1. On-chain hook verified via the hardened X402 verifier
-    v = X402Verifier(b"router-secret-key-0123456789abcd", on_chain_hook=mock)
+    v = X402Verifier(_demo_secret, on_chain_hook=mock)
     w = X402VerifyWrapper(v, jitter=False, sleeper=lambda d: None)
     res_ok = w.verify(signer.create_authorization_header(tx_hash="0xgood", amount=100, recipient="0xabc"), 100, "0xabc")
     res_bad = w.verify(signer.create_authorization_header(tx_hash="0xbad", amount=100, recipient="0xabc"), 100, "0xabc")
@@ -335,14 +336,17 @@ def _tests() -> None:
         return True
 
     w2 = X402VerifyWrapper(
-        X402Verifier(b"router-secret-key-0123456789abcd", on_chain_hook=flakey_hook),
+        X402Verifier(_demo_secret, on_chain_hook=flakey_hook),
         max_attempts=3, base_backoff_s=0.001, jitter=False, sleeper=lambda d: None,
     )
     res_retry = w2.verify(signer.create_authorization_header(tx_hash="0xretry", amount=100, recipient="0xabc"), 100, "0xabc")
     assert res_retry.success and res_retry.attempts == 3
 
     # 3. Router decision matrix
-    router = MicroRouter(x402_signer=signer, stripe_adapter=StripeX402Adapter())
+    router = MicroRouter(
+        x402_signer=signer,
+        stripe_adapter=StripeX402Adapter(stripe_context="acct_runtimeconfig01"),
+    )
     d_usdc = router.route(PaymentIntent("i1", 100_000, "usdc", "0xabc"))
     d_micro = router.route(PaymentIntent("i2", 200_000, "usd", "0xabc"))
     d_fiat = router.route(PaymentIntent("i3", 50_000_000, "usd", "0xabc"))

@@ -32,7 +32,12 @@ import sys
 import time
 from dataclasses import asdict, dataclass, field
 from enum import Enum
-from typing import Any, Callable, Dict, List, Optional, Set, Tuple
+from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple, Union
+
+try:
+    from modules.governance.gate import evaluate as _cra_gate_evaluate
+except Exception:  # standalone copy without the governance package
+    _cra_gate_evaluate = None  # CONFIRMED settlements fail closed below
 
 
 # ---------------------------------------------------------------------------
@@ -96,15 +101,46 @@ class SettlementRecord:
 # ---------------------------------------------------------------------------
 
 
+def _normalize_secrets(
+    endpoint_secret: Union[bytes, Sequence[bytes]],
+) -> List[bytes]:
+    if isinstance(endpoint_secret, (bytes, bytearray)):
+        raw = [bytes(endpoint_secret)]
+    else:
+        raw = [bytes(s) for s in endpoint_secret]
+    return [s for s in raw if len(s.strip()) >= 16]
+
+
+def load_webhook_secrets_from_env(
+    primary_env: str = "STRIPE_WEBHOOK_SECRET",
+    previous_env: str = "STRIPE_WEBHOOK_SECRET_PREVIOUS",
+) -> Tuple[bytes, List[bytes]]:
+    """Fail-closed loader for vault/runtime-injected webhook signing secrets."""
+    primary = os.environ.get(primary_env, "").strip().encode("utf-8")
+    if len(primary) < 16:
+        raise RuntimeError(
+            f"{primary_env} is not configured securely (must be injected from vault/runtime, >=16 bytes)."
+        )
+    previous: List[bytes] = []
+    prev_raw = os.environ.get(previous_env, "").strip()
+    if prev_raw:
+        for item in prev_raw.split(","):
+            cand = item.strip().encode("utf-8")
+            if len(cand) >= 16 and cand != primary:
+                previous.append(cand)
+    return primary, previous
+
+
 def verify_stripe_signature(
     payload: bytes,
     sig_header: str,
-    endpoint_secret: bytes,
+    endpoint_secret: Union[bytes, Sequence[bytes]],
     tolerance_seconds: int = 300,
     clock: Optional[float] = None,
 ) -> Tuple[bool, Optional[str]]:
-    """Verifies Stripe's 't=TIMESTAMP,v1=SIGNATURE' header per the official spec."""
-    if not sig_header or not endpoint_secret:
+    """Verifies Stripe's 't=TIMESTAMP,v1=SIGNATURE' header with overlap-rotation support."""
+    secrets_list = _normalize_secrets(endpoint_secret)
+    if not sig_header or not secrets_list:
         return False, "missing signature header or endpoint secret"
 
     timestamp_str: Optional[str] = None
@@ -112,29 +148,28 @@ def verify_stripe_signature(
     for pair in sig_header.split(","):
         kv = pair.split("=", 1)
         if len(kv) == 2:
-            if kv[0].strip() == "t":
+            if kv[0].strip() == "t" and timestamp_str is None:
                 timestamp_str = kv[1].strip()
-            elif kv[0].strip() == "v1":
+            elif kv[0].strip() == "v1" and kv[1].strip():
                 signatures.append(kv[1].strip())
 
-    if timestamp_str is None or not signatures:
+    if timestamp_str is None or not timestamp_str.isdigit() or not signatures:
         return False, "malformed Stripe-Signature header"
 
-    try:
-        event_time = int(timestamp_str)
-    except ValueError:
-        return False, "invalid timestamp in signature"
-
+    event_time = int(timestamp_str)
     now = int(clock if clock is not None else time.time())
     if abs(now - event_time) > tolerance_seconds:
         return False, f"signature timestamp outside {tolerance_seconds}s tolerance"
 
     signed_payload = f"{timestamp_str}.".encode("utf-8") + payload
-    computed = hmac.new(endpoint_secret, signed_payload, hashlib.sha256).hexdigest()
-
-    for s in signatures:
-        if hmac.compare_digest(computed.lower(), s.lower()):
-            return True, None
+    matched = False
+    for secret in secrets_list:
+        computed = hmac.new(secret, signed_payload, hashlib.sha256).hexdigest()
+        for s in signatures:
+            if hmac.compare_digest(computed.lower(), s.lower()):
+                matched = True
+    if matched:
+        return True, None
     return False, "no v1 signature matched computed HMAC"
 
 
@@ -189,14 +224,23 @@ class StripeWebhookProcessor:
         ledger: Optional[SettlementLedger] = None,
         on_settlement: Optional[SettlementCallback] = None,
         logger: Optional[logging.Logger] = None,
+        previous_secrets: Optional[Sequence[bytes]] = None,
     ):
-        self.endpoint_secret = bytes(endpoint_secret)
+        self.endpoint_secret = bytes(endpoint_secret).strip()
+        if len(self.endpoint_secret) < 16:
+            raise ValueError("endpoint_secret must be at least 16 bytes (fail-closed)")
+        self.previous_secrets: List[bytes] = [
+            bytes(s).strip() for s in (previous_secrets or []) if len(bytes(s).strip()) >= 16
+        ]
         self.ledger = ledger or SettlementLedger()
         self.on_settlement = on_settlement
         self.log = logger or logging.getLogger("stripe.webhook")
+        self._gate_prev_sha256: Optional[str] = None
 
     def process(self, raw_body: bytes, sig_header: str) -> Tuple[bool, str, Optional[SettlementRecord]]:
-        ok, reason = verify_stripe_signature(raw_body, sig_header, self.endpoint_secret)
+        ok, reason = verify_stripe_signature(
+            raw_body, sig_header, [self.endpoint_secret, *self.previous_secrets]
+        )
         if not ok:
             self.log.warning("signature verification failed: %s", reason)
             return False, reason or "signature failure", None
@@ -228,6 +272,43 @@ class StripeWebhookProcessor:
         currency = obj.get("currency", "usd")
         obj_id = obj.get("id", "none")
 
+        # CRA x SAEL gate: a settlement may only move to CONFIRMED when
+        # Gate 1 (verified counterparty signature: Stripe's webhook HMAC,
+        # verified above) and Gate 3 (external finality anchor: the Stripe
+        # ledger object id) both pass. Gate 2 is the gate's SHA-256 proof
+        # chain, linked across confirmations via _gate_prev_sha256.
+        # Fail closed: no gate, no anchor, or BLOCKED -> nothing recorded,
+        # event not marked seen, so a corrected redelivery can confirm.
+        gate_receipt: Optional[Dict[str, Any]] = None
+        if status == SettlementStatus.CONFIRMED:
+            if _cra_gate_evaluate is None:
+                return False, "CRA gate unavailable; settlement confirmation blocked (fail-closed)", None
+            anchor = obj_id if obj_id and obj_id != "none" else None
+            receipt = _cra_gate_evaluate(
+                {
+                    "id": event_id,
+                    "action": f"stripe_settlement_confirm:{event_type}",
+                    "gate1": {"type": "counterparty_signature", "verified": True, "ref": event_id},
+                    "gate3": {"type": "bank_ledger", "verified": bool(anchor), "ref": anchor},
+                    "remediation": "redeliver with the Stripe ledger object id present",
+                },
+                previous_stage_sha256=self._gate_prev_sha256,
+            )
+            if receipt["disposition"] != "ALLOW":
+                reasons = "; ".join(
+                    g["reason"] for g in receipt["gates"].values() if not g["pass"]
+                )
+                self.log.warning("CRA gate blocked settlement %s: %s", event_id, reasons)
+                return False, f"CRA gate blocked settlement confirmation: {reasons}", None
+            self._gate_prev_sha256 = receipt["receipt_sha256"]
+            gate_receipt = {
+                "disposition": receipt["disposition"],
+                "receipt_sha256": receipt["receipt_sha256"],
+                "external_anchor": receipt["external_anchor"],
+                "gates": receipt["gates"],
+                "sael": receipt["sael"],
+            }
+
         rec = SettlementRecord(
             settlement_id=f"set_{event_id}",
             x402_tx_hash=tx_hash,
@@ -242,6 +323,7 @@ class StripeWebhookProcessor:
                 "customer": obj.get("customer"),
                 "invoice": obj.get("invoice"),
                 "recipient": meta.get("x402_recipient"),
+                "cra_gate": gate_receipt,
             },
         )
         self.ledger.record(rec)
@@ -274,10 +356,16 @@ def make_fastapi_router(processor: StripeWebhookProcessor):
         request: Request,
         stripe_signature: str = Header(None, alias="Stripe-Signature"),
     ):
+        app_env = os.environ.get("APP_ENV", "production").strip().lower()
+        fwd_proto = (request.headers.get("x-forwarded-proto") or "").split(",")[0].strip().lower()
+        host = (request.headers.get("host") or "").split(":")[0].strip().lower()
+        allow_local = app_env in {"development", "test"} and host in {"localhost", "127.0.0.1", "testserver"}
+        if not allow_local and (request.url.scheme != "https" or (fwd_proto and fwd_proto != "https")):
+            raise HTTPException(status_code=403, detail="HTTPS is required for webhook delivery")
         body = await request.body()
         ok, reason, rec = processor.process(body, stripe_signature or "")
         if not ok:
-            raise HTTPException(status_code=400, detail=reason)
+            raise HTTPException(status_code=401, detail=reason)
         return {"received": True, "event": rec.stripe_event_id if rec else None}
 
     return router
@@ -289,10 +377,11 @@ def make_fastapi_router(processor: StripeWebhookProcessor):
 
 
 def run_test_server(port: int = 8000, endpoint_secret: Optional[bytes] = None) -> None:
-    secret = endpoint_secret or os.environ.get(
-        "STRIPE_WEBHOOK_SECRET", "whsec_test_demo_secret_replace_in_prod"
-    ).encode("utf-8")
-    proc = StripeWebhookProcessor(secret)
+    if endpoint_secret is not None:
+        secret, previous = endpoint_secret, []
+    else:
+        secret, previous = load_webhook_secrets_from_env()
+    proc = StripeWebhookProcessor(secret, previous_secrets=previous)
 
     class Handler(http.server.BaseHTTPRequestHandler):
         def do_POST(self):
@@ -376,9 +465,9 @@ if __name__ == "__main__":
         port = int(sys.argv[2]) if len(sys.argv) > 2 else 8000
         run_test_server(port)
     elif sys.argv[1] == "replay" and len(sys.argv) >= 3:
-        secret = os.environ.get("STRIPE_WEBHOOK_SECRET", "whsec_demo").encode("utf-8")
+        secret, previous = load_webhook_secrets_from_env()
         payload = open(sys.argv[2], "rb").read()
-        proc = StripeWebhookProcessor(secret)
+        proc = StripeWebhookProcessor(secret, previous_secrets=previous)
         sig = make_test_signature(payload, secret)
         ok, reason, rec = proc.process(payload, sig)
         print(json.dumps({"ok": ok, "reason": reason, "record": rec.to_dict() if rec else None}, indent=2))

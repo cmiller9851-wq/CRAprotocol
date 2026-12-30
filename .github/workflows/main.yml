@@ -3,34 +3,118 @@ name: CRA Protocol Managed Deployment
 on:
   push:
     branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cra-managed-deployment-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   anchor-protocol:
+    name: Database migration
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
     steps:
-      # Step 1: Using v6 for Node 24/2026 compatibility
       - name: Checkout Repository
-        uses: actions/checkout@v6
-
-      # Step 2: Database Initialization (The Schema)
-      - name: Initialize Protocol Schema
+        uses: actions/checkout@v4
+      - name: Check database configuration
+        id: cfg
         run: |
-          python -m pip install sqlalchemy alembic psycopg2-binary
-          # Establishing the ground truth in the DB
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::notice::DATABASE_URL secret is not set; skipping database migration. Set it to enable auto-deploy migrations."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Set up Python
+        if: steps.cfg.outputs.configured == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Initialize Protocol Schema
+        if: steps.cfg.outputs.configured == 'true'
+        run: |
+          if [ ! -f alembic.ini ]; then
+            echo "::error::DATABASE_URL is set but alembic.ini is missing; cannot run migrations."
+            exit 1
+          fi
+          python -m pip install --upgrade pip
+          python -m pip install sqlalchemy alembic
+          if [ -f requirements.txt ]; then python -m pip install -r requirements.txt; fi
           alembic upgrade head
 
-      # Step 3: THE TAKEOVER - Replacing ArDrive with Turbo
-      # This ensures the 'executive_override.py' is actually pinned
-      - name: Artifact Serialization (Sovereign Pinning)
-        uses: ardriveapp/turbo-github-action@v1
-        with:
-          turbo-api-key: ${{ secrets.TURBO_API_KEY }}
-          file-path: './executive_override.py'
-          network: mainnet
-
-      # Step 4: Final Verification
-      - name: Verify SLO Compliance
+  turbo-deploy:
+    name: Turbo (Arweave) deploy
+    runs-on: ubuntu-latest
+    env:
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      - name: Check Turbo configuration
+        id: cfg
         run: |
-          # Ensuring <250ms average response time for the logic
-          python observability_exporter.py
-          echo "PROTOCOL STATUS: ANCHORED"
+          if [ -z "$TURBO_TOKEN" ]; then
+            echo "::notice::TURBO_TOKEN secret is not set; skipping Turbo deploy. Set it to an Arweave wallet JSON to enable auto-deploy."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Set up Node
+        if: steps.cfg.outputs.configured == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Deploy to Turbo (Arweave)
+        if: steps.cfg.outputs.configured == 'true'
+        run: |
+          if [ ! -d ./dist ]; then
+            echo "::error::TURBO_TOKEN is set but ./dist does not exist; build the site before deploying."
+            exit 1
+          fi
+          wallet="$RUNNER_TEMP/turbo-wallet.json"
+          printf '%s' "$TURBO_TOKEN" > "$wallet"
+          chmod 600 "$wallet"
+          python3 -m json.tool "$wallet" > /dev/null
+          npx --yes @ardrive/turbo-sdk upload-folder --folder-path ./dist --wallet-file "$wallet"
+      - name: Remove wallet file
+        if: always() && steps.cfg.outputs.configured == 'true'
+        run: rm -f "$RUNNER_TEMP/turbo-wallet.json"
+
+  observability-sync:
+    name: Observability sync
+    runs-on: ubuntu-latest
+    env:
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${{ secrets.OTEL_EXPORTER_OTLP_ENDPOINT }}
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      - name: Check observability configuration
+        id: cfg
+        run: |
+          if [ -z "$OTEL_EXPORTER_OTLP_ENDPOINT" ]; then
+            echo "::notice::OTEL_EXPORTER_OTLP_ENDPOINT secret is not set; skipping observability sync."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Set up Python
+        if: steps.cfg.outputs.configured == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Sync Observability
+        if: steps.cfg.outputs.configured == 'true'
+        run: |
+          if [ ! -f observability.py ]; then
+            echo "::error::OTEL_EXPORTER_OTLP_ENDPOINT is set but observability.py is missing."
+            exit 1
+          fi
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then python -m pip install -r requirements.txt; fi
+          python -m pip install opentelemetry-sdk opentelemetry-exporter-otlp
+          python observability.py

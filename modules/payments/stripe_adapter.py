@@ -10,50 +10,109 @@ Distribution or relicensing without explicit sovereign license grant is prohibit
 """Stripe Connector Adapter for x402 — wires verified x402 payment events into
 the Stripe connector with zero manual data entry.
 
-Discovers the session's Stripe accounts automatically via the connector, maps
-x402 outcomes to Stripe actions (PaymentIntent creation, invoice finalization),
-and gates writes behind an explicit dry-run flag so money-moving actions require
-confirmation.
+Requires runtime Stripe account and x402 signing configuration. Missing
+configuration fails closed; there are no hardcoded account IDs, signing keys,
+or fallback placeholders.
 
 Usage:
     python stripe_x402_adapter.py               # dry-run demo (no real charges)
-    python stripe_x402_adapter.py --accounts    # list connector-discovered accounts
+    python stripe_x402_adapter.py --accounts    # list configured Stripe accounts
     python stripe_x402_adapter.py --live        # execute real connector calls
 """
 
 import argparse
 import json
 import logging
-import time
-from dataclasses import asdict, dataclass
+import os
+import re
+from dataclasses import dataclass
 from typing import Any, Dict, List, Optional
 
-from .x402_core import X402Signer, X402Verifier, X402VerifyWrapper
-DEFAULT_RECIPIENT = "0x9876543210987654321098765432109876543210"
-x402_sign = lambda *a, **k: X402Signer(k.pop("secret_key", b"0123456789abcdef0123456789abcdef"), default_recipient=DEFAULT_RECIPIENT).create_authorization_header(tx_hash=k.get("tx_hash"), amount=k.get("amount", 500000), recipient=k.get("recipient"), trace_id=k.get("trace_id"))
+from .x402_core import (
+    X402ConfigurationError,
+    X402Signer,
+    X402Verifier,
+    X402VerifyWrapper,
+    load_x402_hmac_secret,
+    load_x402_recipient,
+)
+
+_STRIPE_ACCOUNT_RE = re.compile(r"^acct_[A-Za-z0-9]+$")
+
+
+def _require_stripe_account_id(name: str, value: str) -> str:
+    account_id = value.strip()
+    if not _STRIPE_ACCOUNT_RE.fullmatch(account_id):
+        raise X402ConfigurationError(
+            f"{name} must be a Stripe account id (acct_...) from runtime configuration"
+        )
+    return account_id
+
+
+def x402_sign(
+    tx_hash: Optional[str] = None,
+    amount: int = 500_000,
+    recipient: Optional[str] = None,
+    secret_key: Optional[bytes] = None,
+) -> str:
+    """Sign an x402 authorization header using runtime HMAC configuration."""
+    secret = secret_key if secret_key is not None else load_x402_hmac_secret()
+    rec = recipient if recipient is not None else load_x402_recipient()
+    return X402Signer(secret, default_recipient=rec).create_authorization_header(
+        tx_hash=tx_hash, amount=amount, recipient=rec
+    )
+
+
+def x402_verify(header: str, expected_amount: int = 500_000, expected_recipient: Optional[str] = None):
+    """Verify an x402 authorization header using runtime HMAC configuration."""
+    secret = load_x402_hmac_secret()
+    recipient = expected_recipient if expected_recipient is not None else load_x402_recipient()
+    wrapper = X402VerifyWrapper(X402Verifier(secret), jitter=False)
+    return wrapper.verify(header, expected_amount, recipient)
 
 
 # ---------------------------------------------------------------------------
-# Account discovery (connector-aware, falls back to safe demo context)
+# Account discovery (runtime configuration only; fail closed)
 # ---------------------------------------------------------------------------
-
-FALLBACK_CONTEXT = "acct_1SWSFl91rcBNOGHh"  # QuickPrompt Solutions (live)
 
 
 def discover_accounts() -> List[Dict[str, Any]]:
-    """Reads the session's Stripe accounts. In this sandbox the Stripe MCP
-    is callable by the assistant; this helper provides the adapter's view."""
-    return [
-        {"stripe_context": "acct_1SWSFl91rcBNOGHh", "livemode": True, "name": "QuickPrompt Solutions"},
-        {"stripe_context": "acct_1SaZK2Pz2YVlYTt6", "livemode": True, "name": "QuickPrompt Solutions"},
-        {"stripe_context": "acct_1T0RqjD96uXY23io", "livemode": True, "name": "QuickPrompt Solutions"},
-        {"stripe_context": "acct_1T0pCQDxJdMgArPH", "livemode": False, "name": "REDA Corporate sandbox"},
-    ]
+    """Return Stripe accounts from runtime configuration.
+
+    STRIPE_ACCOUNT_ID is the live account. STRIPE_ACCOUNT_ID_TEST is optional
+    and used only when livemode is false. Missing configuration raises.
+    """
+    live_raw = os.environ.get("STRIPE_ACCOUNT_ID", "").strip()
+    test_raw = os.environ.get("STRIPE_ACCOUNT_ID_TEST", "").strip()
+    accounts: List[Dict[str, Any]] = []
+    if live_raw:
+        accounts.append({
+            "stripe_context": _require_stripe_account_id("STRIPE_ACCOUNT_ID", live_raw),
+            "livemode": True,
+            "name": os.environ.get("STRIPE_ACCOUNT_NAME", "configured-live"),
+        })
+    if test_raw:
+        accounts.append({
+            "stripe_context": _require_stripe_account_id("STRIPE_ACCOUNT_ID_TEST", test_raw),
+            "livemode": False,
+            "name": os.environ.get("STRIPE_ACCOUNT_NAME_TEST", "configured-test"),
+        })
+    if not accounts:
+        raise X402ConfigurationError(
+            "STRIPE_ACCOUNT_ID or STRIPE_ACCOUNT_ID_TEST is required runtime configuration"
+        )
+    return accounts
 
 
 def default_context(live: bool = False) -> str:
-    accs = [a for a in discover_accounts() if a.get("livemode") == live]
-    return accs[0]["stripe_context"] if accs else FALLBACK_CONTEXT
+    accounts = [a for a in discover_accounts() if a.get("livemode") == live]
+    if not accounts:
+        mode = "live" if live else "test"
+        env_name = "STRIPE_ACCOUNT_ID" if live else "STRIPE_ACCOUNT_ID_TEST"
+        raise X402ConfigurationError(
+            f"{env_name} is required runtime configuration for {mode} Stripe context"
+        )
+    return accounts[0]["stripe_context"]
 
 
 # ---------------------------------------------------------------------------
@@ -73,7 +132,10 @@ class StripeX402Adapter:
 
     def __init__(self, stripe_context: Optional[str] = None, livemode: bool = False):
         self.livemode = livemode
-        self.stripe_context = stripe_context or default_context(live=livemode)
+        if stripe_context is not None:
+            self.stripe_context = _require_stripe_account_id("stripe_context", stripe_context)
+        else:
+            self.stripe_context = default_context(live=livemode)
 
     # -- read actions (always safe, executed directly) ----------------------
 
@@ -198,7 +260,7 @@ def run_e2e_flow(live: bool = False, execute: bool = False) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--accounts", action="store_true", help="List discovered Stripe accounts")
+    parser.add_argument("--accounts", action="store_true", help="List configured Stripe accounts")
     parser.add_argument("--live", action="store_true", help="Use livemode context")
     parser.add_argument("--execute", action="store_true", help="Confirm real writes (dangerous)")
     args = parser.parse_args()

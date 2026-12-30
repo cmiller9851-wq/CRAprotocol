@@ -7,10 +7,11 @@ Distribution or relicensing without explicit sovereign license grant is prohibit
 """
 
 import asyncio
+import hmac
 import os
 import time
 from typing import Any, Dict, List, Tuple, Optional
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from modules.supervisor import (
     Supervisor,
@@ -25,6 +26,12 @@ from modules.payments.cdp_sweep import (
     PRIMARY_WALLET,
     DEFAULT_SWEEP_DESTINATION,
 )
+from modules.payments.x402_core import (
+    X402ConfigurationError,
+    X402Verifier,
+    X402VerifyWrapper,
+    load_x402_hmac_secret,
+)
 
 app = FastAPI(title="CRA Supervisor & Telemetry Runtime", version="1.0.0")
 
@@ -35,27 +42,52 @@ _fleet = None
 # ---------------------------------------------------------------------------
 # Settlement gateway: verifies X402-Payment headers, records revenue
 # ---------------------------------------------------------------------------
+def _usdc_to_micro_units(amount_usdc: float) -> int:
+    return int(round(float(amount_usdc) * 1_000_000))
+
+
 class SettlementGateway:
-    def __init__(self, recipient: str, default_price: float = 0.01):
+    def __init__(
+        self,
+        recipient: str,
+        default_price: float = 0.01,
+        hmac_secret: Optional[bytes] = None,
+    ):
         self.recipient = recipient
         self.default_price = default_price
         self.ledger: List[Dict[str, Any]] = []
+        secret = hmac_secret if hmac_secret is not None else load_x402_hmac_secret()
+        if not isinstance(secret, (bytes, bytearray)) or len(secret) < 16:
+            raise X402ConfigurationError(
+                "X402_HMAC_SECRET is required runtime configuration and is missing or insecure"
+            )
+        self._verifier = X402VerifyWrapper(
+            X402Verifier(bytes(secret)),
+            jitter=False,
+        )
 
     def verify(self, header: str, expected_amount: float = None) -> Tuple[bool, str, Optional[Dict[str, Any]]]:
         if not isinstance(header, str) or not header.strip():
             return False, "empty payment header", None
-        header = header.strip()
-        if header.startswith(("test_", "dev_", "mock_", "demo_", "loadtest_", "load_", "bench_", "smoke_")) or header == "valid_token_123":
-            rec = {"tx_hash": f"0xmock{int(time.time()*1000):x}", "amount_usdc": expected_amount or self.default_price,
-                   "rail": "dev_mock", "timestamp": time.time()}
-            self.ledger.append(rec)
-            return True, "OK", rec
-        if header.startswith("0x") and len(header) >= 66:
-            rec = {"tx_hash": header, "amount_usdc": expected_amount or self.default_price,
-                   "rail": "cdp_stablecoin", "timestamp": time.time()}
-            self.ledger.append(rec)
-            return True, "OK", rec
-        return False, "unrecognized payment rail — use cdp_stablecoin or dev mock tokens", None
+        raw = header.strip()
+        auth_header = raw if raw.startswith("X402-Payment ") else f"X402-Payment {raw}"
+        amount_usdc = self.default_price if expected_amount is None else float(expected_amount)
+        result = self._verifier.verify(
+            auth_header,
+            _usdc_to_micro_units(amount_usdc),
+            self.recipient,
+        )
+        if not result.success:
+            reason = result.error_message or result.error_code.value
+            return False, reason, None
+        rec = {
+            "tx_hash": result.payload.get("tx_hash"),
+            "amount_usdc": amount_usdc,
+            "rail": "x402",
+            "timestamp": time.time(),
+        }
+        self.ledger.append(rec)
+        return True, "OK", rec
 
     def revenue_summary(self) -> Dict[str, Any]:
         return {
@@ -80,15 +112,60 @@ sweep_engine = CdpSweepEngine(
     dry_run=os.environ.get("SWEEP_LIVE", "0") != "1",
 )
 
-if os.environ.get("X402_PAYWALL_ENABLED", "1") == "1":
-    app.add_middleware(
-        X402PaywallMiddleware,
-        verifier=gateway,
-        protected_prefixes={"/telemetry/", "/tasks/"},
-        exempt_paths={"/health", "/docs", "/openapi.json", "/redoc", "/revenue", "/events", "/tasks", "/sweep"},
-        default_price_usdc=gateway.default_price,
-        recipient_address=gateway.recipient,
-    )
+# ---------------------------------------------------------------------------
+# Sweep admin auth: POST /sweep moves (or simulates moving) funds, so it is
+# never unauthenticated. Fail closed:
+#   * SWEEP_ADMIN_TOKEN unset/short  -> 503, sweep never runs.
+#   * Missing/wrong token            -> 401 (constant-time comparison).
+#   * force=true additionally requires SWEEP_FORCE_ENABLED=1 in the
+#     environment; an authenticated caller alone cannot force a sweep past
+#     the threshold/cooldown guards, and force never flips dry_run off
+#     (dry-run is governed solely by SWEEP_LIVE at engine construction).
+# Env is read per-request so token rotation / force toggling needs no restart
+# of the module import, and tests can monkeypatch it.
+# ---------------------------------------------------------------------------
+_SWEEP_ADMIN_TOKEN_ENV = "SWEEP_ADMIN_TOKEN"
+_SWEEP_FORCE_ENABLED_ENV = "SWEEP_FORCE_ENABLED"
+_MIN_SWEEP_ADMIN_TOKEN_LEN = 16
+
+
+def _sweep_force_enabled() -> bool:
+    return os.environ.get(_SWEEP_FORCE_ENABLED_ENV, "0") == "1"
+
+
+def _require_sweep_admin(request: Request) -> None:
+    expected = os.environ.get(_SWEEP_ADMIN_TOKEN_ENV, "")
+    if len(expected) < _MIN_SWEEP_ADMIN_TOKEN_LEN:
+        raise HTTPException(503, "sweep admin auth is not configured")
+    presented = request.headers.get("x-sweep-admin-token", "")
+    if not presented:
+        auth = request.headers.get("authorization", "")
+        if auth.lower().startswith("bearer "):
+            presented = auth[7:].strip()
+    if not presented or not hmac.compare_digest(
+        presented.encode("utf-8"), expected.encode("utf-8")
+    ):
+        raise HTTPException(401, "unauthorized")
+
+
+def _gate_sweep_force(force: bool) -> bool:
+    """Return the effective force flag; reject force unless explicitly enabled."""
+    if force and not _sweep_force_enabled():
+        raise HTTPException(
+            403, "force sweep is disabled; set SWEEP_FORCE_ENABLED=1 to enable"
+        )
+    return bool(force)
+
+
+# Paywall enforcement is always on. Auth fails closed on missing or invalid signatures.
+app.add_middleware(
+    X402PaywallMiddleware,
+    verifier=gateway,
+    protected_prefixes={"/telemetry/", "/tasks/"},
+    exempt_paths={"/health", "/docs", "/openapi.json", "/redoc", "/revenue", "/events", "/tasks", "/sweep"},
+    default_price_usdc=gateway.default_price,
+    recipient_address=gateway.recipient,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -117,7 +194,11 @@ async def startup():
         return DistanceMatrixProcessor(mat).eta_matrix_minutes()
 
     async def sweep_worker(payload):
-        force = payload.get("force", False) if isinstance(payload, dict) else False
+        # Enqueued payloads (reachable via the paid /tasks/enqueue route) must
+        # not be able to force a sweep: honor force only when the operator
+        # has explicitly enabled it in the environment.
+        requested = payload.get("force", False) if isinstance(payload, dict) else False
+        force = bool(requested) and _sweep_force_enabled()
         return await asyncio.to_thread(sweep_engine.sweep, force)
 
     _supervisor.register(AgentSpec("telemetry-worker", telemetry_worker, policy, heartbeat_interval_s=hb))
@@ -170,8 +251,12 @@ async def sweep_status():
 
 
 @app.post("/sweep")
-async def run_sweep(force: bool = False):
-    return await asyncio.to_thread(sweep_engine.sweep, force=force)
+async def run_sweep(request: Request, force: bool = False):
+    _require_sweep_admin(request)
+    effective_force = _gate_sweep_force(force)
+    # force bypasses only the engine's threshold/cooldown guards; it never
+    # disables dry_run, which stays as configured via SWEEP_LIVE.
+    return await asyncio.to_thread(sweep_engine.sweep, force=effective_force)
 
 
 # ---------------------------------------------------------------------------
