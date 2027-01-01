@@ -1,6 +1,8 @@
 name: Normal settlement intake
 
 on:
+  push:
+  pull_request:
   workflow_dispatch:
     inputs:
       rail:
