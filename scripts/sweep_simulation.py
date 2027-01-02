@@ -20,9 +20,6 @@ import sys
 
 from modules.payments.cdp_sweep import (
     CdpSweepEngine,
-    PRIMARY_WALLET,
-    DEFAULT_SWEEP_DESTINATION,
-    RESOLVED_DESTINATIONS,
     USDC_BASE,
     TRANSFER_SELECTOR,
 )
@@ -35,14 +32,14 @@ print("=" * 70)
 e_live = CdpSweepEngine(min_threshold_usdc=5.0, keep_reserve_usdc=0.5, dry_run=True,
                         sweep_destination=DEST)
 chk = e_live.check()
-print(f"Primary wallet:        {chk['balances']['primary_wallet']}")
+print("Primary wallet:        configured" if chk['balances']['primary_wallet'] else "Primary wallet:        missing")
 print(f"Live USDC (Base):      ${chk['balances']['usdc_base']}")
 print(f"Live ETH (Base):       {chk['balances']['eth_base']:.6f}")
 print(f"Live ETH (mainnet):    {chk['balances']['eth_mainnet']:.6f}")
 print(f"Threshold:             ${chk['threshold_usdc']}")
 print(f"Reserve kept:          ${e_live.keep_reserve_usdc}")
 print(f"Ready to sweep?        {chk['ready_to_sweep']}")
-print(f"Destination:           {chk['destination_name']} -> {chk['resolved_destination']}")
+print(f"Destination:           {chk['destination_name']}")
 
 print("\n" + "=" * 70)
 print("PART 2 — FORCED DRY-RUN SWEEP (simulated accumulated revenue: $12.50)")

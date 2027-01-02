@@ -11,7 +11,7 @@
   "payment_destination": {
     "type": "off-chain",
     "method": "PayPal",
-    "account": "corycardsmem@duck.com"
+    "account": "REDACTED_EMAIL"
   },
   "infrastructure_anchors": {
     "github": "https://github.com/cmiller9851-wq/CRAprotocol",

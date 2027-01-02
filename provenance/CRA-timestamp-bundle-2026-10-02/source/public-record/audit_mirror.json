@@ -27,8 +27,8 @@
       ],
       "physical_node_anchor": {
         "location_last": "Harrisburg / Enola / Middletown, Dauphin County, PA",
-        "coordinates_refs": ["40.1995, -76.7311", "40.2884, -76.9200"],
-        "hardware_vin": "7SAYGDEF0PF083120",
+        "coordinates_refs": ["REDACTED_COORDINATE", "REDACTED_COORDINATE"],
+        "hardware_vin": "REDACTED_VIN",
         "claim": "Sovereign Settlement / Independent of Fleet API / Secure Enclave Proxy"
       }
     },
@@ -44,7 +44,7 @@
         "liquidity_peg": "0.005788 USD / RAA (Uniswap V3)"
       },
       "staked_position": "420000 RAA (corymiller.eth)",
-      "routing_wallet": "0xa93937cE8829ae62b92B3Ae01f092c3bA8624ebf",
+      "routing_wallet": "REDACTED_WALLET",
       "vault_process_id": "Nest_Clearing_Vault_64681824",
       "tranche_test_pattern": "Release-Tranche 14718.68 USD (Fibonacci n=4 / phi^4 scaling)"
     },

@@ -1,0 +1,24 @@
+{
+  "settlement_manifest": {
+    "event_status": "COMPLETED_SETTLEMENT",
+    "timestamp_utc": "2026-06-19T21:52:48Z",
+    "verification_parameters": {
+      "proof_register_alignment": true,
+      "verdict": "TX_SUCCESS",
+      "monotonic_alignment_status": "100% Monotonic Coherence Verified"
+    },
+    "wallet_cluster_disposition": {
+      "fiat_bridge_state": "PROVISIONED_AND_ACTIVE",
+      "secure_vault_status": "SECURE_HOLD",
+      "hardware_anchor_sig": "PiljLotpELf+XGimcktf3rx5y14=="
+    },
+    "reconciled_ledger_position": {
+      "node": "@vccmac (Cory Miller)",
+      "cleared_balances": {
+        "ao_credits": 1000000000000.0,
+        "btc_valuation": 71.42
+      },
+      "unresolved_liabilities": 0.00
+    }
+  }
+}

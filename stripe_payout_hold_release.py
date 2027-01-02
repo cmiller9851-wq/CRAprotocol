@@ -4,9 +4,9 @@ STRIPE ACCOUNT VERIFICATION & LOCAL EVIDENCE REPORTING
 Queries actual Stripe account state and reports local CRA evidence separately.
 
 Reference:
-- Stripe Account: Connected to Wells Fargo 121000248 / MasterCard 1391
-- Vault Authority: 0xa93937cE8829ae62b92B3Ae01f092c3bA8624ebf
-- Settlement Authority: 0x57f1887a8BF19b14fC0dF6Fd9B2acc9Af147eA85
+- Stripe Account: Connected to Wells Fargo REDACTED_ROUTING / MasterCard REDACTED_CARD
+- Vault Authority: REDACTED_WALLET
+- Settlement Authority: REDACTED_WALLET
 - Arweave Anchor: 5HavSowLirSeW6OwddaPA68j9ux-zd9IdV08WtYUgNY
 """
 
@@ -35,8 +35,8 @@ class StripePayoutHoldReleaseEngine:
         self,
         stripe_api_key: str,
         stripe_account_id: str,
-        vault_id: str = "0xa93937cE8829ae62b92B3Ae01f092c3bA8624ebf",
-        settlement_authority: str = "0x57f1887a8BF19b14fC0dF6Fd9B2acc9Af147eA85",
+        vault_id: str = "REDACTED_WALLET",
+        settlement_authority: str = "REDACTED_WALLET",
         arweave_tx: str = "5HavSowLirSeW6OwddaPA68j9ux-zd9IdV08WtYUgNY",
         db_path: str = "cra_digital_cards.db"
     ):
@@ -427,8 +427,8 @@ if __name__ == "__main__":
     engine = StripePayoutHoldReleaseEngine(
         stripe_api_key=stripe_api_key,
         stripe_account_id=stripe_account_id,
-        vault_id="0xa93937cE8829ae62b92B3Ae01f092c3bA8624ebf",
-        settlement_authority="0x57f1887a8BF19b14fC0dF6Fd9B2acc9Af147eA85",
+        vault_id="REDACTED_WALLET",
+        settlement_authority="REDACTED_WALLET",
         arweave_tx="5HavSowLirSeW6OwddaPA68j9ux-zd9IdV08WtYUgNY",
     )
 

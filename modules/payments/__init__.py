@@ -38,7 +38,7 @@ from .x402_core import (
 )
 from .cdp_sweep import (
     CdpSweepEngine,
-    PRIMARY_WALLET,
     DEFAULT_SWEEP_DESTINATION,
-    RESOLVED_DESTINATIONS,
+    load_primary_wallet,
+    load_resolved_destinations,
 )

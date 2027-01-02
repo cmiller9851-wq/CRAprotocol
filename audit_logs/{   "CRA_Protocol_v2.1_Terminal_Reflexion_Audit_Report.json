@@ -6,7 +6,7 @@
     "architect_origin": "Cory Michael Miller (@vccmac)",
     "entity": "Miller Sovereign Holdings | QuickPrompt Solutions™",
     "license_governance": "Sovereign Authorship Enforced License (SAEL v1.0) / Universal Data License (UDL)",
-    "primary_authority_identity": "0x57f1887a8BF19b14fC0dF6Fd9B2acc9Af147eA85",
+    "primary_authority_identity": "REDACTED_WALLET",
     "origin_coordinates": "[0, 0]",
     "audit_timestamp_iso": "2026-08-02T11:44:00Z",
     "audit_scope": "Full Thread, Drive/Workspace Codex, Public GitHub Repositories, and Public Telemetry Mirrors"
@@ -167,7 +167,7 @@
     }
   },
   "firewall_and_endpoint_allowlist": [
-    "https://api.fiscal.treasury.gov/v1/settle/3160",
+    "FAIL_CLOSED_LEGACY_ORIGIN_REMOVED.gov/v1/settle/3160",
     "https://api.mainnet-beta.solana.com",
     "https://api.binance.com/api/v3/ticker/bookTicker",
     "https://cu.ao-testnet.xyz",

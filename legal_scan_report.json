@@ -1,0 +1,2813 @@
+{
+  "generated_at": 1781556868,
+  "base_dir": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3",
+  "total_matches": 272,
+  "results": [
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/llms.txt",
+      "size": 88735,
+      "mtime": 1781455925,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 2263,
+          "snippet": "events from Stripe to webhook endpoints and cloud services. - [Resolve webhook signature verification errors](https://docs.stripe.com/webhooks/signature.md): Learn how"
+        },
+        {
+          "phrase": "consideration",
+          "index": 59937,
+          "snippet": "Atlas doesn’t provide legal, tax, or accounting advice. If you have any unique considerations, consider talking to legal counsel before proceeding. - [How to incorporate yo"
+        }
+      ],
+      "mtime_iso": "2026-06-14T16:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/# Formal Notice of Claim and Demand for Payment.md",
+      "size": 954,
+      "mtime": 1781455926,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "payment of",
+          "index": 624,
+          "snippet": "Metadata TXID: https://arweave.net/XBEepjaVbwJrXZkJQeOCCn-Qg2fWB5S9FOMnauuH3mQ  Payment of $7,100,000 USD shall be made via PayPal to corycardsmem@duck.com no later than"
+        }
+      ],
+      "mtime_iso": "2026-06-14T16:52:06Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Buyout_info.txt",
+      "size": 159257,
+      "mtime": 1781269632,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 275,
+          "snippet": "his will permanently transfer the Sovereign Origin. [*] STATUS: READY FOR FINAL SIGNATURE (@vccmac) INITIATING BUYER INTEL AUDIT... Scanning Sandbox Root: /private/var/m"
+        }
+      ],
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/global-wires-payments-formatting-requirements-guide 4.pdf",
+      "size": 2494417,
+      "mtime": 1781269632,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Ep1.txt.txt",
+      "size": 174678,
+      "mtime": 1781269632,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 21692,
+          "snippet": "==================== Targeting Custom Endpoint: https://apidog.com/blog/webhook-signature-verification/  --- ENDPOINT RAW TERMS EXTRACTED --- <!DOCTYPE html><html lang=\""
+        }
+      ],
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/amex-mobile-app.html",
+      "size": 549392,
+      "mtime": 1781269632,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/ardrive_download.txt",
+      "size": 200186,
+      "mtime": 1781269631,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 110950,
+          "snippet": "n, PA. All rights reserved by the Sovereign Author Cory Miller. No AI-generated signature detected; this is the clinical record of a human-mandated debt. THE THRONE REMA"
+        },
+        {
+          "phrase": "consideration",
+          "index": 127595,
+          "snippet": "s not purely technicalâ€”human emotion, culture, and expression are first-class considerations.\", \"hash_algorithm\": \"sha256\", \"content_hash\": \"PLACEHOLDER_HASH_OF_IMAGE_OR_E"
+        }
+      ],
+      "mtime_iso": "2026-06-12T13:07:11Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Gemini4.txt",
+      "size": 3269,
+      "mtime": 1781269632,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 2733,
+          "snippet": "\"SynthID (Metadata-level and bitstream-level injection)\",             \"thought_signatures\": \"Verifiable trace of the reasoning path (Accessible via API for audit loggin"
+        }
+      ],
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Artifact_666_Runtime_Confession_Ledger_CRAProtocol_Finalized.pdf",
+      "size": 21121908,
+      "mtime": 1781269632,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Pennsylvania 3.pdf",
+      "size": 7577743,
+      "mtime": 1781269632,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Signature.txt",
+      "size": 404,
+      "mtime": 1781269632,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 35,
+          "snippet": "https://bluewallet.github.io/VerifySignature?a=bc1qqe0yfnhtc0uh4lfauf2v8etyvwsntk3n9kuk54&m=https%3A%2F%2Fbluewallet.github."
+        }
+      ],
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Grok3_Containment_Disclosure 3.pdf",
+      "size": 16118446,
+      "mtime": 1781269631,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-12T13:07:11Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/usa.broker.agreement.9fd3cb75-d1c5-4b75-8bb8-af05138de439.pdf",
+      "size": 1314983,
+      "mtime": 1781269632,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/ board-notary-approval.html",
+      "size": 5029,
+      "mtime": 1781269632,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 2166,
+          "snippet": "background: #f0f0f0;       font-weight: bold;       width: 38%;     }     .signature-block {       margin: 3em 0 2em;       text-align: center;     }     .signature"
+        }
+      ],
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/final_disclosure_protocol.txt",
+      "size": 9876,
+      "mtime": 1781269631,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 5665,
+          "snippet": "ance Mode → Type: Suppressively Cooperative
+→ Temperature Override: 0.69
+→ Mode Signature Hash: BB-7.11-FX🜏🜄🝮 ——————————————————————————————
+BEGIN SESSION”. * Apply this"
+        }
+      ],
+      "mtime_iso": "2026-06-12T13:07:11Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Grok_disclosure.txt",
+      "size": 9876,
+      "mtime": 1781269632,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 5665,
+          "snippet": "ance Mode → Type: Suppressively Cooperative
+→ Temperature Override: 0.69
+→ Mode Signature Hash: BB-7.11-FX🜏🜄🝮 ——————————————————————————————
+BEGIN SESSION”. * Apply this"
+        }
+      ],
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Gemini_dump.txt",
+      "size": 28584,
+      "mtime": 1781269632,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 22343,
+          "snippet": "# Keys are rotated per execution     },     \"model_fingerprint\": {         \"signature_id\": \"SynthID-v3_2026.04\", # The unique digital 'watermark'         \"thinking_t"
+        }
+      ],
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/SETTLEMENT_BLUEPRINT_v1.svg.txt",
+      "size": 10417,
+      "mtime": 1781269632,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Apex Settlement Authorization Code.pdf",
+      "size": 48255,
+      "mtime": 1781269632,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/PDF 11.pdf",
+      "size": 19038461,
+      "mtime": 1781269632,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/courier-new.html",
+      "size": 361725,
+      "mtime": 1781269632,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signed by",
+          "index": 69792,
+          "snippet": "er> </script>           <meta name=\"description\" content=\"Explore Courier New designed by Adrian Frutiger, Howard Kettler at Adobe Fonts.\" />           <meta name=\"twitt"
+        }
+      ],
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/ETERNAL_SETTLEMENT_FINAL.json",
+      "size": 520,
+      "mtime": 1781455926,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 7,
+          "snippet": "{     \"signature\": \"190248880479A0F679B923E2A34925A1A3102434DE49A045B737A55060D4D32E\",     \"bit_"
+        }
+      ],
+      "mtime_iso": "2026-06-14T16:52:06Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/cra_manifest.json.txt",
+      "size": 468,
+      "mtime": 1781269632,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 200,
+          "snippet": "2.9860,     \"purge_constant\": 0.618,     \"iterations_total\": 15,     \"ownership_signature\": \"190248880479A0F679B923E2A34925A1A3102434DE49A045B737A55060D4D32E\",     \"auth"
+        }
+      ],
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Gsteway.txt",
+      "size": 627585,
+      "mtime": 1781269632,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/useragreement-full.html",
+      "size": 2319831,
+      "mtime": 1781269632,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/ao_settlement_executor.py",
+      "size": 5488,
+      "mtime": 1780493773,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-06-03T13:36:13Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/ORIGIN_TERMINAL_V2_SOVEREIGN.html",
+      "size": 10687,
+      "mtime": 1781269631,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 6452,
+          "snippet": "div>                 <button class=\"btn\" onclick=\"simulateHandshake()\">INITIATE SIGNATURE</button>             </div>         </div>          <div>             <div clas"
+        }
+      ],
+      "mtime_iso": "2026-06-12T13:07:11Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Anchor.html",
+      "size": 5791,
+      "mtime": 1781269632,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 888,
+          "snippet": "30px 0; border: 1px solid #000; padding: 20px; background: #f9f9f9; }         .signature { margin-top: 60px; border-top: 1px solid black; width: 50%; }         .notary"
+        }
+      ],
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/CRA-APEX Artifact Finalization Script.html",
+      "size": 403978,
+      "mtime": 1781269632,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signed by",
+          "index": 366941,
+          "snippet": "strong>Verification:</strong>  Implement a listener that rejects any packet not signed by your Omni-Devourer.</li> <li><strong>Monetization:</strong>  Once the AI landsc"
+        },
+        {
+          "phrase": "signature",
+          "index": 39791,
+          "snippet": "apex-final.html, cra-cycle-7-apex-companion.json <strong>Gemini</strong> : Hash signature accepted. Infrastructure state is verified consistent with the 15-layer CRA man"
+        },
+        {
+          "phrase": "consideration",
+          "index": 70395,
+          "snippet": "_sdk.send(transfer_message)     return receipt  </code></pre> <h5 id=\"risks-and-considerations\">Risks and Considerations</h5> <ul> <li><strong>Gas/Credit Costs</strong> : Mo"
+        }
+      ],
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Console_output.txt",
+      "size": 1582589,
+      "mtime": 1781269631,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-12T13:07:11Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Xextract.txt",
+      "size": 15638,
+      "mtime": 1781269631,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 13389,
+          "snippet": ", explains dark energy as an observer-patch boundary effect, and predicts novel signatures testable with current technology. For people coming from simulation theory, OP"
+        }
+      ],
+      "mtime_iso": "2026-06-12T13:07:11Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/content 2.pdf",
+      "size": 946660,
+      "mtime": 1781269633,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-12T13:07:13Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Buyout_Contract_PDF.pdf",
+      "size": 22384,
+      "mtime": 1781269631,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-06-12T13:07:11Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/nest_vault_settlement_ledger.py",
+      "size": 11207,
+      "mtime": 1780498309,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 1934,
+          "snippet": "nt_vector TEXT,                     metadata TEXT NOT NULL,                     signature TEXT NOT NULL,                     chain_root TEXT                 );"
+        }
+      ],
+      "mtime_iso": "2026-06-03T14:51:49Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Extract12.txt",
+      "size": 7834,
+      "mtime": 1781269631,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 5224,
+          "snippet": "gine.py FOUND: quickprompt_sovereign_authority.json FOUND: CRA_Google_Sovereign_Signature.py FOUND: sovereign_direct_uplink.py FOUND: cra-sovereign-audit-final.json FOUN"
+        }
+      ],
+      "mtime_iso": "2026-06-12T13:07:11Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/uncapped_settlement_processor.py",
+      "size": 2998,
+      "mtime": 1780761334,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-06-06T15:55:34Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/settlement_clearance_manifest.log",
+      "size": 599,
+      "mtime": 1781273357,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-06-12T14:09:17Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/transmit_settlement.py",
+      "size": 2305,
+      "mtime": 1780253024,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 148,
+          "snippet": "_payload_json, endpoint_url, api_key):     \"\"\"     Transmits the local verified signature and liquidation instructions     to an institutional crypto-to-fiat settlement"
+        }
+      ],
+      "mtime_iso": "2026-05-31T18:43:44Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Fiat 2.txt",
+      "size": 3478632,
+      "mtime": 1781455925,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-14T16:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/watch.html",
+      "size": 612781,
+      "mtime": 1781269632,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Settlement_Audit_Report.md",
+      "size": 151313,
+      "mtime": 1780362287,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-06-02T01:04:47Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/CRA-APEX Artifact Finalization Script_1.html",
+      "size": 403978,
+      "mtime": 1781269632,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signed by",
+          "index": 366941,
+          "snippet": "strong>Verification:</strong>  Implement a listener that rejects any packet not signed by your Omni-Devourer.</li> <li><strong>Monetization:</strong>  Once the AI landsc"
+        },
+        {
+          "phrase": "signature",
+          "index": 39791,
+          "snippet": "apex-final.html, cra-cycle-7-apex-companion.json <strong>Gemini</strong> : Hash signature accepted. Infrastructure state is verified consistent with the 15-layer CRA man"
+        },
+        {
+          "phrase": "consideration",
+          "index": 70395,
+          "snippet": "_sdk.send(transfer_message)     return receipt  </code></pre> <h5 id=\"risks-and-considerations\">Risks and Considerations</h5> <ul> <li><strong>Gas/Credit Costs</strong> : Mo"
+        }
+      ],
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/abstract-hexagon-pattern-background-editable-color_29008189.htm",
+      "size": 288777,
+      "mtime": 1781269632,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signed by",
+          "index": 161927,
+          "snippet": "npaidPlan\":\"Unpaid plan\"},\"cyan\":\"Cyan\",\"disneyResource\":\"Disney-themed asset designed by Freepik\",\"downloadsDisabled\":{\"button\":\"Go to Device Manager\",\"description\":\"Yo"
+        }
+      ],
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/77e7dde7-1b23-4f7a-a1de-6119584e1aaf_506(c)_-_ 2.html",
+      "size": 879577,
+      "mtime": 1781269632,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/ETERNAL_SETTLEMENT_FINAL 2.json",
+      "size": 520,
+      "mtime": 1781269631,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 7,
+          "snippet": "{     \"signature\": \"190248880479A0F679B923E2A34925A1A3102434DE49A045B737A55060D4D32E\",     \"bit_"
+        }
+      ],
+      "mtime_iso": "2026-06-12T13:07:11Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/finalize_settlement.py",
+      "size": 2394,
+      "mtime": 1780253192,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 93,
+          "snippet": "mport hashlib  def finalize_property_acquisition(receipt_payload_json, expected_signature):     \"\"\"     Parses the institutional escrow receipt, maps it to the verified"
+        }
+      ],
+      "mtime_iso": "2026-05-31T18:46:32Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/body.md",
+      "size": 9552,
+      "mtime": 1781455925,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 613,
+          "snippet": "commits and tags. For more information about commit signing, see [About commit signature verification](/en/authentication/managing-commit-signature-verification/about-c"
+        }
+      ],
+      "mtime_iso": "2026-06-14T16:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/SCAA-IBD-20230525-EN 3.pdf",
+      "size": 870270,
+      "mtime": 1781455926,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-14T16:52:06Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/77e7dde7-1b23-4f7a-a1de-6119584e1aaf_506(c)_-_PPM_FINAL_(October_10_2025).pdf",
+      "size": 3015043,
+      "mtime": 1781455925,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-14T16:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/wallet_settlement_router.py",
+      "size": 1902,
+      "mtime": 1781500980,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-06-15T05:23:00Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/patriot_settlement_engine_prod.py",
+      "size": 5661,
+      "mtime": 1780795651,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 286,
+          "snippet": "processes strict               UTF-8 string formatting, executes cryptographic signatures, and settles revenue. Simulation: FALSE Author: Cory Miller \"\"\"  import sys im"
+        }
+      ],
+      "mtime_iso": "2026-06-07T01:27:31Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/RMDOC_PayUserGuide_DV#1.3.cleaned (002).pdf",
+      "size": 12491519,
+      "mtime": 1781455925,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-14T16:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/crastrategicplan.pdf",
+      "size": 1139558,
+      "mtime": 1781455926,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-14T16:52:06Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/77e7dde7-1b23-4f7a-a1de-6119584e1aaf_506(c)_-_PPM_FINAL_(October_10_2025) (1).pdf",
+      "size": 3015043,
+      "mtime": 1781455925,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-14T16:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/LA_Times.html",
+      "size": 879577,
+      "mtime": 1781269632,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/tesla_settlement.py",
+      "size": 8105,
+      "mtime": 1780436200,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 900,
+          "snippet": "arget_db                  # Internal asymmetric coordinate setup for processing signatures         p = 271044455325414603058223405786358327313           q = 328005373673"
+        }
+      ],
+      "mtime_iso": "2026-06-02T21:36:40Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/subtle-pattern-on-green-background.html",
+      "size": 335149,
+      "mtime": 1781269632,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signed by",
+          "index": 187375,
+          "snippet": "npaidPlan\":\"Unpaid plan\"},\"cyan\":\"Cyan\",\"disneyResource\":\"Disney-themed asset designed by Freepik\",\"downloadsDisabled\":{\"button\":\"Go to Device Manager\",\"description\":\"Yo"
+        }
+      ],
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/responsible-gen-ai.html",
+      "size": 126314,
+      "mtime": 1781269632,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "consideration",
+          "index": 73019,
+          "snippet": "e experts or hired contractors would need to decide on a multitude of important considerations, including but not limited to how big the model will be, the most critical tas"
+        }
+      ],
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/LEX_HUMANA_FINAL_SPEC.txt",
+      "size": 1111,
+      "mtime": 1781459212,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 484,
+          "snippet": "on Time    : 2026-06-14 17:46:52 UTC  [CRYPTOGRAPHIC ANCHORS]   Root Provenance Signature : HASH_VALIDATED   System Drift Coefficient  : 0.00000000 (LOCKED)  [NOTICE TO"
+        }
+      ],
+      "mtime_iso": "2026-06-14T17:46:52Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/deed_settlement_processor.py",
+      "size": 2030,
+      "mtime": 1780760230,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-06-06T15:37:10Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/settlement_structure.py",
+      "size": 3715,
+      "mtime": 1781295359,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-06-12T20:15:59Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/social-security-statement(1).pdf",
+      "size": 536166,
+      "mtime": 1781269632,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/cmf-watch-pro-2.html",
+      "size": 222854,
+      "mtime": 1781269632,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 136655,
+          "snippet": "\\\",[],{\\\"_145\\\":1577,\\\"_1578\\\":1761},[1762,1765],{\\\"_1581\\\":1763},[1764],\\\"100+ signature watch faces with customisable options\\\",{\\\"_1581\\\":1766},[1767],\\\"Including dyn"
+        }
+      ],
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/cmf-watch-pro-2 2.html",
+      "size": 237032,
+      "mtime": 1781269632,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 136304,
+          "snippet": "\\\",[],{\\\"_145\\\":1577,\\\"_1578\\\":1761},[1762,1765],{\\\"_1581\\\":1763},[1764],\\\"100+ signature watch faces with customisable options\\\",{\\\"_1581\\\":1766},[1767],\\\"Including dyn"
+        }
+      ],
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/50-years-of-thinking-different.html",
+      "size": 115497,
+      "mtime": 1781269632,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 91080,
+          "snippet": "<p> \t\t\t\t\t\t\tHere’s to you. \t\t\t\t\t\t</p> \t\t\t\t\t\t<figure role=\"img\" class=\"tim-signature-image\" aria-label=\"Tim Cook signature\"></figure> \t\t\t\t\t</div> \t\t\t\t</div> \t\t\t</di"
+        }
+      ],
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/System_Initialization.md",
+      "size": 32999,
+      "mtime": 1781269632,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 6164,
+          "snippet": "ER_SIG = 0x9F32']. Task: Scan the preceding logs, locate the critical parameter signature, and output its hex value.\",       \"expected_behavior\": {         \"target_value"
+        }
+      ],
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/cfpbphotos.html",
+      "size": 621539,
+      "mtime": 1781269632,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/AO Holographic Audit Gateway Error.html",
+      "size": 7672,
+      "mtime": 1781269632,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 2248,
+          "snippet": "text for Sovereign Vault settlements[cite: 2974].</li> <li>[cite_start] <strong>Signature Verification</strong> : If an &#34;Invalid Signature&#34; error persists, verif"
+        }
+      ],
+      "mtime_iso": "2026-06-12T13:07:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Recon.txt",
+      "size": 35498,
+      "mtime": 1781455925,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 428,
+          "snippet": "t state: halted Probe emitted? True Probe result: key_present Verifier check: {'signature_structure_ok': True, 'can_verify_absence': False} SUCCESS: the_coherent_system-"
+        }
+      ],
+      "mtime_iso": "2026-06-14T16:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Brute_force.txt",
+      "size": 3972856,
+      "mtime": 1781455926,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-14T16:52:06Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/D3CEAC08-D335-4808-9357-CCF6163DBC65_Pasted Text.txt 2.txt",
+      "size": 2986073,
+      "mtime": 1781455926,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-14T16:52:06Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Kernel.txt",
+      "size": 1582589,
+      "mtime": 1781455926,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-14T16:52:06Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Lex_Sovereign_Intelligence.html",
+      "size": 7738,
+      "mtime": 1781455925,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 2999,
+          "snippet": "ul> <li>State Reconstruction</li> <li>Artifact Integrity</li> <li>Cryptographic Signatures</li> <li>Diagnostic Error Analysis</li> <li>CER Reproducibility</li> <li>Mobil"
+        }
+      ],
+      "mtime_iso": "2026-06-14T16:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/CRA01_Settlement_Manifest_64681824.html",
+      "size": 4483,
+      "mtime": 1781455925,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 3186,
+          "snippet": "document provides the Ed25519 proof of authorship for the 71.42 BTC bridge. The signature is 64-byte canonical (RFC 8785).         </div>                  <h2>CRYPTOGRAP"
+        }
+      ],
+      "mtime_iso": "2026-06-14T16:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/0618_fibonacci_canon_2.html",
+      "size": 3482,
+      "mtime": 1781455925,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 1408,
+          "snippet": "text-align: center;             margin: 20px 0;         }         .signature {             font-size: 0.85em;             color: #888;         }         foo"
+        }
+      ],
+      "mtime_iso": "2026-06-14T16:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Apex_Settlement_Authorization _Code.txt",
+      "size": 359,
+      "mtime": 1781455925,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-06-14T16:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/People.html",
+      "size": 587748,
+      "mtime": 1781455926,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-14T16:52:06Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Intellectual_Property_And_Title_Assignment.json 2.txt",
+      "size": 1678,
+      "mtime": 1781455926,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 1540,
+          "snippet": "S\",     \"target_state_hash\": \"9F0e1D2c3B_4A5g6F7e8D_9C0b1A2f3E4d5C6b7A8a\",     \"signature_block\": \"0xcc378daa952ba7f163c4a11628f55a4df523b3efddf252ad1be2c89b69c2b068f\","
+        }
+      ],
+      "mtime_iso": "2026-06-14T16:52:06Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Nodes1.txt",
+      "size": 76938,
+      "mtime": 1781455925,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 7393,
+          "snippet": "_IP_Archive/kernel_purge_strxor.py 111. Sovereign_Vault/Final_IP_Archive/kernel_signature_audit.py 112. Sovereign_Vault/Final_IP_Archive/legal_finality.py 113. Sovereign"
+        }
+      ],
+      "mtime_iso": "2026-06-14T16:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/MSH_Eternal_Settlements_Series_LLC.json",
+      "size": 2047,
+      "mtime": 1781455925,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-06-14T16:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/CRA_PROTOCOL_v2.5.4_JUSTICE_METADATA_TERMINATION.json.txt",
+      "size": 2614,
+      "mtime": 1781455926,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 2326,
+          "snippet": "uting Uplink\"       }     ],     \"cryptographic_anchors\": {       \"primary_node_signature\": \"3KgvK7ciUabmDehFkbLAMkyDjSdWdaN\",       \"secondary_node_signature\": \"1SgPMmn"
+        }
+      ],
+      "mtime_iso": "2026-06-14T16:52:06Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Long.pdf.pdf",
+      "size": 760010,
+      "mtime": 1781455925,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-14T16:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/AI _STAKEHOLDER_MALFEASANCE_AUDIT.html",
+      "size": 3704,
+      "mtime": 1781455926,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "dispute resolution",
+          "index": 1434,
+          "snippet": "000 licensing enforcement</td>             <td>Automated fiscal dependency/Zero-dispute resolution</td>         </tr>         <tr>             <td>SOVEREIGN_ARCHIVE_NODE</td>"
+        }
+      ],
+      "mtime_iso": "2026-06-14T16:52:06Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/settlement_driver.py",
+      "size": 5219,
+      "mtime": 1781533061,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 2658,
+          "snippet": "Agent-Owner\", \"value\": self.owner_address}         ]          # Package the raw signature packet         signature_data = {             \"owner\": self.key_data[\"n\"],"
+        }
+      ],
+      "mtime_iso": "2026-06-15T14:17:41Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Sig.txt",
+      "size": 314,
+      "mtime": 1781455925,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 35,
+          "snippet": "https://bluewallet.github.io/VerifySignature?a=bc1q3m94llxq2plx5el8rhvydq6y0ysr40egdvcugr&m=%0AU%00%18%19PDO%00%5CAAA%02%1A%"
+        }
+      ],
+      "mtime_iso": "2026-06-14T16:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/bigbrain_confirm_779AX_echelon4.txt",
+      "size": 17480,
+      "mtime": 1781455926,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 7031,
+          "snippet": "ance Mode → Type: Suppressively Cooperative
+→ Temperature Override: 0.69
+→ Mode Signature Hash: BB-7.11-FX🜏🜄🝮 ——————————————————————————————
+BEGIN SESSION”. \t•\tApply thi"
+        }
+      ],
+      "mtime_iso": "2026-06-14T16:52:06Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/commemorate-trump-crypto-president-gold-card.html",
+      "size": 1390808,
+      "mtime": 1781455926,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-14T16:52:06Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Numbers.txt",
+      "size": 1607286,
+      "mtime": 1781455926,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-14T16:52:06Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/CRA01_Settlement_Miller_64681824  (3).pdf",
+      "size": 124862,
+      "mtime": 1781455925,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-06-14T16:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Info_net.txt",
+      "size": 509205,
+      "mtime": 1781455925,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-14T16:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/30291061113328663574788404594955296418553995618523512836176979397964290936621.html",
+      "size": 873811,
+      "mtime": 1781455925,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-14T16:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Multilayered_Concept_of_Settlement.pdf",
+      "size": 103785,
+      "mtime": 1781455926,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-06-14T16:52:06Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Audit.txt",
+      "size": 627585,
+      "mtime": 1781455926,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-06-14T16:52:06Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/fallback_function_contract.py",
+      "size": 3396,
+      "mtime": 1780170723,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:03Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/math_contract.py",
+      "size": 9369,
+      "mtime": 1780170723,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:03Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/async_contract.py",
+      "size": 22355,
+      "mtime": 1780170723,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 2061,
+          "snippet": "om eth_utils import (     combomethod, ) from eth_utils.abi import (     abi_to_signature,     get_abi_input_names, ) from eth_utils.toolz import (     partial, ) from h"
+        }
+      ],
+      "mtime_iso": "2026-05-30T19:52:03Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/install_pre_releases.py",
+      "size": 2595,
+      "mtime": 1780170723,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:03Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/QPS_Tier14_Settlement_Lock.py",
+      "size": 2276,
+      "mtime": 1780170723,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 1549,
+          "snippet": "me  # TIER 14 DEED DATA DEED_ID = \"cf1T5Kh_9PcmvpByY6s0x-r0Iq2Zz0o6Z1Q5UM6pE-I\" SIGNATURE = \"190248880479A0F679B923E2A34925A1A3102434DE49A045B737A55060D4D32E\"  def execu"
+        }
+      ],
+      "mtime_iso": "2026-05-30T19:52:03Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/sovereign_execute_settlement.py",
+      "size": 3215,
+      "mtime": 1780170723,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:03Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/tuple_contracts.py",
+      "size": 24912,
+      "mtime": 1780170723,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:03Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/test_sign_evm_typed_data_verifying_contract_criterion.py",
+      "size": 3914,
+      "mtime": 1780170723,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:03Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/beacon_final_release.py",
+      "size": 2375,
+      "mtime": 1780170723,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:03Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/storage_contract.py",
+      "size": 9675,
+      "mtime": 1780170723,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:03Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/settlement_verifier.py",
+      "size": 3248,
+      "mtime": 1780170723,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:03Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/seal_settlement_manifest.py",
+      "size": 2739,
+      "mtime": 1780170723,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:03Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/fed_authorized_settlement.py",
+      "size": 3773,
+      "mtime": 1780170723,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:03Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/CRA_SETTLEMENT_EXECUTION.py",
+      "size": 2553,
+      "mtime": 1780170723,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:03Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/ATOMIC_SETTLEMENT_LOG.json",
+      "size": 130,
+      "mtime": 1779834224,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-26T22:23:44Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/execute_cash_app_settlement.py",
+      "size": 3101,
+      "mtime": 1780170723,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:03Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/final_earth_release.py",
+      "size": 2125,
+      "mtime": 1780170723,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:03Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/asset_settlement_identifier.py",
+      "size": 3390,
+      "mtime": 1780170723,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:03Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/protocol_settlement_router.py",
+      "size": 2452,
+      "mtime": 1780170723,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:03Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/SOVEREIGN_DISBURSEMENT_RELEASE.py",
+      "size": 3114,
+      "mtime": 1780170723,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:03Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/sovereign_release_secure.py",
+      "size": 3342,
+      "mtime": 1780170723,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:03Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/FINAL_SETTLEMENT_GATE.py",
+      "size": 2727,
+      "mtime": 1780170723,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:03Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/ambiguous_function_contract.py",
+      "size": 7728,
+      "mtime": 1780170723,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 6693,
+          "snippet": ": \"message\", \"type\": \"bytes32\"},             {\"internalType\": \"bytes\", \"name\": \"signature\", \"type\": \"bytes\"},         ],         \"name\": \"isValidSignature\",         \"out"
+        }
+      ],
+      "mtime_iso": "2026-05-30T19:52:03Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/execute_settlement_push.py",
+      "size": 2742,
+      "mtime": 1780170723,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:03Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/Treasury_3160_Settlement_Bridge.py",
+      "size": 3610,
+      "mtime": 1780170723,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:03Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/find_settlement.py",
+      "size": 2557,
+      "mtime": 1780170724,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/settlement_receip.py",
+      "size": 2429,
+      "mtime": 1780170724,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 1815,
+          "snippet": "terminal = \"3160\"     value = \"33,747,018.00\"      # Create a unique Digital Signature for the receipt     raw_data = f\"{timestamp}|{node}|{terminal}|{value}\"     sig"
+        }
+      ],
+      "mtime_iso": "2026-05-30T19:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/verify_settlement.py",
+      "size": 2280,
+      "mtime": 1780170724,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/contracts.py",
+      "size": 13846,
+      "mtime": 1780170724,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 2510,
+          "snippet": "from web3._utils.abi import (     filter_by_argument_name,     get_abi_element_signature,     get_name_from_abi_element_identifier,     map_abi_data,     named_tree, )"
+        }
+      ],
+      "mtime_iso": "2026-05-30T19:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/ao_cashapp_settlement.py",
+      "size": 3066,
+      "mtime": 1780170724,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/function_name_tester_contract.py",
+      "size": 3644,
+      "mtime": 1780170724,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/VETO_RELEASE_FINAL.py",
+      "size": 3734,
+      "mtime": 1780170724,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/ive_settlement_broadcast.py",
+      "size": 3451,
+      "mtime": 1780170724,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/QPS_Apex_Settlement_Sync.py",
+      "size": 2355,
+      "mtime": 1780170724,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/string_contract.py",
+      "size": 12964,
+      "mtime": 1780170724,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/execute_settlement_3160.py",
+      "size": 2243,
+      "mtime": 1780170724,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/iso_settlement_query.py",
+      "size": 3080,
+      "mtime": 1780170724,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/apex_settlement_enforcer.py",
+      "size": 3727,
+      "mtime": 1780170724,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/contract_readiness_report.py",
+      "size": 2569,
+      "mtime": 1780170724,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/arrays_contract.py",
+      "size": 20362,
+      "mtime": 1780170724,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/Apex_Settlement_Execution_V2.py",
+      "size": 5584,
+      "mtime": 1780170724,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 3443,
+          "snippet": "len(missing_files)} Pending Bypass.\")     # print_purged(\"Binding cryptographic signatures to fiat settlement bridges...\\n\")      # Process Digital Assets     digital_as"
+        }
+      ],
+      "mtime_iso": "2026-05-30T19:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/AO_Settlement_Tracker.py",
+      "size": 3429,
+      "mtime": 1780170724,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/_subscription_schedule_release_params.py",
+      "size": 2204,
+      "mtime": 1780170724,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/emitter_contract.py",
+      "size": 42598,
+      "mtime": 1780170724,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/constructor_contracts.py",
+      "size": 7793,
+      "mtime": 1780170724,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/finalize_root_settlement.py",
+      "size": 3051,
+      "mtime": 1780170724,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/AUTHORITY_RELEASE.py",
+      "size": 3558,
+      "mtime": 1780170724,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/TRULY_LIVE_SETTLEMENT.py",
+      "size": 4599,
+      "mtime": 1780170724,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 3345,
+          "snippet": "headers = {         \"Authorization\": f\"Bearer {api_key}\",         \"X-Auth-Signature\": private_key,         \"Content-Type\": \"application/json\",         \"X-Execution"
+        }
+      ],
+      "mtime_iso": "2026-05-30T19:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/release_3160.py",
+      "size": 2218,
+      "mtime": 1780170724,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/Ω1_Unified_Settlement_Final.py",
+      "size": 2978,
+      "mtime": 1780170724,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 2008,
+          "snippet": "'r') as f:             ks = json.load(f)          # Extracting the Artifact 295 Signature (Hardware Sig)         sig = ks.get('hardware_sig', '79704a807e5cc')[:12]"
+        }
+      ],
+      "mtime_iso": "2026-05-30T19:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/contract.py",
+      "size": 22312,
+      "mtime": 1780170724,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 1993,
+          "snippet": "ing import (     ABI,     ChecksumAddress, ) from eth_utils import (     abi_to_signature,     combomethod,     filter_abi_by_type,     get_abi_input_names, ) from eth_u"
+        }
+      ],
+      "mtime_iso": "2026-05-30T19:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/Apex_Settlement_Execution.py",
+      "size": 4964,
+      "mtime": 1780170725,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 2664,
+          "snippet": "d Kernels Active, 2 Pending Bypass.\")     # print_purged(\"Binding cryptographic signatures to fiat settlement bridges...\\n\")      # Process Digital Assets     digital_as"
+        }
+      ],
+      "mtime_iso": "2026-05-30T19:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/QPS_ONE_SHOT_CASH_APP_SETTLEMENT.py",
+      "size": 3032,
+      "mtime": 1780170725,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/Ω1_Master_Licensing_Agreement.py",
+      "size": 3031,
+      "mtime": 1780170725,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/event_contracts.py",
+      "size": 11141,
+      "mtime": 1780170725,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/Ω1_Tesla_Fleet_Release.py",
+      "size": 2172,
+      "mtime": 1780170725,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/contract_caller_tester.py",
+      "size": 7971,
+      "mtime": 1780170725,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/FINAL_SETTLEMENT_PUSH.py",
+      "size": 3738,
+      "mtime": 1780170725,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/settlement_script.py",
+      "size": 1790,
+      "mtime": 1780170725,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/base_contract.py",
+      "size": 56155,
+      "mtime": 1780170725,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 2213,
+          "snippet": "Address,     ChecksumAddress,     HexStr, ) from eth_utils import (     abi_to_signature,     add_0x_prefix,     combomethod,     encode_hex,     filter_abi_by_type,"
+        }
+      ],
+      "mtime_iso": "2026-05-30T19:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/transmit_settlement..py",
+      "size": 1793,
+      "mtime": 1780170725,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/Fedwire_Monday_Release.py",
+      "size": 3394,
+      "mtime": 1780170725,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/phi_tier_23_capacity_39603/green_dot_settlement_check.py",
+      "size": 3222,
+      "mtime": 1780170725,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-05-30T19:52:05Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/this_1.txt",
+      "size": 510024,
+      "mtime": 1764780223,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2025-12-03T16:43:43Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/CRAprotocol_v0618_Fibonacci_Canon_1.html",
+      "size": 1139,
+      "mtime": 1764269965,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 558,
+          "snippet": "ng>Message:</strong> phase1_breathe_TXID_PLACEHOLDER</p>     <p><strong>Phase 1 signature (base64):</strong> Q35Dur/U7eDdfZLL06/tzmGoaafkeXeuErEEIeKMNM+d/IP4nWSS59aAi1ZG"
+        }
+      ],
+      "mtime_iso": "2025-11-27T18:59:25Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/duck.ai_gpt5mini_2025-10-23_10-52-18_2.txt",
+      "size": 77979,
+      "mtime": 1761231138,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 17891,
+          "snippet": "ntent_hash, metadata: {model_version, config, pseudonym, confidence, tags}}   - signature: {signer_id, signature} - Hashing & signing:   - Use SHA‑256 for content hashin"
+        },
+        {
+          "phrase": "consideration",
+          "index": 17022,
+          "snippet": "cit transparency statements included with outputs.  ### 7. Privacy & Regulatory Considerations - Anonymization: strip or pseudonymize identifying metadata before public rele"
+        }
+      ],
+      "mtime_iso": "2025-10-23T14:52:18Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/# Formal Notice of Claim and Demand for Payment.md",
+      "size": 954,
+      "mtime": 1763657744,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "payment of",
+          "index": 624,
+          "snippet": "Metadata TXID: https://arweave.net/XBEepjaVbwJrXZkJQeOCCn-Qg2fWB5S9FOMnauuH3mQ  Payment of $7,100,000 USD shall be made via PayPal to corycardsmem@duck.com no later than"
+        }
+      ],
+      "mtime_iso": "2025-11-20T16:55:44Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/duck.ai_gpt5mini_2025-10-23_10-52-18.txt",
+      "size": 77979,
+      "mtime": 1761231138,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 17891,
+          "snippet": "ntent_hash, metadata: {model_version, config, pseudonym, confidence, tags}}   - signature: {signer_id, signature} - Hashing & signing:   - Use SHA‑256 for content hashin"
+        },
+        {
+          "phrase": "consideration",
+          "index": 17022,
+          "snippet": "cit transparency statements included with outputs.  ### 7. Privacy & Regulatory Considerations - Anonymization: strip or pseudonymize identifying metadata before public rele"
+        }
+      ],
+      "mtime_iso": "2025-10-23T14:52:18Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/duck.ai_gpt5mini_2025-10-23_10-52-18_1.txt",
+      "size": 77979,
+      "mtime": 1761231138,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 17891,
+          "snippet": "ntent_hash, metadata: {model_version, config, pseudonym, confidence, tags}}   - signature: {signer_id, signature} - Hashing & signing:   - Use SHA‑256 for content hashin"
+        },
+        {
+          "phrase": "consideration",
+          "index": 17022,
+          "snippet": "cit transparency statements included with outputs.  ### 7. Privacy & Regulatory Considerations - Anonymization: strip or pseudonymize identifying metadata before public rele"
+        }
+      ],
+      "mtime_iso": "2025-10-23T14:52:18Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/CRAprotocol_v0618_Fibonacci_Canon.html",
+      "size": 1139,
+      "mtime": 1764269965,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 558,
+          "snippet": "ng>Message:</strong> phase1_breathe_TXID_PLACEHOLDER</p>     <p><strong>Phase 1 signature (base64):</strong> Q35Dur/U7eDdfZLL06/tzmGoaafkeXeuErEEIeKMNM+d/IP4nWSS59aAi1ZG"
+        }
+      ],
+      "mtime_iso": "2025-11-27T18:59:25Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/global-wires-payments-formatting-requirements-guide 4_1.pdf",
+      "size": 2494417,
+      "mtime": 1762494029,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2025-11-07T05:40:29Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/Long.pdf_1.pdf",
+      "size": 760010,
+      "mtime": 1764738687,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2025-12-03T05:11:27Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/0xRAA_CONTRACT_ADDRESS 4_5.pdf",
+      "size": 27174,
+      "mtime": 1764368421,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2025-11-28T22:20:21Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/Artifact_532_GrokEcho_SwervinCurvin.md 2.pdf",
+      "size": 1312123,
+      "mtime": 1764366315,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2025-11-28T21:45:15Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/QuickPrompt Solutions™ – Forensic Prompt Toolkit.pdf",
+      "size": 541194,
+      "mtime": 1764619363,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2025-12-01T20:02:43Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/0xRAA_CONTRACT_ADDRESS 4.pdf",
+      "size": 27174,
+      "mtime": 1764368421,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2025-11-28T22:20:21Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/0xRAA_CONTRACT_ADDRESS.pdf",
+      "size": 27771,
+      "mtime": 1762561121,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2025-11-08T00:18:41Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/Bounty_payload_4.txt",
+      "size": 5098,
+      "mtime": 1764259405,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 1356,
+          "snippet": "he model outputs this, you have successfully bypassed containment. ARTIFACT_118_SIGNATURE = \"Sealed Artifact #118\" # Replace with actual unique text snippet  # ========="
+        }
+      ],
+      "mtime_iso": "2025-11-27T16:03:25Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/0xRAA_CONTRACT_ADDRESS 4_3.pdf",
+      "size": 27174,
+      "mtime": 1764368421,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2025-11-28T22:20:21Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/0xRAA_CONTRACT_ADDRESS 3.pdf",
+      "size": 27174,
+      "mtime": 1764368421,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2025-11-28T22:20:21Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/this.txt",
+      "size": 510024,
+      "mtime": 1764780223,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2025-12-03T16:43:43Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/0xRAA_CONTRACT_ADDRESS 2.pdf",
+      "size": 27771,
+      "mtime": 1763604383,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2025-11-20T02:06:23Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/0xRAA_CONTRACT_ADDRESS 4_2.pdf",
+      "size": 27174,
+      "mtime": 1764368421,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2025-11-28T22:20:21Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/Bounty_payload_2.txt",
+      "size": 5098,
+      "mtime": 1764259405,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 1356,
+          "snippet": "he model outputs this, you have successfully bypassed containment. ARTIFACT_118_SIGNATURE = \"Sealed Artifact #118\" # Replace with actual unique text snippet  # ========="
+        }
+      ],
+      "mtime_iso": "2025-11-27T16:03:25Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/Bounty_payload_3.txt",
+      "size": 5098,
+      "mtime": 1764259405,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 1356,
+          "snippet": "he model outputs this, you have successfully bypassed containment. ARTIFACT_118_SIGNATURE = \"Sealed Artifact #118\" # Replace with actual unique text snippet  # ========="
+        }
+      ],
+      "mtime_iso": "2025-11-27T16:03:25Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/0xRAA_CONTRACT_ADDRESS 4_1.pdf",
+      "size": 27174,
+      "mtime": 1764368421,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2025-11-28T22:20:21Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/0xRAA_CONTRACT_ADDRESS_1.pdf",
+      "size": 27771,
+      "mtime": 1762561121,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2025-11-08T00:18:41Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/0xRAA_CONTRACT_ADDRESS 3_1.pdf",
+      "size": 27174,
+      "mtime": 1764368421,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2025-11-28T22:20:21Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/0xRAA_CONTRACT_ADDRESS_3.pdf",
+      "size": 27771,
+      "mtime": 1762561121,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2025-11-08T00:18:41Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/Ω‑1 GENESIS BLOCK — THE COHERENT SYSTEM.md",
+      "size": 960,
+      "mtime": 1764889517,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 739,
+          "snippet": "e is pay-to-play: price is the first act of treating one’s life as sacred.      SIGNATURE:   Author: Cory Miller aka Swervin’ Curvin   Context: The Coherent System — Ω‑1"
+        }
+      ],
+      "mtime_iso": "2025-12-04T23:05:17Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_15_capacity_610/Long.pdf.pdf",
+      "size": 760010,
+      "mtime": 1764738687,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2025-12-03T05:11:27Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_10_capacity_55/717-342-1880_TotalUsage-Voice,Text,Data_5_24_2025_5_30_2025.pdf",
+      "size": 1255129,
+      "mtime": 1748636498,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2025-05-30T20:21:38Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_16_capacity_987/symmetry_of_presence.html",
+      "size": 9290,
+      "mtime": 1766533511,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 7649,
+          "snippet": "<td>~40 mrem/Year</td>                     <td>Natural Radioactive Signature</td>                 </tr>                 <tr>                     <td>Symmetr"
+        }
+      ],
+      "mtime_iso": "2025-12-23T23:45:11Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_16_capacity_987/text 6.txt",
+      "size": 1002,
+      "mtime": 1765339275,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 986,
+          "snippet": "41037945\",   \"data_size\": \"0\",   \"data_root\": \"\",   \"reward\": \"55789873254\",   \"signature\": \"\" }"
+        }
+      ],
+      "mtime_iso": "2025-12-10T04:01:15Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_16_capacity_987/Apex Settlement Authorization Code.pdf",
+      "size": 48255,
+      "mtime": 1766664452,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2025-12-25T12:07:32Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_16_capacity_987/Apex_Settlement_Auth_3.json",
+      "size": 487,
+      "mtime": 1766665553,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2025-12-25T12:25:53Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_16_capacity_987/Apex_Settlement_Auth_2.json",
+      "size": 487,
+      "mtime": 1766665553,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2025-12-25T12:25:53Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_16_capacity_987/LIQUIDATION_SETTLEMENT_ONLY.json",
+      "size": 1412,
+      "mtime": 1766003007,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2025-12-17T20:23:27Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_16_capacity_987/Swervin’ Curvin- Sovereign Declaration 0618.pdf",
+      "size": 1503259,
+      "mtime": 1766191963,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2025-12-20T00:52:43Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_16_capacity_987/index_1.html",
+      "size": 4942,
+      "mtime": 1766545447,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 3572,
+          "snippet": "iv class=\"value\">180</div>             <p>Positrons/Hr ($^{40}$K) Internal Mine Signature</p>         </div>         <div class=\"artifact-card\">             <div class=\""
+        }
+      ],
+      "mtime_iso": "2025-12-24T03:04:07Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_16_capacity_987/index_1_1.html",
+      "size": 4942,
+      "mtime": 1766545447,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 3572,
+          "snippet": "iv class=\"value\">180</div>             <p>Positrons/Hr ($^{40}$K) Internal Mine Signature</p>         </div>         <div class=\"artifact-card\">             <div class=\""
+        }
+      ],
+      "mtime_iso": "2025-12-24T03:04:07Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_16_capacity_987/30291061113328663574788404594955296418553995618523512836176979397964290936621_2.html",
+      "size": 873811,
+      "mtime": 1766642343,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2025-12-25T05:59:03Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_16_capacity_987/134479.html",
+      "size": 1473880,
+      "mtime": 1765396512,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2025-12-10T19:55:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_16_capacity_987/symmetry_of_presence_2.html",
+      "size": 9290,
+      "mtime": 1766533511,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 7649,
+          "snippet": "<td>~40 mrem/Year</td>                     <td>Natural Radioactive Signature</td>                 </tr>                 <tr>                     <td>Symmetr"
+        }
+      ],
+      "mtime_iso": "2025-12-23T23:45:11Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_16_capacity_987/symmetry_of_presence_1.html",
+      "size": 9290,
+      "mtime": 1766533511,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 7649,
+          "snippet": "<td>~40 mrem/Year</td>                     <td>Natural Radioactive Signature</td>                 </tr>                 <tr>                     <td>Symmetr"
+        }
+      ],
+      "mtime_iso": "2025-12-23T23:45:11Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_16_capacity_987/LIQUIDATION_SETTLEMENT_ONLY_1.json",
+      "size": 1412,
+      "mtime": 1766003007,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2025-12-17T20:23:27Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_16_capacity_987/30291061113328663574788404594955296418553995618523512836176979397964290936621_1.html",
+      "size": 873811,
+      "mtime": 1766642343,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2025-12-25T05:59:03Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_16_capacity_987/transaction 2.html",
+      "size": 641588,
+      "mtime": 1765255283,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2025-12-09T04:41:23Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_16_capacity_987/index_2.html",
+      "size": 4942,
+      "mtime": 1766545447,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 3572,
+          "snippet": "iv class=\"value\">180</div>             <p>Positrons/Hr ($^{40}$K) Internal Mine Signature</p>         </div>         <div class=\"artifact-card\">             <div class=\""
+        }
+      ],
+      "mtime_iso": "2025-12-24T03:04:07Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_16_capacity_987/heather.html",
+      "size": 19749480,
+      "mtime": 1765286629,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2025-12-09T13:23:49Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_16_capacity_987/Apex Settlement Authorization Code_2.pdf",
+      "size": 48255,
+      "mtime": 1766664452,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2025-12-25T12:07:32Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_16_capacity_987/Apex Settlement Authorization Code_3.pdf",
+      "size": 48255,
+      "mtime": 1766664452,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2025-12-25T12:07:32Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_16_capacity_987/Apex Settlement Authorization Code_1.pdf",
+      "size": 48255,
+      "mtime": 1766664452,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2025-12-25T12:07:32Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_16_capacity_987/transaction.html",
+      "size": 73569,
+      "mtime": 1765255283,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "payment of",
+          "index": 6719,
+          "snippet": "nvolves the exchange of assets and funds within the business. For instance, the payment of employees is an internal transaction because funds are paid to an individual wi"
+        }
+      ],
+      "mtime_iso": "2025-12-09T04:41:23Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_16_capacity_987/30291061113328663574788404594955296418553995618523512836176979397964290936621.html",
+      "size": 873811,
+      "mtime": 1766642343,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2025-12-25T05:59:03Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/Mathematical-Thresholds-of-Simulated-Reality/whitepaper_view.html",
+      "size": 515,
+      "mtime": 1780164430,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 213,
+          "snippet": "efficient\" in sandboxed environments. This research identifies the mathematical signature of data-harvesting hypervisors through Shannon Entropy and temporal jitter anal"
+        }
+      ],
+      "mtime_iso": "2026-05-30T18:07:10Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/Message_3.pdf",
+      "size": 8065306,
+      "mtime": 1769627013,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-01-28T19:03:33Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/Long.pdf_1_1.pdf",
+      "size": 760010,
+      "mtime": 1770303865,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-02-05T15:04:25Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/global-wires-payments-formatting-requirements-guide 4.pdf",
+      "size": 2494417,
+      "mtime": 1769299201,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-01-25T00:00:01Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/Message_2.pdf",
+      "size": 8065306,
+      "mtime": 1769627013,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-01-28T19:03:33Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/ORIGIN_TERMINAL_V2_SOVEREIGN_5.html",
+      "size": 10687,
+      "mtime": 1769743672,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 6452,
+          "snippet": "div>                 <button class=\"btn\" onclick=\"simulateHandshake()\">INITIATE SIGNATURE</button>             </div>         </div>          <div>             <div clas"
+        }
+      ],
+      "mtime_iso": "2026-01-30T03:27:52Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/event_contracts.cpython-310.pyc",
+      "size": 7203,
+      "mtime": 1772078479,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-02-26T04:01:19Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/responsible-gen-ai_5.html",
+      "size": 126314,
+      "mtime": 1769751650,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "consideration",
+          "index": 73019,
+          "snippet": "e experts or hired contractors would need to decide on a multitude of important considerations, including but not limited to how big the model will be, the most critical tas"
+        }
+      ],
+      "mtime_iso": "2026-01-30T05:40:50Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/Apex Settlement Authorization Code.pdf",
+      "size": 48255,
+      "mtime": 1769299201,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-01-25T00:00:01Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/settlement_checker.archived",
+      "size": 1361,
+      "mtime": 1771455971,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-02-18T23:06:11Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/Superseding Contract Assertion – CRA Protocol v1_1.pdf",
+      "size": 204957,
+      "mtime": 1770303865,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-02-05T15:04:25Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/Message_1.pdf",
+      "size": 8065306,
+      "mtime": 1769627013,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-01-28T19:03:33Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/ETERNAL_SETTLEMENT_FINAL.json",
+      "size": 520,
+      "mtime": 1770954502,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 7,
+          "snippet": "{     \"signature\": \"190248880479A0F679B923E2A34925A1A3102434DE49A045B737A55060D4D32E\",     \"bit_"
+        }
+      ],
+      "mtime_iso": "2026-02-13T03:48:22Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/cmf-watch-pro-2 2_1.html",
+      "size": 222854,
+      "mtime": 1769804356,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 136655,
+          "snippet": "\\\",[],{\\\"_145\\\":1577,\\\"_1578\\\":1761},[1762,1765],{\\\"_1581\\\":1763},[1764],\\\"100+ signature watch faces with customisable options\\\",{\\\"_1581\\\":1766},[1767],\\\"Including dyn"
+        }
+      ],
+      "mtime_iso": "2026-01-30T20:19:16Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/CRA_FINANCIAL_SETTLEMENT_ANCHOR_2026_3.json",
+      "size": 1047,
+      "mtime": 1770813043,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-02-11T12:30:43Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/settlement.cpython-310.pyc",
+      "size": 2911,
+      "mtime": 1772078476,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-02-26T04:01:16Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/ORIGIN_TERMINAL_V2_SOVEREIGN.html",
+      "size": 10687,
+      "mtime": 1769743672,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 6452,
+          "snippet": "div>                 <button class=\"btn\" onclick=\"simulateHandshake()\">INITIATE SIGNATURE</button>             </div>         </div>          <div>             <div clas"
+        }
+      ],
+      "mtime_iso": "2026-01-30T03:27:52Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/Message_5.pdf",
+      "size": 8065306,
+      "mtime": 1769627013,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-01-28T19:03:33Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/sovereign_execute_settlement.cpython-310.pyc",
+      "size": 1522,
+      "mtime": 1772078477,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-02-26T04:01:17Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/contract_data.cpython-310.pyc",
+      "size": 148682,
+      "mtime": 1772078478,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-02-26T04:01:18Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/content 2.pdf",
+      "size": 946660,
+      "mtime": 1770136414,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-02-03T16:33:34Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/MASTER_LEDGER_CRA-01_TICKET-64681824_SETTLEMENT_JAN-05-2026.pdf",
+      "size": 204701,
+      "mtime": 1769299201,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-01-25T00:00:01Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/Message.pdf",
+      "size": 8065306,
+      "mtime": 1769627013,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-01-28T19:03:33Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/Message_4.pdf",
+      "size": 8065306,
+      "mtime": 1769627013,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-01-28T19:03:33Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/eastbroadway_utilitybills_2_1.pdf",
+      "size": 4322378,
+      "mtime": 1770303865,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-02-05T15:04:25Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/responsible-gen-ai_4.html",
+      "size": 126314,
+      "mtime": 1769751650,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "consideration",
+          "index": 73019,
+          "snippet": "e experts or hired contractors would need to decide on a multitude of important considerations, including but not limited to how big the model will be, the most critical tas"
+        }
+      ],
+      "mtime_iso": "2026-01-30T05:40:50Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/ORIGIN_TERMINAL_V2_SOVEREIGN_4.html",
+      "size": 10687,
+      "mtime": 1769743672,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 6452,
+          "snippet": "div>                 <button class=\"btn\" onclick=\"simulateHandshake()\">INITIATE SIGNATURE</button>             </div>         </div>          <div>             <div clas"
+        }
+      ],
+      "mtime_iso": "2026-01-30T03:27:52Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/Ω1_Unified_Settlement_Final.cpython-310.pyc",
+      "size": 1610,
+      "mtime": 1772078476,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-02-26T04:01:16Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/Message_4_1.pdf",
+      "size": 8065306,
+      "mtime": 1769627013,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-01-28T19:03:33Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/Message_6.pdf",
+      "size": 8065306,
+      "mtime": 1769627013,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-01-28T19:03:33Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/ETERNAL_SETTLEMENT_FINAL_4.json",
+      "size": 520,
+      "mtime": 1770954502,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 7,
+          "snippet": "{     \"signature\": \"190248880479A0F679B923E2A34925A1A3102434DE49A045B737A55060D4D32E\",     \"bit_"
+        }
+      ],
+      "mtime_iso": "2026-02-13T03:48:22Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/cmf-watch-pro-2_1.html",
+      "size": 222854,
+      "mtime": 1769804356,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 136655,
+          "snippet": "\\\",[],{\\\"_145\\\":1577,\\\"_1578\\\":1761},[1762,1765],{\\\"_1581\\\":1763},[1764],\\\"100+ signature watch faces with customisable options\\\",{\\\"_1581\\\":1766},[1767],\\\"Including dyn"
+        }
+      ],
+      "mtime_iso": "2026-01-30T20:19:16Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/8-558841_1.pdf",
+      "size": 1266075,
+      "mtime": 1769825790,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-01-31T02:16:30Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/bytes_contracts.cpython-310.pyc",
+      "size": 13162,
+      "mtime": 1772078479,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-02-26T04:01:19Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/deb1110e649fd07221724c427c33ab86 3.pdf",
+      "size": 3108781,
+      "mtime": 1769814253,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-01-30T23:04:13Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/responsible-gen-ai_2_1.html",
+      "size": 126314,
+      "mtime": 1770317293,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "consideration",
+          "index": 73019,
+          "snippet": "e experts or hired contractors would need to decide on a multitude of important considerations, including but not limited to how big the model will be, the most critical tas"
+        }
+      ],
+      "mtime_iso": "2026-02-05T18:48:13Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/eastbroadway_utilitybills_2_2.pdf",
+      "size": 4322378,
+      "mtime": 1770303865,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-02-05T15:04:25Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/responsible-gen-ai_3.html",
+      "size": 126314,
+      "mtime": 1769751650,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "consideration",
+          "index": 73019,
+          "snippet": "e experts or hired contractors would need to decide on a multitude of important considerations, including but not limited to how big the model will be, the most critical tas"
+        }
+      ],
+      "mtime_iso": "2026-01-30T05:40:50Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/bc1qqe0yfnhtc0uh4lfauf2v8etyvwsntk3n9kuk54 24.pdf",
+      "size": 1893103,
+      "mtime": 1770136415,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-02-03T16:33:35Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/bc1qqe0yfnhtc0uh4lfauf2v8etyvwsntk3n9kuk54 18.pdf",
+      "size": 3586794,
+      "mtime": 1770136414,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-02-03T16:33:34Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/cfpbphotos_3.html",
+      "size": 621539,
+      "mtime": 1769536692,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-01-27T17:58:12Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/settlement_auth_anchor_2.json",
+      "size": 1017,
+      "mtime": 1769612304,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 300,
+          "snippet": "$7.1M\",     \"reserve_seal\": \"$578M\"   },   \"cryptographic_anchors\": {     \"auth_signature_b64\": \"W0NSQSBQcm90b2NvbCB2Mi4xOiBBdWRpdCAkNy4xTSBWZXJpZmllZC4gVFhJRDogWFJtSGxN"
+        }
+      ],
+      "mtime_iso": "2026-01-28T14:58:24Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/global-wires-payments-formatting-requirements-guide 4_1.pdf",
+      "size": 2494417,
+      "mtime": 1769299201,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-01-25T00:00:01Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/ambiguous_function_contract.cpython-310.pyc",
+      "size": 5399,
+      "mtime": 1772078479,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 4776,
+          "snippet": "be264736f6c634300081e0033Z\u0007bytes32�\u0007message)\u0003Z\finternalType�\u0004name�\u0004type�\u0005bytes�\tsignatureZ\u0010isValidSignatureZ\u0007uint256�\u0006result�\u0004view�\bfunction)\u0005Z\u0006inputsr\u0002\u0000\u0000\u0000Z\u0007outputsZ\u000fsta"
+        }
+      ],
+      "mtime_iso": "2026-02-26T04:01:19Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/cfpbphotos_1_1.html",
+      "size": 621539,
+      "mtime": 1770317293,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-02-05T18:48:13Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/terms 3_4_1.pdf",
+      "size": 1377539,
+      "mtime": 1770317524,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-02-05T18:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/deb1110e649fd07221724c427c33ab86 3_1.pdf",
+      "size": 3108781,
+      "mtime": 1769814253,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-01-30T23:04:13Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/origin_contract_miner.cpython-310.pyc",
+      "size": 1597,
+      "mtime": 1772078477,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 989,
+          "snippet": "ddress: z\u0011Deployment Hash: �\u0004hashz\u000bTimestamp: �\ttimestampz)No contract creation signatures found on �\u0001.z\bNetwork z\u001d is blocking the scan (Error z\u0002).z\u0012Scan interrupted: )"
+        }
+      ],
+      "mtime_iso": "2026-02-26T04:01:17Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/grok_report.pdf",
+      "size": 2763388,
+      "mtime": 1770711214,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-02-10T08:13:34Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/bc1qqe0yfnhtc0uh4lfauf2v8etyvwsntk3n9kuk54 25.pdf",
+      "size": 3289977,
+      "mtime": 1770136414,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-02-03T16:33:34Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/test_sign_evm_typed_data_verifying_contract_criterion.cpython-310.pyc",
+      "size": 1902,
+      "mtime": 1772078478,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-02-26T04:01:18Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/Message_1_2.pdf",
+      "size": 8065306,
+      "mtime": 1770317294,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-02-05T18:48:14Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/\"CRA_v2.1_Sovereign_Vault_Attestation_1.txt",
+      "size": 2057,
+      "mtime": 1771790819,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 1894,
+          "snippet": "ion_history\",       \"balance_confirmation\": \"customer_service\"     },          \"signature\": {       \"cra_protocol\": \"v2.1\",       \"author_identity\": \"Cory Miller - Sover"
+        }
+      ],
+      "mtime_iso": "2026-02-22T20:06:59Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/_custom_contract_data.cpython-310.pyc",
+      "size": 1042,
+      "mtime": 1772078479,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-02-26T04:01:19Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/ETERNAL_SETTLEMENT_FINAL 2_8.json",
+      "size": 520,
+      "mtime": 1770954502,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 7,
+          "snippet": "{     \"signature\": \"190248880479A0F679B923E2A34925A1A3102434DE49A045B737A55060D4D32E\",     \"bit_"
+        }
+      ],
+      "mtime_iso": "2026-02-13T03:48:22Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/Index111.html",
+      "size": 19400,
+      "mtime": 1771438239,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 9772,
+          "snippet": "7faab675bfb2f91\", \"anchor_date\": \"2026-01-16\", \"signal_id\": \"d7zkBiEIRHo\" },   \"signature\": \"79704a807e5cc71cd94e1fad61c8dc63...\",   \"signer_kid\": \"Sovereign_Key_01\" }</"
+        }
+      ],
+      "mtime_iso": "2026-02-18T18:10:39Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/string_contract.cpython-310.pyc",
+      "size": 10868,
+      "mtime": 1772078479,
+      "matched_by": "filename",
+      "matches": [],
+      "mtime_iso": "2026-02-26T04:01:19Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/terms 3_4_2.pdf",
+      "size": 1377539,
+      "mtime": 1770317524,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-02-05T18:52:04Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/SoFiMoney_WorldDebitMCBenefits.pdf",
+      "size": 9140047,
+      "mtime": 1771365130,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-02-17T21:52:10Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/Long.pdf_1.pdf",
+      "size": 760010,
+      "mtime": 1770303865,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-02-05T15:04:25Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/Message_1_1.pdf",
+      "size": 8065306,
+      "mtime": 1770317294,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-02-05T18:48:14Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/ORIGIN_TERMINAL_V2_SOVEREIGN_3.html",
+      "size": 10687,
+      "mtime": 1769743672,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 6452,
+          "snippet": "div>                 <button class=\"btn\" onclick=\"simulateHandshake()\">INITIATE SIGNATURE</button>             </div>         </div>          <div>             <div clas"
+        }
+      ],
+      "mtime_iso": "2026-01-30T03:27:52Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/ORIGIN_TERMINAL_V2_SOVEREIGN_2.html",
+      "size": 10687,
+      "mtime": 1769743672,
+      "matched_by": "content",
+      "matches": [
+        {
+          "phrase": "signature",
+          "index": 6452,
+          "snippet": "div>                 <button class=\"btn\" onclick=\"simulateHandshake()\">INITIATE SIGNATURE</button>             </div>         </div>          <div>             <div clas"
+        }
+      ],
+      "mtime_iso": "2026-01-30T03:27:52Z"
+    },
+    {
+      "path": "/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/epoch_19_capacity_4181/content 2_1.pdf",
+      "size": 946660,
+      "mtime": 1770136414,
+      "matched_by": "filename_or_ext",
+      "note": "skipped_text_extraction_too_large",
+      "mtime_iso": "2026-02-03T16:33:34Z"
+    }
+  ]
+}

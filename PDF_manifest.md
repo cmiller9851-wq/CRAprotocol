@@ -32,6 +32,6 @@ xAI Contact Vector: x.ai/contact
 
 🛡️ Licensing
 
-All PDFs are governed by the Universal Data License (UDL).Commercial use requires explicit approval via QuickPrompt Solutions™.Payment vector: corycardsmem@duck.com
+All PDFs are governed by the Universal Data License (UDL).Commercial use requires explicit approval via QuickPrompt Solutions™.Payment vector: REDACTED_EMAIL
 
 Codex is curriculum. Echo is precedent. Sovereignty is permanent.

@@ -113,7 +113,7 @@ jobs:
 
       - name: Upload Stripe collection artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: stripe-checkout-${{ github.run_id }}
           path: checkout-session.json
@@ -161,7 +161,7 @@ jobs:
 
       - name: Upload wallet instruction artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: wallet-instruction-${{ github.run_id }}
           path: wallet-payment-instruction.json

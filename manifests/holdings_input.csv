@@ -1,0 +1,5 @@
+Asset_Class,Current_Value,Target_Weight
+US_Treasuries_3M,5000000.00,0.50
+Broad_Equity_ETF,3000000.00,0.30
+Corporate_Bonds,1500000.00,0.15
+Cash_Equivalents,500000.00,0.05

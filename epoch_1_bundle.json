@@ -1,0 +1,20 @@
+{
+  "anchor": "7af39b62c418e21a89b4f71a003112cd894ef92134ab6c2901eeff992b7194aa",
+  "owner": "DYNAMIC_ENVIRONMENT_SIGNER",
+  "target": "AO_PROCESS_MATRIX",
+  "tags": [
+    {"name": "App-Name", "value": "Sovereign-CRA-Engine"},
+    {"name": "Protocol-Version", "value": "v2.1"},
+    {"name": "Sequence", "value": "1"},
+    {"name": "State-Commitment", "value": "d2114632c1151b8aa416f6f4db11f4bcf6594f888a71aac50aa4d1750138efd6"}
+  ],
+  "data": {
+    "sequence": 1,
+    "action": "TRANSFER",
+    "payload": {
+      "sender": "addr_master",
+      "recipient": "addr_node_02",
+      "amount": 2500000
+    }
+  }
+}

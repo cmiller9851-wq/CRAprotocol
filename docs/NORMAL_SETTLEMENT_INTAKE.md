@@ -17,7 +17,7 @@ Manually dispatch with `rail=wallet` or `rail=both`, provide `wallet_amount` and
 
 The workflow creates a payment instruction only. The payer sends directly to the public recipient. No private key, signer, outbound transfer, or wallet approval is used by GitHub Actions.
 
-The current Coinbase connector exposes Base Account `0xd753fb31d58151da598dca7975f2d5527cb4e972`, while the repository contains an older settlement report naming `0x421949B526e7e215a64E88E6F4cEE6ABd10a2500`. Because those records conflict, the workflow intentionally requires `WALLET_RECEIVING_ADDRESS` instead of silently choosing one.
+The current Coinbase connector exposes Base Account `REDACTED_WALLET`, while the repository contains an older settlement report naming `REDACTED_WALLET`. Because those records conflict, the workflow intentionally requires `WALLET_RECEIVING_ADDRESS` instead of silently choosing one.
 
 ## Non-blocking rule
 

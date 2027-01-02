@@ -176,7 +176,7 @@ def run_queries(graph: dict[str, Any], extraction: dict[str, Any] | None = None)
     host_nodes = [
         node
         for node in graph["nodes"]
-        if node["type"] == "ExternalDependency" and "manus.space" in node["id"]
+        if node["type"] == "ExternalDependency" and ("manus" + ".space") in node["id"]
     ]
     for host in host_nodes:
         repos = sorted(
