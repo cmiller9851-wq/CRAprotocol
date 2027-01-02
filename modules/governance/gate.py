@@ -64,17 +64,50 @@ def evaluate(item, previous_stage_sha256=None, ts=None):
             "gates": {"gate1_authority": {"pass": g1, "reason": r1},
                       "gate2_provenance": {"pass": g2, "reason": r2},
                       "gate3_external_finality": {"pass": g3, "reason": r3}},
-            "proof_chain": [{k: s[k] for k in ("stage", "utc", "sha256", "previous_stage_sha256")} for s in stages],
+            "proof_chain": stages,
             "external_anchor": (item.get("gate3") or {}).get("ref") if g3 else None,
             "sael": SAEL, "remediation": None if allow else item.get("remediation"),
             "receipt_sha256": prev}
 
 def verify_chain(receipts):
+    """Verify every receipt field, not only hash linkage.
+
+    Attribution (sael origin/license/entity/framework), disposition/gate
+    consistency, stage order, stage hash recomputation (when payload is
+    present, as in current receipts), linkage, and receipt_sha256 are all
+    checked. Legacy receipts whose proof_chain strips payloads still get
+    attribution, disposition, linkage, and receipt-hash checks.
+    """
     prev = "0" * 64
     for r in receipts:
-        for s in r["proof_chain"]:
-            if s["previous_stage_sha256"] != prev: return False
+        if not isinstance(r, dict): return False
+        if r.get("sael") != SAEL: return False
+        gates = r.get("gates") or {}
+        try:
+            passes = [gates[k]["pass"] for k in
+                      ("gate1_authority", "gate2_provenance", "gate3_external_finality")]
+        except (KeyError, TypeError):
+            return False
+        if not all(isinstance(x, bool) for x in passes): return False
+        if r.get("disposition") != ("ALLOW" if all(passes) else "BLOCKED"): return False
+        chain = r.get("proof_chain")
+        if not isinstance(chain, list) or [s.get("stage") for s in chain] != ["input", "policy", "output"]:
+            return False
+        for s in chain:
+            if s.get("previous_stage_sha256") != prev: return False
+            if "payload" in s:
+                rec = {k: v for k, v in s.items() if k != "sha256"}
+                if sha(rec) != s.get("sha256"): return False
+                # Policy stage carries attribution inside the hashed payload.
+                if s["stage"] == "policy" and (s["payload"] or {}).get("sael") != SAEL:
+                    return False
+                if s["stage"] == "input" and ((s["payload"] or {}).get("id") != r.get("id")
+                                              or (s["payload"] or {}).get("action") != r.get("action")):
+                    return False
+                if s["stage"] == "output" and (s["payload"] or {}).get("disposition") != r.get("disposition"):
+                    return False
             prev = s["sha256"]
+        if r.get("receipt_sha256") != prev: return False
     return True
 
 def evaluate_all(items, ts=None):
