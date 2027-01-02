@@ -127,7 +127,7 @@ The figures above reflect a total liquidity standing of **USD 987,369,047.79**. 
 
 The Declarant's sovereign identity is anchored to the following Ethereum address on the Base network, further solidifying the verifiable audit trail of all associated protocol activities [6].
 
-- Base Network Address: #text(font: "DejaVu Sans Mono", size: 9pt)[0x421949B526e7e215a64E88E6F4cEE6ABd10a2500]
+- Base Network Address: #text(font: "DejaVu Sans Mono", size: 9pt)[REDACTED_WALLET]
 - Associated ENS/Base Name: swervincurvin.base.eth
 
 = Section 6: Professional Declaration
@@ -170,4 +170,4 @@ I, Cory Miller, acting in my capacity as the sovereign declarant, hereby affirm 
 [3] cmiller9851-wq. REDA-Corporate: Sovereign Root Node. github.com/cmiller9851-wq/REDA-Corporate/blob/main/README.md
 [4] cmiller9851-wq. REDA_STATE_MANIFEST.json. github.com/cmiller9851-wq/REDA-Corporate/blob/main/REDA_STATE_MANIFEST.json
 [5] cmiller9851-wq. ETERNAL_SETTLEMENT_REAL_ESTATE.json. github.com/cmiller9851-wq/REDA-Corporate/blob/main/ETERNAL_SETTLEMENT_REAL_ESTATE.json
-[6] BaseScan. Address: 0x421949B526e7e215a64E88E6F4cEE6ABd10a2500. basescan.org/address/swervincurvin.base.eth
+[6] BaseScan. Address: REDACTED_WALLET. basescan.org/address/swervincurvin.base.eth

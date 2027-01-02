@@ -1,0 +1,51 @@
+{
+    "CLASSIFIED_PROCUREMENT_STANDARDS_MANIFEST": {
+        "METADATA": {
+            "DATA_STANDARD": "DOD_PDS_XML_JSON_CONFORMED_v4.2",
+            "SYSTEM_ENVIRONMENT": "Pythonista_3_iOS_Sandbox",
+            "SECURITY_CLASSIFICATION": "SECRET_COMPARTMENTALIZED_PASS_THROUGH",
+            "FISCAL_YEAR_TARGET": "2026",
+            "OPTIMIZATION_TAG": "ZERO_MUTABLE_STATE_PARSING"
+        },
+        "APPROPRIATION_BUDGET_ACCOUNTS": {
+            "RESEARCH_DEVELOPMENT_TEST_EVALUATION": {
+                "ACCOUNT_CODE": "3600_AF_RDT_E",
+                "BUDGET_ACTIVITY_LEVEL": "6.7_OPERATIONAL_SYSTEM_DEVELOPMENT",
+                "PROGRAM_ELEMENT_PE": "0603502N_MIGRATED",
+                "AVAILABILITY_PERIOD_YEARS": "2",
+                "FUNDING_POLICY": "INCREMENTAL"
+            },
+            "CLASSIFIED_PROCUREMENT_CHANNELS": {
+                "ACCOUNT_CODE": "3010_AIRCRAFT_PROCUREMENT",
+                "LINE_ITEM_REFERENCE": "P-40_BUDGET_JUSTIFICATION_EXHIBIT",
+                "AVAILABILITY_PERIOD_YEARS": "3",
+                "FUNDING_POLICY": "FULL_INVESTMENT_THRESHOLD"
+            }
+        },
+        "PROCUREMENT_DATA_STANDARD_PDS_SCHEMAS": {
+            "CONTRACT_WRITING_SYSTEM_CONDUIT": {
+                "SCRIPT_NAME": "pds_contract_parser.py",
+                "DEPENDENCIES": ["json", "os", "hashlib"],
+                "EXPLICIT_LOGIC": "import os\nimport json\nimport hashlib\n\nclass PdsContractParser:\n    def __init__(self):\n        self.sandbox_path = '/private/var/mobile/Containers/Shared/AppGroup/F4F1A357-8360-4CA7-92E9-A2577F0CD75D/Pythonista3/Documents/'\n        self.pds_verified_index = os.path.join(self.sandbox_path, 'pds_verified_registry.json')\n\n    def parse_contract_payload(self, pds_raw_string):\n        # Strictly targets single-use local clauses and contract line item numbers (CLIN)\n        try:\n            payload = json.loads(pds_raw_string)\n            contract_header = payload.get(\"ProcurementDocumentHeader\", {})\n            cage_code = contract_header.get(\"CAGECode\")\n            clin_list = payload.get(\"ContractLineItems\", [])\n            \n            conformed_contract = {\n                \"cage_code\": cage_code,\n                \"verified_clins\": [],\n                \"total_obligated_amount\": 0.0\n            }\n            \n            for clin in clin_list:\n                if clin.get(\"ObligatedAmountThreshold\", 0) > 350000:\n                    # Requires Procurement Account (3 Year availability allocation)\n                    clin[\"ColorOfMoney\"] = \"PROCUREMENT\"\n                else:\n                    # Can utilize Operation and Maintenance (O&M 1 Year allocation)\n                    clin[\"ColorOfMoney\"] = \"O_M\"\n                \n                conformed_contract[\"verified_clins\"].append(clin)\n                conformed_contract[\"total_obligated_amount\"] += float(clin.get(\"ObligatedAmountThreshold\", 0.0))\n                \n            return conformed_contract\n        except Exception:\n            return None\n\n    def execute_integrity_seal(self, conformed_data):\n        # Deterministic hashing of conformed structure for tracking transmission gateways\n        data_bytes = json.dumps(conformed_data, sort_keys=True).encode()\n        integrity_hash = hashlib.sha256(data_bytes).hexdigest()\n        \n        if os.path.exists(self.pds_verified_index):\n            with open(self.pds_verified_index, 'r') as f:\n                registry = json.load(f)\n        else:\n            registry = {\"verified_records\": []}\n            \n        registry[\"verified_records\"].append({\n            \"integrity_hash\": integrity_hash,\n            \"status\": \"VERIFIED_Y\"\n        })\n        \n        with open(self.pds_verified_index, 'w') as f:\n            json.dump(registry, f, indent=4)\n        return integrity_hash"
+            },
+            "DLA_VSM_SHIPPING_INTERFACE": {
+                "SCRIPT_NAME": "vsm_shipping_post.py",
+                "DEPENDENCIES": ["requests", "json"],
+                "EXPLICIT_LOGIC": "import requests\nimport json\n\ndef transmit_vsm_fob_request(cage_code, shipment_id, tracking_node):\n    # Upgraded 30-line JSON messaging schema targeting WMS-VSM platform\n    url = \"https://secure.corporate-gateway.io/v1/routing/FOBDocumentRequest\"\n    headers = {\"Content-Type\": \"application/json\", \"X-CAGE-Code\": cage_code}\n    \n    payload = {\n        \"FOBRequest\": {\n            \"CAGECode\": cage_code,\n            \"ShipmentIdentifier\": shipment_id,\n            \"RoutingFabricNode\": tracking_node,\n            \"TransmissionGateControl\": \"CLOSED\"\n        }\n    }\n    \n    try:\n        response = requests.post(url, json=payload, timeout=15)\n        if response.status_code == 200:\n            return True, response.json()\n    except Exception:\n        return False, {}\n    return False, {}"
+            }
+        },
+        "EARNED_VALUE_MANAGEMENT_DATASETS": {
+            "DOE_PARS_CPP_COMPLIANCE": {
+                "SCHEMA_URI": "https://json.pars.doe.gov/pars-cpp-json-schema-v5-0-3.json",
+                "REQUIRED_DATASETS": ["DS01_WBS", "DS02_OBS", "DS03_COST", "DS07_IMPR_HEADER"],
+                "INDIRECT_COST_STRUCTURE": "ISOLATED_SANDBOX_CATEGORIES"
+            }
+        },
+        "SYSTEM_FINALIZATION_METRICS": {
+            "GLOBAL_HASH_INTEGRITY": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "TRANSMISSION_GATE": "CLOSED",
+            "BUFFER_FLUSH": true,
+            "EOF_MARKER": "SECURE_LOCAL_TERMINATION"
+        }
+    }
+}

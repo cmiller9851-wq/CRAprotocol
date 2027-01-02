@@ -3,12 +3,12 @@
   "owner_identity": "Cory Miller",
   "verified_channels": {
     "email_endpoints": [
-      "channel1@domain.com",
-      "channel2@domain.com",
-      "channel3@domain.com",
-      "channel4@domain.com",
-      "channel5@domain.com",
-      "channel6@domain.com"
+      "REDACTED_EMAIL",
+      "REDACTED_EMAIL",
+      "REDACTED_EMAIL",
+      "REDACTED_EMAIL",
+      "REDACTED_EMAIL",
+      "REDACTED_EMAIL"
     ],
     "sms_endpoints": [
       "+15555555555"

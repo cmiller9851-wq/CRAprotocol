@@ -3,6 +3,7 @@ import os
 
 # Service import constructs the gateway and requires a runtime HMAC secret.
 os.environ.setdefault("X402_HMAC_SECRET", "service-test-hmac-secret-0123456789")
+os.environ.setdefault("X402_RECIPIENT", "0x" + "11" * 20)
 
 import pytest
 
@@ -40,14 +41,14 @@ def test_stripe_adapter_fail_closed_without_account(monkeypatch):
 
 def test_x402_sign_fail_closed_without_runtime_secret(monkeypatch):
     monkeypatch.delenv("X402_HMAC_SECRET", raising=False)
-    monkeypatch.setenv("X402_RECIPIENT", "0x421949B526e7e215a64E88E6F4cEE6ABd10a2500")
+    monkeypatch.setenv("X402_RECIPIENT", "0x" + "11" * 20)
     with pytest.raises(X402ConfigurationError):
         x402_sign()
 
 
 def test_settlement_gateway_rejects_dummy_tokens_and_unsigned_hashes():
     gateway = SettlementGateway(
-        recipient="0x421949B526e7e215a64E88E6F4cEE6ABd10a2500",
+        recipient="0x" + "11" * 20,
         hmac_secret=b"gateway-test-hmac-secret-012345",
     )
     for token in (

@@ -642,7 +642,7 @@
       "language": "TypeScript",
       "latest_ci_status": "pass",
       "name": "aegisgov",
-      "next_scaling_action": "Remove `manus.space` from `app.config.ts`, merge PR #4, align API base URL to `api.quickprompt.solutions`",
+      "next_scaling_action": "Remove `legacy-preview-host` from `app.config.ts`, merge PR #4, align API base URL to `api.quickprompt.solutions`",
       "open_pr_count": 1,
       "pushed_at": "2026-12-21T06:20:31Z",
       "size_kb": 908,
@@ -837,7 +837,7 @@
       "language": "TypeScript",
       "latest_ci_status": "pass",
       "name": "atlas-ai-agent",
-      "next_scaling_action": "Merge PR #14 (`release/durable-stripe-webhook`) after review; remove `manus.space` origin reference",
+      "next_scaling_action": "Merge PR #14 (`release/durable-stripe-webhook`) after review; remove `legacy-preview-host` origin reference",
       "open_pr_count": 3,
       "pushed_at": "2026-12-21T06:19:37Z",
       "size_kb": 7813,
@@ -1696,7 +1696,7 @@
       ],
       "status": "PROPOSED_NOT_APPLIED",
       "x402_asset": "USDC (Base eip155:8453, 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913)",
-      "x402_pay_to": "0x421949b526e7e215a64e88e6f4cee6abd10a2500"
+      "x402_pay_to": "REDACTED_WALLET"
     }
   },
   "verified_audit_findings": {

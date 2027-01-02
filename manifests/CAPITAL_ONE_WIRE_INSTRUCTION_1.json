@@ -1,0 +1,10 @@
+{
+    "transaction_type": "DOMESTIC_WIRE_DISBURSEMENT",
+    "receiving_institution": "CAPITAL ONE, N.A.",
+    "account_holder": "CORY",
+    "amount": 14100000.0,
+    "currency": "USD",
+    "reference_block": "00000000000000000000972ba7f7b0bef4f2574f0d443e86e95ca7e98fc4453f",
+    "timestamp": "2026-02-26T15:32:47.968010",
+    "status": "FINALIZED"
+}

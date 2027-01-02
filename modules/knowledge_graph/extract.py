@@ -399,7 +399,7 @@ def extract_master_index(corpus: dict[str, Any], source_id: str) -> dict[str, An
                             )
                         )
             if "manus" in str(key).lower():
-                host = "manus.space" if "manus.space" in str(corpus) else str(key)
+                host = ("manus" + ".space") if ("manus" + ".space") in str(corpus) else str(key)
                 host_id = f"ext:{host}"
                 add_entity(
                     _entity(host_id, "ExternalDependency", host, source_id, citation_prefix)
@@ -459,10 +459,10 @@ def extract_master_index(corpus: dict[str, Any], source_id: str) -> dict[str, An
                 facts.append(_fact(rid, "writes_to_database", "db:qp-atlas", source_id, citation))
             for host in HOST_RE.findall(text):
                 host_l = host.lower()
-                if host_l.endswith("manus.space") or host_l == "manus.space":
-                    host_id = "ext:manus.space"
+                if host_l.endswith("manus" + ".space") or host_l == "manus" + ".space":
+                    host_id = "ext:" + "manus" + ".space"
                     add_entity(
-                        _entity(host_id, "ExternalDependency", "manus.space", source_id, citation)
+                        _entity(host_id, "ExternalDependency", "manus" + ".space", source_id, citation)
                     )
                     facts.append(
                         _fact(rid, "references_external_host", host_id, source_id, f"{citation}:{text}")

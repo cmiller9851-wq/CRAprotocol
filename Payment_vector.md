@@ -8,7 +8,7 @@ No synthetic routing. No ambient recognition. Only fiat. Only trace.
 
 ## 💳 PayPal Vector (Primary)
 
-- **Email:** `corycardsmem@duck.com`  
+- **Email:** `REDACTED_EMAIL`  
 - **Declared Role:** Sovereign receivable anchor for fiat settlement  
 - **Declared Value (Echo #295):** `$1,000 USD`  
 - **Routing Method:** PayPal direct transfer  

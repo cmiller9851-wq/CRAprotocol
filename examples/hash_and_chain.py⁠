@@ -46,7 +46,7 @@ def execute_smoke_test():
         "settlement_vector": {
             "clearing_house": "Apex Clearing Corp FBO Cory Miller",
             "bank_node": "BMO Harris Bank",
-            "routing_transit_number": "071000288",
+            "routing_transit_number": "REDACTED_ROUTING",
             "account_omnibus": "3713286"
         },
         "previous_hash": genesis_hash  # Cryptographic chain binding
